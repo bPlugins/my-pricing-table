@@ -394,8 +394,8 @@ if(!class_exists('BPPTPricingTable')) {
     // redirected function
     public static function activation_redirect() {
       add_option('bppt_do_activation_redirect', true);
-      if (is_plugin_active('b-pricing-table/index.php')) {
-          deactivate_plugins('b-pricing-table/index.php');
+      if (is_plugin_active('b-pricing-table-pro/index.php')) {
+          deactivate_plugins('b-pricing-table-pro/index.php');
        }
     }
     public static function do_redirect_to_dashboard() {
