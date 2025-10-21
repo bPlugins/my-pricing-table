@@ -1,0 +1,28 @@
+@import '../../../bpl-tools/Admin/style.scss';
+#bpptDashboard{
+    .bPlDashboard .bPlDashboardBox{
+        background-color: #fbfbfb;
+    }
+    .filterDemoModal{
+        border-radius: 8px;
+    }
+    .filterItem p{
+        margin-left: 8px;
+    }
+    .filterItemImg{
+        border-radius: 8px;
+        object-fit: contain;
+    }
+    .filterDemoModal {
+        img{
+            border-radius: 5px 5px 0px 0px;
+        }
+    }
+    .overviewBanner img{
+        // width: 100%;
+        height: auto;
+        max-width: 100%;
+        width: 100%;
+        background-color: aliceblue;
+    }
+}
