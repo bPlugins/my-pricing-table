@@ -131,7 +131,7 @@ if(!class_exists('BPPTPricingTable')) {
             <?php foreach ($myPricingMetas as $pricing_meta):
               $color_scheme2 = $pricing_meta['plan_color_opt2'] ? $pricing_meta['plan_color_opt2'] : '';   ?>
 
-              <div class="pricingTable <?php echo esc_attr($color_scheme2); ?>">
+              <div class="pricingTableTwo <?php echo esc_attr($color_scheme2); ?>">
                 <div>
                   <div class="pricingTable-header">
                     <h3 class="title"><?php echo esc_html($pricing_meta['plan_name']); ?></h3>
@@ -187,7 +187,7 @@ if(!class_exists('BPPTPricingTable')) {
 
                 </div>
 
-                <div class="pricingTable-signup">
+                <div class="pricingTable-signup-three">
                   <a href="<?php echo esc_url($pricing_meta['plan_btn_link']); ?>"><?php echo esc_html($pricing_meta['plan_btn_text']); ?></a>
                 </div>
               </div>
@@ -209,7 +209,7 @@ if(!class_exists('BPPTPricingTable')) {
               $color_scheme4 = $pricing_meta['plan_color_opt4'] ? $pricing_meta['plan_color_opt4'] : '';
 
             ?>
-              <div class='pricingTable <?php echo esc_attr($color_scheme4); ?>'>
+              <div class='pricingTableFour <?php echo esc_attr($color_scheme4); ?>'>
                 <div class='pricingContent'>
                   <div>
                     <div class='pricingHeader'>
@@ -359,9 +359,9 @@ if(!class_exists('BPPTPricingTable')) {
       if ($column_name == 'shortCode') {
         //! show content of 'directors_name' column
         // echo '<input onClick="this.select();" value="[bp-table id=' . esc_attr($post_ID) . ']" >';
-        echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-          <input value="[bp-table id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
-            <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'b-pricing-table' ) . '</span>
+        echo '<div class="bpptAdminShortcode" id="bpptAdminShortcode-' . esc_attr( $post_ID ) . '">
+          <input value="[bp-table id=' . esc_attr( $post_ID ) . ']" onclick="copybpptAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+            <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'bpricing' ) . '</span>
         </div>';
       }
     }
@@ -390,19 +390,21 @@ if(!class_exists('BPPTPricingTable')) {
         <?php
       }
     }
-    
+
     // redirected function
     public static function activation_redirect() {
       add_option('bppt_do_activation_redirect', true);
+      if (is_plugin_active('b-pricing-table/index.php')) {
+          deactivate_plugins('b-pricing-table/index.php');
+       }
     }
-
     public static function do_redirect_to_dashboard() {
       if (get_option('bppt_do_activation_redirect')) {
             delete_option('bppt_do_activation_redirect');
             if (!is_network_admin() &&!isset($_GET['activate-multi'])) {
                 wp_safe_redirect(admin_url('edit.php?post_type=bppt-pricing-table&page=b-pricing-table-block#/welcome'));
                 exit;
-            }
+          }
       }
     }
 

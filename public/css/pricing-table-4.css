@@ -1,43 +1,43 @@
 html {
   scroll-behavior: smooth;
 }
-.priceTableBGBefore.columns-1 .pricingTable {
+.priceTableBGBefore.columns-1 .pricingTableFour {
   width: 100%;
 }
-.priceTableBGBefore.columns-2 .pricingTable {
+.priceTableBGBefore.columns-2 .pricingTableFour {
   width: 50%;
 }
-.priceTableBGBefore.columns-3 .pricingTable {
+.priceTableBGBefore.columns-3 .pricingTableFour {
   width: 33.33%;
 }
-.priceTableBGBefore.columns-4 .pricingTable {
+.priceTableBGBefore.columns-4 .pricingTableFour {
   width: 25%;
 }
-.priceTableBGBefore.columns-5 .pricingTable {
+.priceTableBGBefore.columns-5 .pricingTableFour {
   width: 20%;
 }
-.priceTableBGBefore.columns-6 .pricingTable {
+.priceTableBGBefore.columns-6 .pricingTableFour {
   width: 16.66%;
 }
 @media (max-width: 768px) {
-  .priceTableBGBefore.columns-tablet-1 .pricingTable {
+  .priceTableBGBefore.columns-tablet-1 .pricingTableFour {
     width: 100%;
   }
-  .priceTableBGBefore.columns-tablet-2 .pricingTable {
+  .priceTableBGBefore.columns-tablet-2 .pricingTableFour {
     width: 50%;
   }
-  .priceTableBGBefore.columns-tablet-3 .pricingTable {
+  .priceTableBGBefore.columns-tablet-3 .pricingTableFour {
     width: 33.33%;
   }
-  .priceTableBGBefore.columns-tablet-4 .pricingTable {
+  .priceTableBGBefore.columns-tablet-4 .pricingTableFour {
     width: 25%;
   }
 }
 @media (max-width: 576px) {
-  .priceTableBGBefore.columns-mobile-1 .pricingTable {
+  .priceTableBGBefore.columns-mobile-1 .pricingTableFour {
     width: 100%;
   }
-  .priceTableBGBefore.columns-mobile-2 .pricingTable {
+  .priceTableBGBefore.columns-mobile-2 .pricingTableFour {
     width: 50%;
   }
 }
@@ -50,7 +50,7 @@ html {
   justify-content: center;
   flex-wrap: wrap;
 }
-.priceTableBGBefore .pricingTable {
+.priceTableBGBefore .pricingTableFour {
   color: #383e4a;
   font-family: Roboto, sans-serif;
   text-align: center;
@@ -60,7 +60,7 @@ html {
   min-width: 300px;
   margin-bottom: 40px;
 }
-.priceTableBGBefore .pricingTable:before {
+.priceTableBGBefore .pricingTableFour:before {
   content: "";
   width: 250px;
   max-width: 85%;
@@ -71,8 +71,9 @@ html {
   left: 0;
   z-index: -1;
 }
-.priceTableBGBefore .pricingTable .pricingContent {
+.priceTableBGBefore .pricingTableFour .pricingContent {
   height: 100%;
+  /* height: 86%; */
   max-width: 370px;
   background-color: #fff;
   padding: 35px 15px 30px 15px;
@@ -82,14 +83,14 @@ html {
   flex-direction: column;
   justify-content: space-between;
 }
-.priceTableBGBefore .pricingTable .pricingContent ul.pricingFeatures {
+.priceTableBGBefore .pricingTableFour .pricingContent ul.pricingFeatures {
   list-style-type: none;
   text-align: left;
   padding: 0;
   margin: 0 0 30px 0;
   display: inline-block;
 }
-.priceTableBGBefore .pricingTable .pricingContent ul.pricingFeatures li {
+.priceTableBGBefore .pricingTableFour .pricingContent ul.pricingFeatures li {
   color: #999;
   font-size: 17px;
   line-height: 25px;
@@ -98,13 +99,13 @@ html {
   position: relative;
 }
 .priceTableBGBefore
-  .pricingTable
+  .pricingTableFour
   .pricingContent
   ul.pricingFeatures
   li:first-child {
   border-top: 1px solid #ccc;
 }
-.priceTableBGBefore .pricingTable .pricingContent ul.pricingFeatures li:before {
+.priceTableBGBefore .pricingTableFour .pricingContent ul.pricingFeatures li:before {
   content: "\2714";
   position: absolute;
   color: #6cc13d;
@@ -114,14 +115,14 @@ html {
   left: 0;
 }
 .priceTableBGBefore
-  .pricingTable
+  .pricingTableFour
   .pricingContent
   ul.pricingFeatures
   li.disable:before {
   content: "\2716";
   color: #525963;
 }
-.priceTableBGBefore .pricingTable .pricingHeader .title {
+.priceTableBGBefore .pricingTableFour .pricingHeader .title {
   position: relative;
   font-size: 30px;
   font-weight: 700;
@@ -129,21 +130,21 @@ html {
   letter-spacing: 1px;
   margin: 0 0 20px 0;
 }
-.priceTableBGBefore .pricingTable .pricingValue {
+.priceTableBGBefore .pricingTableFour .pricingValue {
   margin: 0 0 25px 0;
 }
-.priceTableBGBefore .pricingTable .pricingValue .amount {
+.priceTableBGBefore .pricingTableFour .pricingValue .amount {
   font-size: 50px;
   line-height: 50px;
   display: block;
 }
-.priceTableBGBefore .pricingTable .pricingValue .duration {
+.priceTableBGBefore .pricingTableFour .pricingValue .duration {
   font-size: 20px;
   line-height: 20px;
   font-weight: 400;
   display: block;
 }
-.priceTableBGBefore .pricingTable .pricingSignUp a {
+.priceTableBGBefore .pricingTableFour .pricingSignUp a {
   color: #fff;
   font-size: 20px;
   font-weight: 700;
@@ -154,45 +155,45 @@ html {
   transition: all 0.5s ease 0s;
   border-radius: 6px;
 }
-.priceTableBGBefore .pricingTable .pricingSignUp a:hover {
+.priceTableBGBefore .pricingTableFour .pricingSignUp a:hover {
   text-decoration: none;
   text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4);
 }
-.priceTableBGBefore .pricingTable .pricingSignUp a,
-.priceTableBGBefore .pricingTable:before {
+.priceTableBGBefore .pricingTableFour .pricingSignUp a,
+.priceTableBGBefore .pricingTableFour:before {
   background: linear-gradient(to right, #9fcd37, #72bb43);
 }
-.priceTableBGBefore .pricingTable.purple .pricingSignUp a,
-.priceTableBGBefore .pricingTable.purple:before {
+.priceTableBGBefore .pricingTableFour.purple .pricingSignUp a,
+.priceTableBGBefore .pricingTableFour.purple:before {
   background: linear-gradient(to right, #c95799, #9f54ab);
 }
 .priceTableBGBefore
-  .pricingTable.purple
+  .pricingTableFour.purple
   .pricingContent
   ul.pricingFeatures
   li:before {
   color: #c95799;
 }
 .priceTableBGBefore
-  .pricingTable.purple
+  .pricingTableFour.purple
   .pricingContent
   ul.pricingFeatures
   li.disable:before {
   color: #525963;
 }
-.priceTableBGBefore .pricingTable.orange .pricingSignUp a,
-.priceTableBGBefore .pricingTable.orange:before {
+.priceTableBGBefore .pricingTableFour.orange .pricingSignUp a,
+.priceTableBGBefore .pricingTableFour.orange:before {
   background: linear-gradient(to right, #f0891f, #da382a);
 }
 .priceTableBGBefore
-  .pricingTable.orange
+  .pricingTableFour.orange
   .pricingContent
   ul.pricingFeatures
   li:before {
   color: #f0891f;
 }
 .priceTableBGBefore
-  .pricingTable.orange
+  .pricingTableFour.orange
   .pricingContent
   ul.pricingFeatures
   li.disable:before {
@@ -201,24 +202,24 @@ html {
 @media screen and (min-width: 769px) and (max-width: 992px),
   (min-width: 577px) and (max-width: 700px),
   (max-width: 300px) {
-  .priceTableBGBefore .pricingTable .pricingContent {
+  .priceTableBGBefore .pricingTableFour .pricingContent {
     padding: 15px 10px 25px 10px;
   }
-  .priceTableBGBefore .pricingTable .pricingHeader .title {
+  .priceTableBGBefore .pricingTableFour .pricingHeader .title {
     font-size: 25px;
     margin: 0 0 15px 0;
   }
-  .priceTableBGBefore .pricingTable .pricingContent ul.pricingFeatures {
+  .priceTableBGBefore .pricingTableFour .pricingContent ul.pricingFeatures {
     margin: 0 0 20px 0;
   }
-  .priceTableBGBefore .pricingTable .pricingContent ul.pricingFeatures li {
+  .priceTableBGBefore .pricingTableFour .pricingContent ul.pricingFeatures li {
     font-size: 15px;
   }
-  .priceTableBGBefore .pricingTable .pricingValue .amount {
+  .priceTableBGBefore .pricingTableFour .pricingValue .amount {
     font-size: 40px;
     line-height: 40px;
   }
-  .priceTableBGBefore .pricingTable .pricingSignUp a {
+  .priceTableBGBefore .pricingTableFour .pricingSignUp a {
     font-size: 16px;
   }
 }

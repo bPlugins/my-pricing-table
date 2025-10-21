@@ -18,7 +18,7 @@ if (! class_exists('BPPTAdmin')) {
                 'new_item'       => __('New Pricing Table ', 'bpricing'),
                 'edit_item'      => __('Edit Pricing Table ', 'bpricing'),
                 'view_item'      => __('View Pricing Table ', 'bpricing'),
-                'all_items'      => __('All Pricing Tables', 'bpricing'),
+                'all_items'      => is_plugin_active('b-pricing-table/index.php') ?__('My Pricing Table - Legacy', 'bpricing')  :__('All Pricing Tables', 'bpricing'),
                 'not_found'      => __('Sorry, we couldn\'t find the Feed you are looking for.', 'bpricing'),
             ];
             $args = [
@@ -26,7 +26,7 @@ if (! class_exists('BPPTAdmin')) {
                 'description'     => __('Pricing Table Options.', 'bpricing'),
                 'public'          => false,
                 'show_ui'         => true,
-                'show_in_menu'    => true,
+                'show_in_menu'    => is_plugin_active('b-pricing-table/index.php')? 'edit.php?post_type=bptb' : true,
                 'menu_icon'       => 'dashicons-list-view',
                 'query_var'       => true,
                 'rewrite'         => ['slug' => 'my-pricing-table'],
@@ -42,8 +42,8 @@ if (! class_exists('BPPTAdmin')) {
         public static function pricing_table_admin() {
             add_submenu_page(
                 'edit.php?post_type=bppt-pricing-table', //aey slug name ta index.php aer menu aer slug ta hobe
-                __('Help - bPlugins', 'b-pricing-table'),
-                __('Help And Demo', 'b-pricing-table'),
+                __('Help - bPlugins', 'bpricing'),
+                __('Help And Demo', 'bpricing'),
                 'manage_options',
                 'b-pricing-table-block',
                 [__CLASS__, 'bppt_render_dashboard_page']

@@ -69,11 +69,11 @@
   margin-bottom: 0;
 }
 /* Sign UP */
-.pricingTable-signup {
+.pricingTable-signup-three {
   margin-top: auto;
   margin-bottom: 45px;
 }
-.pricingTable .pricingTable-signup a {
+.pricingTable .pricingTable-signup-three a {
   color: #fff;
   background: linear-gradient(#2cc550, #35c296);
   font-size: 22px;
@@ -84,8 +84,9 @@
   border-radius: 5px;
   display: inline-block;
   transition: all 0.3s ease 0s;
+  text-decoration: none;
 }
-.pricingTable .pricingTable-signup a:hover {
+.pricingTable .pricingTable-signup-three a:hover {
   text-shadow: -4px 4px rgba(0, 0, 0, 0.2);
   box-shadow: -5px 5px rgba(0, 0, 0, 0.2);
 }
@@ -94,7 +95,7 @@
   color: #945ad2;
 }
 .pricingTable.purple .price-value,
-.pricingTable.purple .pricingTable-signup a {
+.pricingTable.purple .pricingTable-signup-three a {
   background: linear-gradient(#654caf, #945ad2);
 }
 
@@ -103,7 +104,7 @@
   color: #d55a6f;
 }
 .pricingTable.pink .price-value,
-.pricingTable.pink .pricingTable-signup a {
+.pricingTable.pink .pricingTable-signup-three a {
   background: linear-gradient(#ca3173, #d55a6f);
 }
 @media only screen and (min-width: 992px) {
