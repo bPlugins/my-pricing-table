@@ -23,8 +23,11 @@ if(!class_exists('BPPTPricingTable')) {
 
     }
 
+
+
     public static function load_dependencies() {
       require_once BPPT_PLUGIN_PATH . "includes/class-bpptCPT.php";
+
     }
 
     public static  function bppt_textdomain(){
@@ -37,7 +40,7 @@ if(!class_exists('BPPTPricingTable')) {
             wp_enqueue_script('bppt-admin-script', BPPT_PLUGIN_DIR . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components"], BPPT_PLUGIN_VERSION, true);
             wp_enqueue_style('bppt-dashboard-style', BPPT_PLUGIN_DIR . 'build/admin/dashboard.css', [], BPPT_PLUGIN_VERSION);
         }
-        //Load CSS/JS for post type list or edit page
+        //!Load CSS/JS for post type list or edit page
         if ('edit.php' === $pagenow || 'post.php' === $pagenow) {
             wp_enqueue_style('bppt-admin-post-style', BPPT_PLUGIN_DIR . 'build/admin-post.css', [], BPPT_PLUGIN_VERSION);
             wp_enqueue_script('bppt-admin-post-script', BPPT_PLUGIN_DIR . 'build/admin-post.js', [], BPPT_PLUGIN_VERSION, true);
@@ -358,11 +361,12 @@ if(!class_exists('BPPTPricingTable')) {
     public static function bppt_columns_content_only_pricing($column_name, $post_ID){
       if ($column_name == 'shortCode') {
         //! show content of 'directors_name' column
-        // echo '<input onClick="this.select();" value="[bp-table id=' . esc_attr($post_ID) . ']" >';
+      //  echo '<input onClick="this.select();" value="[bp-table id=' . esc_attr($post_ID) . ']" >';
         echo '<div class="bpptAdminShortcode" id="bpptAdminShortcode-' . esc_attr( $post_ID ) . '">
           <input value="[bp-table id=' . esc_attr( $post_ID ) . ']" onclick="copybpptAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
             <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'bpricing' ) . '</span>
         </div>';
+
       }
     }
 
@@ -394,19 +398,36 @@ if(!class_exists('BPPTPricingTable')) {
     // redirected function
     public static function activation_redirect() {
       add_option('bppt_do_activation_redirect', true);
-      if (is_plugin_active('b-pricing-table-pro/index.php')) {
+             if (is_plugin_active('b-pricing-table-pro/index.php')) {
           deactivate_plugins('b-pricing-table-pro/index.php');
        }
     }
     public static function do_redirect_to_dashboard() {
       if (get_option('bppt_do_activation_redirect')) {
-            delete_option('bppt_do_activation_redirect');
-            if (!is_network_admin() &&!isset($_GET['activate-multi'])) {
-                wp_safe_redirect(admin_url('edit.php?post_type=bppt-pricing-table&page=b-pricing-table-block#/welcome'));
-                exit;
+          delete_option('bppt_do_activation_redirect');
+          if (!is_network_admin() &&!isset($_GET['activate-multi'])) {
+              wp_safe_redirect(admin_url('edit.php?post_type=bppt-pricing-table&page=b-pricing-table-block#/welcome'));
+            exit;
           }
       }
     }
-
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+    // public static function activation_redirect() {
+    //   add_option('bppt_do_activation_redirect', true);
+    //!ata korle my-pricing-table active thakele b-pricing-table ke  deactivate korbe
+    //    if (is_plugin_active('b-pricing-table-pro/index.php')) {
+    //       deactivate_plugins('b-pricing-table-pro/index.php');
+    //    }
+    // }

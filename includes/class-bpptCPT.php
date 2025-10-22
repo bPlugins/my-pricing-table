@@ -9,16 +9,22 @@ if (! class_exists('BPPTAdmin')) {
         }
 
         public static function register_cpt() {
+            $isPricingTableActiveLicence = true;
+            if(function_exists("bptb_fs") && bptb_fs()->can_use_premium_code()) {
+                $isPricingTableActiveLicence = false;
+            }
+
             $labels = [
                 'name'           => __('Pricing Table', 'bpricing'),
-                'menu_name'      => __('Pricing Table', 'bpricing'),
+                'menu_name'      => ((is_plugin_active("b-pricing-table/index.php") || is_plugin_active("b-pricing-table-pro/index.php") ) && $isPricingTableActiveLicence) ? __('Pricing Table - Lagacy', 'bpricing')  :  __('Pricing Table', 'bpricing'),
                 'name_admin_bar' => __('Pricing Table', 'bpricing'),
                 'add_new'        => __('Add New Pricing Table', 'bpricing'),
                 'add_new_item'   => __('Add New Pricing Table ', 'bpricing'),
                 'new_item'       => __('New Pricing Table ', 'bpricing'),
                 'edit_item'      => __('Edit Pricing Table ', 'bpricing'),
                 'view_item'      => __('View Pricing Table ', 'bpricing'),
-                'all_items'      => is_plugin_active('b-pricing-table-pro/index.php') ?__('My Pricing Table - Legacy', 'bpricing')  :__('All Pricing Tables', 'bpricing'),
+                // 'all_items'      => is_plugin_active('b-pricing-table-pro/index.php') ?__('My Pricing Table - Legacy', 'bpricing')  :__('All Pricing Tables', 'bpricing'),
+                'all_items'      => __('All Pricing Tables', 'bpricing'),
                 'not_found'      => __('Sorry, we couldn\'t find the Feed you are looking for.', 'bpricing'),
             ];
             $args = [
@@ -26,7 +32,8 @@ if (! class_exists('BPPTAdmin')) {
                 'description'     => __('Pricing Table Options.', 'bpricing'),
                 'public'          => false,
                 'show_ui'         => true,
-                'show_in_menu'    => is_plugin_active('b-pricing-table-pro/index.php')? 'edit.php?post_type=bptb' : true,
+                // 'show_in_menu'    => is_plugin_active('b-pricing-table-pro/index.php')? 'edit.php?post_type=bptb' : true,
+                'show_in_menu'    => true,
                 'menu_icon'       => 'dashicons-list-view',
                 'query_var'       => true,
                 'rewrite'         => ['slug' => 'my-pricing-table'],
