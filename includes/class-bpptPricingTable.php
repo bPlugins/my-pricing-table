@@ -40,7 +40,7 @@ if(!class_exists('BPPTPricingTable')) {
 
     public static function  admin_enqueue_scripts($screen) {
         global $pagenow;
-        if ('bppt-pricing-table_page_my-pricing-table' === $screen) {
+        if (in_array($screen, ['bppt-pricing-table_page_my-pricing-table', 'bppt-pricing-table_page_' . \BPPT\Admin\Deal::SLUG], true)) {
             $asset_path = BPPT_PLUGIN_PATH . 'build/admin/dashboard.asset.php';
             $asset_file = file_exists( $asset_path ) ? include $asset_path : null;
             $deps       = ( is_array( $asset_file ) && ! empty( $asset_file['dependencies'] ) ) ? $asset_file['dependencies'] : [ 'react', 'react-dom' ];

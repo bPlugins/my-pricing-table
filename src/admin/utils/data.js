@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 const slug = 'my-pricing-table';
 
 export const dashboardInfo = (info) => {
@@ -38,7 +40,63 @@ export const dashboardInfo = (info) => {
 	};
 };
 
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPPT\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'My Pricing Table',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'bpricing'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			cycles: ['lifetime'],
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 5 Pro pricing table layouts, device-based responsive controls and custom CTA button designs.', 'bpricing')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('5 Pro Pricing Table Layouts', 'bpricing'), description: __('Five extra premium designs ready to use', 'bpricing') },
+					{ title: __('Device-Based Responsive Controls', 'bpricing'), description: __('Set columns and sizes per desktop, tablet, mobile', 'bpricing') },
+					{ title: __('Advanced Styling & Layout Options', 'bpricing'), description: __('Fine-tune backgrounds, borders and shadows', 'bpricing') },
+					{ title: __('Advanced Typography Controls', 'bpricing'), description: __('Full font control for titles, prices and features', 'bpricing') },
+					{ title: __('Custom CTA Button Designs', 'bpricing'), description: __('Style buttons with custom colours and hovers', 'bpricing') },
+					{ title: __('Flexible Columns & Spacing', 'bpricing'), description: __('Control column count, gaps and padding', 'bpricing') }
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/b-pricing-table/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'bpricing'),
+				endDate
+			)
+		}
+	};
+};
+
 export const changelogs = [
+	{
+		version: '2.0.1',
+		type: 'new',
+		list: [
+			'Added a Black Friday deal page with live sale prices.',
+		]
+	},
 	{
 		version: '2.0.0',
 		type: 'update',

@@ -3,7 +3,7 @@ Contributors: bplugins,shihabshamim
 Tags: pricing table, comparison table, table, pricing, block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.1
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
@@ -84,6 +84,9 @@ Yes, each table supports a custom call-to-action text and link.
 Yes. You can use your preferred colors and pick a color scheme to match your website.
 
 == Changelog ==
+
+= 2.0.1 =
+* Added a Black Friday deal page with live sale prices.
 
 = 2.0.0 =
 * Major release: Introduced Gutenberg Block with live visual editor.
