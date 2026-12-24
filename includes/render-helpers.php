@@ -1,0 +1,196 @@
+<?php
+/**
+ * Helpers for the block's front-end output (src/render.php).
+ */
+
+if (!defined('ABSPATH')) {
+  exit;
+}
+
+/**
+ * Whether a saved style value can be printed in the block's <style> element.
+ *
+ * Refuses anything that could end the declaration, the rule or the element. An image address is allowed in
+ * url() without quotes: http(s), relative, or an embedded image. Quotes and "&" are refused: esc_attr() turns them into entities, and the ";" of an entity ends a declaration.
+ * The editor uses the same rules: src/utils/cleanCSSValues.js.
+ *
+ * @param string $value Saved value: a colour, length, gradient, font name…
+ * @return bool
+ */
+function bppt_is_safe_css_value($value) {
+  // A plain image address is safe: take it out before the other checks.
+  $value = preg_replace('~\burl\(\s*(?:(?:https?:)?[\w\-./%?=+,@\~#]+|data:image/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)~i', '', $value);
+
+  return !preg_match('~[;{}<>\\\\"\'&\x00-\x08\x0B\x0C\x0E-\x1F]|/\*|\*/|@import|javascript:|(?:url|src|element|expression|paint)\s*\(~i', $value)
+    && substr_count($value, '(') === substr_count($value, ')');
+}
+
+/**
+ * Removes a semicolon at the end of a value, as in "#ff0000;".
+ *
+ * @param string $value Saved value.
+ * @return string
+ */
+function bppt_trim_css_end($value) {
+  return preg_replace('~\s*;\s*$~D', '', $value);
+}
+
+/**
+ * Removes unsafe values from saved styles, so the default is used for them. Safe values are not changed.
+ *
+ * @param mixed $values Saved styles: an array of any depth, or one value.
+ * @return mixed The same styles without the unsafe values; an unsafe single value becomes ''.
+ */
+function bppt_clean_css_values($values) {
+  if (is_string($values)) {
+    $values = bppt_trim_css_end($values);
+
+    return bppt_is_safe_css_value($values) ? $values : '';
+  }
+
+  if (!is_array($values)) {
+    return $values;
+  }
+
+  foreach ($values as $key => $value) {
+    if (is_string($value)) {
+      $value = $values[$key] = bppt_trim_css_end($value);
+    }
+
+    if (is_string($value) && !bppt_is_safe_css_value($value)) {
+      unset($values[$key]);
+    } elseif (is_array($value)) {
+      $values[$key] = bppt_clean_css_values($value);
+    }
+  }
+
+  return $values;
+}
+
+// Color scheme mapper for each theme
+function bppt_get_effective_scheme( $theme, $scheme, $index ) {
+	$schemes = [
+		'demo-1' => [ 'basic', 'standard', 'ultimite' ],
+		'demo-2' => [ 'lemon', 'purple', 'pink', 'sky', 'red' ],
+		'demo-3' => [ 'purple', 'pink' ],
+		'demo-4' => [ 'purple', 'orange' ],
+		'demo-5' => [ 'green', 'blue' ],
+	];
+	$defaults = [
+		'demo-1' => [ 'default', 'standard', 'ultimite' ],
+		'demo-2' => [ 'lemon', 'purple', 'pink', 'sky', 'red' ],
+		'demo-3' => [ 'default', 'purple', 'pink' ],
+		'demo-4' => [ 'default', 'purple', 'orange' ],
+		'demo-5' => [ 'default', 'green', 'blue' ],
+	];
+	$valid = $schemes[ $theme ] ?? [];
+	if ( ! empty( $scheme ) && 'default' !== $scheme && in_array( $scheme, $valid, true ) ) {
+		return $scheme;
+	}
+	$def = $defaults[ $theme ] ?? $defaults['demo-1'];
+	return $def[ $index % count( $def ) ];
+}
+
+// Helper functions for CSS generation
+function bppt_get_bg_css( $bg ) {
+	if ( empty( $bg ) ) {
+		return '';
+	}
+	if ( is_string( $bg ) ) {
+		return 'background: ' . esc_attr( $bg ) . ' !important;';
+	}
+	if ( is_array( $bg ) && ! empty( $bg['color'] ) ) {
+		return 'background: ' . esc_attr( $bg['color'] ) . ' !important;';
+	}
+	if ( is_array( $bg ) && ! empty( $bg['type'] ) && 'gradient' === $bg['type'] && ! empty( $bg['gradient'] ) ) {
+		return 'background: ' . esc_attr( $bg['gradient'] ) . ' !important;';
+	}
+	return '';
+}
+
+function bppt_get_box_css( $box ) {
+	if ( empty( $box ) || ! is_array( $box ) ) {
+		return '';
+	}
+	$t = ! empty( $box['top'] ) ? $box['top'] : '0px';
+	$r = ! empty( $box['right'] ) ? $box['right'] : '0px';
+	$b = ! empty( $box['bottom'] ) ? $box['bottom'] : '0px';
+	$l = ! empty( $box['left'] ) ? $box['left'] : '0px';
+	return "{$t} {$r} {$b} {$l}";
+}
+
+function bppt_get_typo_css( $typo, $device = 'desktop' ) {
+	if ( empty( $typo ) || ! is_array( $typo ) ) {
+		return '';
+	}
+	$css = '';
+	if ( ! empty( $typo['fontFamily'] ) && 'Default' !== $typo['fontFamily'] ) {
+		$css .= 'font-family: "' . esc_attr( $typo['fontFamily'] ) . '", sans-serif !important; ';
+	}
+	if ( ! empty( $typo['fontWeight'] ) ) {
+		$css .= 'font-weight: ' . esc_attr( $typo['fontWeight'] ) . ' !important; ';
+	}
+	if ( ! empty( $typo['fontStyle'] ) ) {
+		$css .= 'font-style: ' . esc_attr( $typo['fontStyle'] ) . ' !important; ';
+	}
+	if ( ! empty( $typo['textTransform'] ) ) {
+		$css .= 'text-transform: ' . esc_attr( $typo['textTransform'] ) . ' !important; ';
+	}
+	if ( ! empty( $typo['lineHeight'] ) ) {
+		$lh = is_numeric( $typo['lineHeight'] ) ? $typo['lineHeight'] . 'px' : $typo['lineHeight'];
+		$css .= 'line-height: ' . esc_attr( $lh ) . ' !important; ';
+	}
+	if ( ! empty( $typo['letterSpace'] ) ) {
+		$ls = is_numeric( $typo['letterSpace'] ) ? $typo['letterSpace'] . 'px' : $typo['letterSpace'];
+		$css .= 'letter-spacing: ' . esc_attr( $ls ) . ' !important; ';
+	}
+	if ( ! empty( $typo['fontSize'] ) ) {
+		$fs = is_array( $typo['fontSize'] ) ? ( $typo['fontSize'][$device] ?? $typo['fontSize']['desktop'] ?? '' ) : $typo['fontSize'];
+		if ( ! empty( $fs ) ) {
+			$fs = is_numeric( $fs ) ? $fs . 'px' : $fs;
+			$css .= 'font-size: ' . esc_attr( $fs ) . ' !important; ';
+		}
+	}
+	return $css;
+}
+
+function bppt_get_responsive_typo_css( $typo, $device = 'desktop' ) {
+	if ( empty( $typo ) || ! is_array( $typo ) || empty( $typo['fontSize'] ) ) {
+		return '';
+	}
+	$fs = is_array( $typo['fontSize'] ) ? ( $typo['fontSize'][$device] ?? '' ) : ( 'desktop' === $device ? $typo['fontSize'] : '' );
+	if ( empty( $fs ) ) {
+		return '';
+	}
+	$fs = is_numeric( $fs ) ? $fs . 'px' : $fs;
+	return 'font-size: ' . esc_attr( $fs ) . ' !important; ';
+}
+
+function bppt_get_shadow_css( $shadows ) {
+	if ( empty( $shadows ) || ! is_array( $shadows ) ) {
+		return '';
+	}
+	$parts = [];
+	foreach ( $shadows as $s ) {
+		if ( ! is_array( $s ) ) {
+			continue;
+		}
+		$h     = ! empty( $s['hOffset'] ) ? $s['hOffset'] : '0px';
+		$v     = ! empty( $s['vOffset'] ) ? $s['vOffset'] : '0px';
+		$b     = ! empty( $s['blur'] ) ? $s['blur'] : '0px';
+		$sp    = ! empty( $s['spread'] ) ? $s['spread'] : ( ! empty( $s['spreed'] ) ? $s['spreed'] : '0px' );
+		$c     = ! empty( $s['color'] ) ? $s['color'] : 'rgba(0,0,0,0.1)';
+		$inset = ! empty( $s['inset'] ) || ! empty( $s['isInset'] ) ? 'inset' : '';
+		$parts[] = trim( "{$h} {$v} {$b} {$sp} {$c} {$inset}" );
+	}
+	return ! empty( $parts ) ? 'box-shadow: ' . implode( ', ', $parts ) . ' !important;' : '';
+}
+
+function bppt_get_border_css( $style, $width, $color ) {
+	if ( empty( $style ) || 'none' === $style ) {
+		return '';
+	}
+	$w = ! empty( $width ) ? $width : '1px';
+	$c = ! empty( $color ) ? $color : '#e0e0e0';
+	return 'border: ' . esc_attr( $w ) . ' ' . esc_attr( $style ) . ' ' . esc_attr( $c ) . ' !important;';
+}

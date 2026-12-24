@@ -1,10 +1,13 @@
 # Shortcode & Frontend Templates
 
+> **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
+> `[bppt-table]` is the same shortcode; `[bp-table]` stays forever. Generic selectors in `public/css` and `style.scss` are scoped with `:where(<all five containers>)`: same specificity, and the overlap between templates (known issue 12) is kept on purpose. `html { scroll-behavior }` applies only to pages with a table.
+
 ## Shortcode
 
 **Tag:** `[bp-table id=XX]`  
 **Handler:** `BPPTPricingTable::bppt_bprincing_table()`  
-**File:** `includes/class-bpptPricingTable.php` (line 64–301)
+**File:** `includes/class-bpptPricingTable.php`
 
 ### How It Works
 
@@ -247,18 +250,22 @@ All output is escaped:
 
 ---
 
-## Asset Registration
+## Verified for 2.0.1 (overrides anything above that differs)
 
-**Method:** `BPPTPricingTable::bppt_register_assets()`  
-**Hook:** `wp_enqueue_scripts`
+**Handler:** `BPPTPricingTable::bppt_bprincing_table()` in `includes/class-bpptPricingTable.php`. The metabox fields, this markup and `public/css` are unchanged since 1.0.1.
 
-All 5 template CSS files and the Google Font are **registered** (not enqueued) on every page. They are **only enqueued** when the specific template's shortcode is rendered. This ensures zero CSS overhead on pages without pricing tables.
+- **Colour scheme on demo-3 is not applied.** `$color_scheme3` is read but never printed, so all demo-3 cards are green. The `.purple` and `.pink` rules only work in the block.
+- Every table also prints an empty `div.priceTableBGBefore` and `div.priceTableGradient` when it uses another template.
+- Units: `/unit` in demo-1, 2 and 5; no slash in demo-3 and 4. (The block adds a slash in demo-3.)
+- Button text and link are printed as saved; an empty link gives `href=""`.
+- An unknown or missing id outputs only whitespace.
+- There is no post status check: a draft or trashed table that still has its meta renders.
+- demo-4 and 5 use fixed classes `columns-3 columns-tablet-2 columns-mobile-1`. demo-1 has no column rule: cards wrap at `min-width: 280px`.
 
-| Handle | File |
-|---|---|
-| `google_font` | Google Fonts Lato (400,700) |
-| `bppt_pt_style_1` | `public/css/pricing-table-1.css` |
-| `bppt_pt_style_2` | `public/css/pricing-table-2.css` |
-| `bppt_pt_style_3` | `public/css/pricing-table-3.css` |
-| `bppt_pt_style_4` | `public/css/pricing-table-4.css` |
-| `bppt_pt_style_5` | `public/css/pricing-table-5.css` |
+## Stylesheet loading
+
+All five template sheets **and** Google Fonts load on **every frontend page**, with or without a table (`bppt_enqueue_block_assets()` on `enqueue_block_assets`). In 1.0.1 only the used template loaded.
+
+The sheets use generic global selectors (`.plan`, `.hot`, `.basic`, `.standard`, `.price span`, `.pricingTable`, `.pricingTable .title`, `.bttn`, and `html { scroll-behavior: smooth }`), so they can affect themes and each other.
+
+The block's own sheet (`build/view.css`, handle `bppt-pricing-table-style`) also contains rules for the classic class names. Whether it reaches a page with a classic table decides how that table looks: see issue 1 in [12-known-issues.md](12-known-issues.md).

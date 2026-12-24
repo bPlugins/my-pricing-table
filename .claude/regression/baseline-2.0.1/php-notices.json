@@ -1,0 +1,16 @@
+{
+    "legacy-demo-3-no-features": [
+        "class-bpptPricingTable.php:252 Undefined array key \"plan_features\"",
+        "class-bpptPricingTable.php:252 foreach() argument must be of type array|object, null given"
+    ],
+    "legacy-plans-key-missing": [
+        "class-bpptPricingTable.php:143 Undefined array key \"pricing_table\""
+    ],
+    "wp_head": [
+        "fields.class.php:14 Creation of dynamic property CSF_Field_image_select::$field is deprecated",
+        "fields.class.php:15 Creation of dynamic property CSF_Field_image_select::$value is deprecated",
+        "fields.class.php:16 Creation of dynamic property CSF_Field_image_select::$unique is deprecated",
+        "fields.class.php:17 Creation of dynamic property CSF_Field_image_select::$where is deprecated",
+        "fields.class.php:18 Creation of dynamic property CSF_Field_image_select::$parent is deprecated"
+    ]
+}

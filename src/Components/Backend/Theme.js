@@ -33,7 +33,7 @@ const Theme = ({ attributes }) => {
 						return (
 							<div key={i} className={`plan ${schemeClass} bppt-plan-${i}`.trim()}>
 								<div className="plan-inner">
-									{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'bpricing')}</div>}
+									{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'my-pricing-table')}</div>}
 									<div className="plan-entry-title">
 										<h3>{tbl.name}</h3>
 										<div className="price">
@@ -52,7 +52,7 @@ const Theme = ({ attributes }) => {
 											target={tbl.btnNewTab ? '_blank' : undefined}
 											rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 										>
-											{tbl.btnText || __('Choose Plan', 'bpricing')}
+											{tbl.btnText || __('Choose Plan', 'my-pricing-table')}
 										</a>
 									</div>
 								</div>
@@ -70,7 +70,7 @@ const Theme = ({ attributes }) => {
 						const schemeClass = scheme && scheme !== 'default' ? scheme : '';
 						return (
 							<div key={i} className={`pricingTableTwo ${schemeClass} bppt-plan-${i}`.trim()}>
-								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'bpricing')}</div>}
+								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'my-pricing-table')}</div>}
 								<div>
 									<div className="pricingTable-header">
 										<h3 className="title">{tbl.name}</h3>
@@ -90,7 +90,7 @@ const Theme = ({ attributes }) => {
 											target={tbl.btnNewTab ? '_blank' : undefined}
 											rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 										>
-											{tbl.btnText || __('Choose Plan', 'bpricing')}
+											{tbl.btnText || __('Choose Plan', 'my-pricing-table')}
 										</a>
 									</div>
 								</div>
@@ -108,7 +108,7 @@ const Theme = ({ attributes }) => {
 						const schemeClass = scheme && scheme !== 'default' ? scheme : '';
 						return (
 							<div key={i} className={`pricingTable ${schemeClass} bppt-plan-${i}`.trim()}>
-								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'bpricing')}</div>}
+								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'my-pricing-table')}</div>}
 								<div className="pricingTable-header">
 									<h3 className="title">{tbl.name}</h3>
 								</div>
@@ -129,7 +129,7 @@ const Theme = ({ attributes }) => {
 										target={tbl.btnNewTab ? '_blank' : undefined}
 										rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 									>
-										{tbl.btnText || __('Choose Plan', 'bpricing')}
+										{tbl.btnText || __('Choose Plan', 'my-pricing-table')}
 									</a>
 								</div>
 							</div>
@@ -147,7 +147,7 @@ const Theme = ({ attributes }) => {
 						return (
 							<div key={i} className={`pricingTableFour ${schemeClass} bppt-plan-${i}`.trim()}>
 								<div className="pricingContent">
-									{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'bpricing')}</div>}
+									{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'my-pricing-table')}</div>}
 									<div>
 										<div className="pricingHeader">
 											<h3 className="title">{tbl.name}</h3>
@@ -175,7 +175,7 @@ const Theme = ({ attributes }) => {
 												target={tbl.btnNewTab ? '_blank' : undefined}
 												rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 											>
-												{tbl.btnText || __('Choose Plan', 'bpricing')}
+												{tbl.btnText || __('Choose Plan', 'my-pricing-table')}
 											</a>
 										</div>
 									</div>
@@ -195,7 +195,7 @@ const Theme = ({ attributes }) => {
 						const schemeClass = scheme && scheme !== 'default' ? scheme : '';
 						return (
 							<div key={i} className={`pricingTable ${schemeClass} bppt-plan-${i}`.trim()}>
-								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'bpricing')}</div>}
+								{tbl.isFeatured && <div className="hot">{tbl.badge || __('Hot', 'my-pricing-table')}</div>}
 								<div>
 									<div className="pricingHeader">
 										<h3 className="title">{tbl.name}</h3>
@@ -222,7 +222,7 @@ const Theme = ({ attributes }) => {
 										target={tbl.btnNewTab ? '_blank' : undefined}
 										rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 									>
-										{tbl.btnText || __('Choose Plan', 'bpricing')}
+										{tbl.btnText || __('Choose Plan', 'my-pricing-table')}
 									</a>
 								</div>
 							</div>

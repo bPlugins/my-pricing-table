@@ -3,7 +3,7 @@
 ## Overview
 
 **File:** `inc/metabox-options.php`  
-**Framework:** Codestar Framework (CSF) v2.2.6  
+**Framework:** Codestar Framework (CSF) v2.3.1, bPlugins build v2.3.1-bpl.2 (2.2.6 up to plugin version 2.0.1)  
 **Meta Key:** `_bpptable_`  
 **Post Type:** `bppt-pricing-table`
 
@@ -165,3 +165,13 @@ Shortcode reads via get_post_meta($id, '_bpptable_', true)
 Template renders based on $pricing_metas['pricing_demo']
 Each plan from $pricing_metas['pricing_table'] array
 ```
+
+## Saving behaviour (verified in `inc/csf/classes/metabox-options.class.php`)
+
+- `save_meta_box()` rebuilds the whole array from the **defined top-level fields** and overwrites `_bpptable_`. A top-level field that is no longer defined loses its value at the next save. A sub-field removed from the group is no longer in the form, so it is lost too.
+- Values pass `wp_kses_post`, not `sanitize_text_field`. Output is escaped in the shortcode.
+- "Restore" (`_reset`) deletes the meta.
+- Switches and checkboxes are stored as `'1'` or `''`. The shortcode compares strictly with `'1'`.
+- `pricing_demo` has an array default (`array('demo-1')`), but a saved value is a string such as `demo-1`.
+- "None" colour is stored as `none`, and `none` is printed as a class.
+- Option labels: `﷼` is shown as "rial".

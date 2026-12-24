@@ -51,14 +51,14 @@ const Style = ({ attributes, setAttributes }) => {
 	return (
 		<>
 			<div style={{ margin: '10px 16px', padding: '10px', background: '#f0f6fc', border: '1px solid #c8d7e1', borderRadius: '4px', fontSize: '12px' }}>
-				<strong>{__('Current Theme Styling:', 'bpricing')}</strong>{' '}
+				<strong>{__('Current Theme Styling:', 'my-pricing-table')}</strong>{' '}
 				<span style={{ color: '#007cba' }}>{currentThemeName}</span>
 			</div>
 
 			{/* Container */}
-			<PanelBody className="bPlPanelBody" title={__('Container', 'bpricing')} initialOpen={true}>
+			<PanelBody className="bPlPanelBody" title={__('Container', 'my-pricing-table')} initialOpen={true}>
 				<Background
-					label={__('Container Background:', 'bpricing')}
+					label={__('Container Background:', 'my-pricing-table')}
 					value={currentStyle.wrapBg}
 					onChange={val => updateStyle('wrapBg', val)}
 					defaults={currentDefault.wrapBg}
@@ -66,7 +66,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<BoxControl
-						label={__('Container Padding:', 'bpricing')}
+						label={__('Container Padding:', 'my-pricing-table')}
 						values={currentStyle.wrapPadding}
 						onChange={val => updateStyle('wrapPadding', val)}
 						resetValues={currentDefault.wrapPadding}
@@ -75,7 +75,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<BoxControl
-						label={__('Container Margin:', 'bpricing')}
+						label={__('Container Margin:', 'my-pricing-table')}
 						values={currentStyle.wrapMargin}
 						onChange={val => updateStyle('wrapMargin', val)}
 						resetValues={currentDefault.wrapMargin}
@@ -84,7 +84,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<PanelRow style={{ marginTop: '16px' }}>
 					<UnitControl
-						label={__('Border Radius:', 'bpricing')}
+						label={__('Border Radius:', 'my-pricing-table')}
 						labelPosition="left"
 						value={currentStyle.wrapRadius}
 						onChange={val => updateStyle('wrapRadius', val)}
@@ -93,9 +93,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Card */}
-			<PanelBody className="bPlPanelBody" title={__('Card', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Card', 'my-pricing-table')} initialOpen={false}>
 				<Background
-					label={__('Card Background:', 'bpricing')}
+					label={__('Card Background:', 'my-pricing-table')}
 					value={currentStyle.cardBg}
 					onChange={val => updateStyle('cardBg', val)}
 					defaults={currentDefault.cardBg}
@@ -103,7 +103,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<BoxControl
-						label={__('Card Padding:', 'bpricing')}
+						label={__('Card Padding:', 'my-pricing-table')}
 						values={currentStyle.cardPadding}
 						onChange={val => updateStyle('cardPadding', val)}
 						resetValues={currentDefault.cardPadding}
@@ -112,7 +112,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<BoxControl
-						label={__('Card Margin:', 'bpricing')}
+						label={__('Card Margin:', 'my-pricing-table')}
 						values={currentStyle.cardMargin}
 						onChange={val => updateStyle('cardMargin', val)}
 						resetValues={currentDefault.cardMargin}
@@ -121,14 +121,14 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<SelectControl
-						label={__('Border Style:', 'bpricing')}
+						label={__('Border Style:', 'my-pricing-table')}
 						value={currentStyle.cardBorderStyle || 'none'}
 						options={[
-							{ label: __('None', 'bpricing'), value: 'none' },
-							{ label: __('Solid', 'bpricing'), value: 'solid' },
-							{ label: __('Dashed', 'bpricing'), value: 'dashed' },
-							{ label: __('Dotted', 'bpricing'), value: 'dotted' },
-							{ label: __('Double', 'bpricing'), value: 'double' }
+							{ label: __('None', 'my-pricing-table'), value: 'none' },
+							{ label: __('Solid', 'my-pricing-table'), value: 'solid' },
+							{ label: __('Dashed', 'my-pricing-table'), value: 'dashed' },
+							{ label: __('Dotted', 'my-pricing-table'), value: 'dotted' },
+							{ label: __('Double', 'my-pricing-table'), value: 'double' }
 						]}
 						onChange={val => updateStyle('cardBorderStyle', val)}
 					/>
@@ -138,7 +138,7 @@ const Style = ({ attributes, setAttributes }) => {
 					<>
 						<PanelRow style={{ marginTop: '12px' }}>
 							<UnitControl
-								label={__('Border Width:', 'bpricing')}
+								label={__('Border Width:', 'my-pricing-table')}
 								labelPosition="left"
 								value={currentStyle.cardBorderWidth || '1px'}
 								onChange={val => updateStyle('cardBorderWidth', val)}
@@ -147,7 +147,7 @@ const Style = ({ attributes, setAttributes }) => {
 						</PanelRow>
 						<div style={{ marginTop: '12px' }}>
 							<ColorControl
-								label={__('Border Color:', 'bpricing')}
+								label={__('Border Color:', 'my-pricing-table')}
 								value={currentStyle.cardBorderColor || '#e0e0e0'}
 								onChange={val => updateStyle('cardBorderColor', val)}
 								defaultColor={currentDefault.cardBorderColor || '#e0e0e0'}
@@ -158,7 +158,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<PanelRow style={{ marginTop: '16px' }}>
 					<UnitControl
-						label={__('Border Radius:', 'bpricing')}
+						label={__('Border Radius:', 'my-pricing-table')}
 						labelPosition="left"
 						value={currentStyle.cardRadius}
 						onChange={val => updateStyle('cardRadius', val)}
@@ -167,7 +167,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<ShadowControl
-						label={__('Card Shadow:', 'bpricing')}
+						label={__('Card Shadow:', 'my-pricing-table')}
 						value={currentStyle.cardShadow}
 						onChange={val => updateStyle('cardShadow', val)}
 						defaults={currentDefault.cardShadow}
@@ -176,9 +176,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Header & Title */}
-			<PanelBody className="bPlPanelBody" title={__('Header & Title', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Header & Title', 'my-pricing-table')} initialOpen={false}>
 				<ColorControl
-					label={__('Title Color:', 'bpricing')}
+					label={__('Title Color:', 'my-pricing-table')}
 					value={currentStyle.titleColor}
 					onChange={val => updateStyle('titleColor', val)}
 					defaultColor={currentDefault.titleColor}
@@ -186,13 +186,13 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<SelectControl
-						label={__('Title Alignment:', 'bpricing')}
+						label={__('Title Alignment:', 'my-pricing-table')}
 						value={currentStyle.titleAlign || 'default'}
 						options={[
-							{ label: __('Default', 'bpricing'), value: 'default' },
-							{ label: __('Left', 'bpricing'), value: 'left' },
-							{ label: __('Center', 'bpricing'), value: 'center' },
-							{ label: __('Right', 'bpricing'), value: 'right' }
+							{ label: __('Default', 'my-pricing-table'), value: 'default' },
+							{ label: __('Left', 'my-pricing-table'), value: 'left' },
+							{ label: __('Center', 'my-pricing-table'), value: 'center' },
+							{ label: __('Right', 'my-pricing-table'), value: 'right' }
 						]}
 						onChange={val => updateStyle('titleAlign', val)}
 					/>
@@ -200,7 +200,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<Typography
-						label={__('Title Typography:', 'bpricing')}
+						label={__('Title Typography:', 'my-pricing-table')}
 						value={currentStyle.titleTypo}
 						onChange={val => updateStyle('titleTypo', val)}
 						defaults={currentDefault.titleTypo}
@@ -209,9 +209,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Price & Billing Period */}
-			<PanelBody className="bPlPanelBody" title={__('Price & Period', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Price & Period', 'my-pricing-table')} initialOpen={false}>
 				<ColorControl
-					label={__('Price Color:', 'bpricing')}
+					label={__('Price Color:', 'my-pricing-table')}
 					value={currentStyle.priceColor}
 					onChange={val => updateStyle('priceColor', val)}
 					defaultColor={currentDefault.priceColor}
@@ -220,7 +220,7 @@ const Style = ({ attributes, setAttributes }) => {
 				{(theme === 'demo-1' || theme === 'demo-3') && (
 					<div style={{ marginTop: '14px' }}>
 						<ColorControl
-							label={__('Price Badge / Bar Background:', 'bpricing')}
+							label={__('Price Badge / Bar Background:', 'my-pricing-table')}
 							value={currentStyle.priceBg}
 							onChange={val => updateStyle('priceBg', val)}
 							defaultColor={currentDefault.priceBg}
@@ -230,7 +230,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<Typography
-						label={__('Price Typography:', 'bpricing')}
+						label={__('Price Typography:', 'my-pricing-table')}
 						value={currentStyle.priceTypo}
 						onChange={val => updateStyle('priceTypo', val)}
 						defaults={currentDefault.priceTypo}
@@ -239,7 +239,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<ColorControl
-						label={__('Period / Unit Color:', 'bpricing')}
+						label={__('Period / Unit Color:', 'my-pricing-table')}
 						value={currentStyle.unitColor}
 						onChange={val => updateStyle('unitColor', val)}
 						defaultColor={currentDefault.unitColor}
@@ -248,7 +248,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<Typography
-						label={__('Period / Unit Typography:', 'bpricing')}
+						label={__('Period / Unit Typography:', 'my-pricing-table')}
 						value={currentStyle.unitTypo}
 						onChange={val => updateStyle('unitTypo', val)}
 						defaults={currentDefault.unitTypo}
@@ -257,9 +257,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Features List */}
-			<PanelBody className="bPlPanelBody" title={__('Features List', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Features List', 'my-pricing-table')} initialOpen={false}>
 				<ColorControl
-					label={__('Feature Text Color:', 'bpricing')}
+					label={__('Feature Text Color:', 'my-pricing-table')}
 					value={currentStyle.featureColor}
 					onChange={val => updateStyle('featureColor', val)}
 					defaultColor={currentDefault.featureColor}
@@ -267,7 +267,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<ColorControl
-						label={__('Disabled Feature Color:', 'bpricing')}
+						label={__('Disabled Feature Color:', 'my-pricing-table')}
 						value={currentStyle.featureDisabledColor}
 						onChange={val => updateStyle('featureDisabledColor', val)}
 						defaultColor={currentDefault.featureDisabledColor || '#aaaaaa'}
@@ -276,7 +276,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<Typography
-						label={__('Feature Typography:', 'bpricing')}
+						label={__('Feature Typography:', 'my-pricing-table')}
 						value={currentStyle.featureTypo}
 						onChange={val => updateStyle('featureTypo', val)}
 						defaults={currentDefault.featureTypo}
@@ -285,9 +285,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Featured Badge */}
-			<PanelBody className="bPlPanelBody" title={__('Featured Badge', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Featured Badge', 'my-pricing-table')} initialOpen={false}>
 				<ColorsControl
-					label={__('Badge Colors:', 'bpricing')}
+					label={__('Badge Colors:', 'my-pricing-table')}
 					value={currentStyle.badgeColors}
 					onChange={val => {
 						const bgVal = val?.bgType === 'gradient' && val?.gradient ? val.gradient : val?.bg;
@@ -302,7 +302,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<ColorsControl
-						label={__('Hover Colors:', 'bpricing')}
+						label={__('Hover Colors:', 'my-pricing-table')}
 						value={currentStyle.badgeHoverColors}
 						onChange={val => {
 							const bgVal = val?.bgType === 'gradient' && val?.gradient ? val.gradient : val?.bg;
@@ -318,7 +318,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<PanelRow style={{ marginTop: '16px' }}>
 					<UnitControl
-						label={__('Badge Border Radius:', 'bpricing')}
+						label={__('Badge Border Radius:', 'my-pricing-table')}
 						labelPosition="left"
 						value={currentStyle.badgeRadius || '3px'}
 						onChange={val => updateStyle('badgeRadius', val)}
@@ -328,9 +328,9 @@ const Style = ({ attributes, setAttributes }) => {
 			</PanelBody>
 
 			{/* Button */}
-			<PanelBody className="bPlPanelBody" title={__('Button', 'bpricing')} initialOpen={false}>
+			<PanelBody className="bPlPanelBody" title={__('Button', 'my-pricing-table')} initialOpen={false}>
 				<ColorsControl
-					label={__('Button Colors:', 'bpricing')}
+					label={__('Button Colors:', 'my-pricing-table')}
 					value={currentStyle.btnColors}
 					onChange={val => updateStyle('btnColors', val)}
 					defaults={currentDefault.btnColors}
@@ -338,7 +338,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<ColorsControl
-						label={__('Hover Colors:', 'bpricing')}
+						label={__('Hover Colors:', 'my-pricing-table')}
 						value={currentStyle.btnHoverColors}
 						onChange={val => updateStyle('btnHoverColors', val)}
 						defaults={currentDefault.btnHoverColors}
@@ -347,7 +347,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '14px' }}>
 					<Typography
-						label={__('Button Typography:', 'bpricing')}
+						label={__('Button Typography:', 'my-pricing-table')}
 						value={currentStyle.btnTypo}
 						onChange={val => updateStyle('btnTypo', val)}
 						defaults={currentDefault.btnTypo}
@@ -356,7 +356,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<BoxControl
-						label={__('Button Padding:', 'bpricing')}
+						label={__('Button Padding:', 'my-pricing-table')}
 						values={currentStyle.btnPadding}
 						onChange={val => updateStyle('btnPadding', val)}
 						resetValues={currentDefault.btnPadding}
@@ -365,14 +365,14 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<SelectControl
-						label={__('Button Border Style:', 'bpricing')}
+						label={__('Button Border Style:', 'my-pricing-table')}
 						value={currentStyle.btnBorderStyle || 'none'}
 						options={[
-							{ label: __('None', 'bpricing'), value: 'none' },
-							{ label: __('Solid', 'bpricing'), value: 'solid' },
-							{ label: __('Dashed', 'bpricing'), value: 'dashed' },
-							{ label: __('Dotted', 'bpricing'), value: 'dotted' },
-							{ label: __('Double', 'bpricing'), value: 'double' }
+							{ label: __('None', 'my-pricing-table'), value: 'none' },
+							{ label: __('Solid', 'my-pricing-table'), value: 'solid' },
+							{ label: __('Dashed', 'my-pricing-table'), value: 'dashed' },
+							{ label: __('Dotted', 'my-pricing-table'), value: 'dotted' },
+							{ label: __('Double', 'my-pricing-table'), value: 'double' }
 						]}
 						onChange={val => updateStyle('btnBorderStyle', val)}
 					/>
@@ -382,7 +382,7 @@ const Style = ({ attributes, setAttributes }) => {
 					<>
 						<PanelRow style={{ marginTop: '12px' }}>
 							<UnitControl
-								label={__('Button Border Width:', 'bpricing')}
+								label={__('Button Border Width:', 'my-pricing-table')}
 								labelPosition="left"
 								value={currentStyle.btnBorderWidth || '1px'}
 								onChange={val => updateStyle('btnBorderWidth', val)}
@@ -391,7 +391,7 @@ const Style = ({ attributes, setAttributes }) => {
 						</PanelRow>
 						<div style={{ marginTop: '12px' }}>
 							<ColorControl
-								label={__('Button Border Color:', 'bpricing')}
+								label={__('Button Border Color:', 'my-pricing-table')}
 								value={currentStyle.btnBorderColor || '#323232'}
 								onChange={val => updateStyle('btnBorderColor', val)}
 								defaultColor={currentDefault.btnBorderColor || '#323232'}
@@ -402,7 +402,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<PanelRow style={{ marginTop: '16px' }}>
 					<UnitControl
-						label={__('Button Border Radius:', 'bpricing')}
+						label={__('Button Border Radius:', 'my-pricing-table')}
 						labelPosition="left"
 						value={currentStyle.btnRadius}
 						onChange={val => updateStyle('btnRadius', val)}
@@ -411,7 +411,7 @@ const Style = ({ attributes, setAttributes }) => {
 
 				<div style={{ marginTop: '16px' }}>
 					<ShadowControl
-						label={__('Button Shadow:', 'bpricing')}
+						label={__('Button Shadow:', 'my-pricing-table')}
 						value={currentStyle.btnShadow}
 						onChange={val => updateStyle('btnShadow', val)}
 						defaults={currentDefault.btnShadow || []}

@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpcs:
+    name: PHPCS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer, cs2pr
+
+      - name: Install coding standards
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            "wp-coding-standards/wpcs:^3.1" \
+            "phpcompatibility/phpcompatibility-wp:^2.1"
+          echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
+
+      - name: Run PHPCS
+        run: phpcs --report-full --report-checkstyle=phpcs-report.xml
+
+      - name: Annotate findings
+        if: ${{ always() && hashFiles('phpcs-report.xml') != '' }}
+        run: cs2pr --graceful-warnings phpcs-report.xml || true
+
+  block-contract:
+    name: Saved blocks stay valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: node .github/scripts/check-block-contract.js
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Check only what ships; the folder name must match the plugin slug.
+      - name: Prepare plugin files
+        run: |
+          bash stage-dist.sh "$RUNNER_TEMP"
+
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ${{ runner.temp }}/my-pricing-table
+          # Third-party Codestar Framework, with its own text domain and prefix. The same exclusion as in phpcs.xml.dist.
+          exclude-directories: inc/csf

@@ -1,4 +1,4 @@
-html {
+html:has(:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient)) {
   scroll-behavior: smooth;
 }
 .priceTableBGBefore.columns-1 .pricingTableFour {

@@ -1,8 +1,12 @@
 import { tabBreakpoint, mobileBreakpoint } from '../../../../bpl-tools/utils/data';
 import { getMergedThemeStyle, generateThemeCSS } from '../../utils/themeStyles';
+import { cleanCSSValues } from '../../utils/cleanCSSValues';
 
 const Style = ({ attributes, clientId }) => {
-	const { theme = 'demo-1', tables = [], columns, columnGap, rowGap, styles = {} } = attributes;
+	const { theme = 'demo-1' } = attributes;
+	const { columns, columnGap, rowGap } = cleanCSSValues({ columns: attributes.columns, columnGap: attributes.columnGap, rowGap: attributes.rowGap });
+	const styles = cleanCSSValues(attributes.styles || {});
+	const tables = (attributes.tables || []).map(({ headerBg, priceBg, btnBg, btnColor, cardBg }) => cleanCSSValues({ headerBg, priceBg, btnBg, btnColor, cardBg }));
 
 	const cols = typeof columns === 'object' && columns !== null
 		? { desktop: 3, tablet: 2, mobile: 1, ...columns }
