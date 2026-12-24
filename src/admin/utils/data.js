@@ -1,9 +1,10 @@
-import { __, sprintf } from '@wordpress/i18n';
+import logo from '../assets/logo.png';
+import thumbnail from '../assets/icon.svg';
 
 const slug = 'my-pricing-table';
 
 export const dashboardInfo = (info) => {
-	const { version, hasPro, adminUrl } = info;
+	const { version, adminUrl, googleFonts, googleFontsNonce } = info;
 
 	return {
 		name: `My Pricing Table`,
@@ -11,85 +12,39 @@ export const dashboardInfo = (info) => {
 		description: 'A lightweight WordPress plugin that helps you create and embed beautiful, responsive pricing tables in minutes.',
 		slug,
 		version,
-		isPremium:true,
-		hasPro,
+		isPremium: false,
 		adminUrl,
-		displayOurPlugins: true,
-		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/my-pricing-table/assets/icon.svg?rev=3623305`,
-			thumbnail: `https://ps.w.org/my-pricing-table/assets/icon.svg?rev=3623305`,
-		},
-		logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-		banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+		googleFonts,
+		googleFontsNonce,
+		media: { logo, thumbnail },
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
 			landing: `https://pricing-table.bplugins.com/`,
 			docs: `https://bplugins.com/support/`,
-			pricing: `https://bplugins.com/products/${slug}/pricing`,
+			pricing: 'https://bplugins.com/products/b-pricing-table/pricing/',
 		},
 		startButton: {
 			label: 'Add New Table',
 			url: `post-new.php?post_type=bppt-pricing-table`
-		},
-		freemius: {
-			product_id: 19836,
-			plan_id: 32912,
-			public_key: 'pk_a175d9d65767cc56ca88c39e031a9'
-		}
-	};
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPPT\Admin\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'My Pricing Table',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'bpricing'),
-			licenses: [1, 3, null],
-			featured: 'unlimited',
-			cycles: ['lifetime'],
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 5 Pro pricing table layouts, device-based responsive controls and custom CTA button designs.', 'bpricing')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('5 Pro Pricing Table Layouts', 'bpricing'), description: __('Five extra premium designs ready to use', 'bpricing') },
-					{ title: __('Device-Based Responsive Controls', 'bpricing'), description: __('Set columns and sizes per desktop, tablet, mobile', 'bpricing') },
-					{ title: __('Advanced Styling & Layout Options', 'bpricing'), description: __('Fine-tune backgrounds, borders and shadows', 'bpricing') },
-					{ title: __('Advanced Typography Controls', 'bpricing'), description: __('Full font control for titles, prices and features', 'bpricing') },
-					{ title: __('Custom CTA Button Designs', 'bpricing'), description: __('Style buttons with custom colours and hovers', 'bpricing') },
-					{ title: __('Flexible Columns & Spacing', 'bpricing'), description: __('Control column count, gaps and padding', 'bpricing') }
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/b-pricing-table/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'bpricing'),
-				endDate
-			)
 		}
 	};
 };
 
 export const changelogs = [
+	{
+		version: '2.0.2',
+		type: 'update',
+		list: [
+			'Security: saved style values are checked before they are printed.',
+			'Security: visitors no longer see tables that are drafts, private or in the trash.',
+			'Template fonts (Lato, Poppins, Roboto, Rubik) are now included in the plugin and no longer load from Google.',
+			'Added a "Load Google Fonts" setting for the block editor.',
+			'Styles load only on pages with a pricing table.',
+			'Fixed a critical error on WordPress 6.5 to 6.7.',
+			'The plugin no longer deactivates B Pricing Table Pro.',
+			'Updated the Codestar Framework to 2.3.1.',
+		]
+	},
 	{
 		version: '2.0.1',
 		type: 'new',
@@ -162,17 +117,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs,
 	changelogsLimit: 5,
-	changelogsReadMoreLabel: 'View on WordPress.org',
-	proFeatures: [
-		'5 professionally designed responsive templates',
-		'Multiple color schemes per template',
-		'Multi-currency support ($, ¥, €, ৳, ﷼)',
-		'Featured / Recommended badge for hot plans',
-		'Enable / disable feature items with checkmarks and crosses',
-		'Custom call-to-action button labels and links',
-		'Universal shortcodes compatible with all page builders',
-		'Priority customer support and regular updates',
-	]
+	changelogsReadMoreLabel: 'View on WordPress.org'
 });
 
 export const demoInfo = {
@@ -220,17 +165,4 @@ export const demoInfo = {
 			]
 		}
 	]
-};
-
-export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-	pluginId: 19836,
-	planId: 32912,
-	licenses: [1, 3, null],
-	button: {
-		label: 'Buy Now ➜'
-	},
-	featured: {
-		selected: 3
-	}
 };

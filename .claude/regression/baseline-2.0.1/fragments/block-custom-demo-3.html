@@ -1,0 +1,198 @@
+<div class="bppt-pricing-table-block bppt-theme-demo-3 bppt-block-N alignwide wp-block-bppt-pricing-table">
+	<style>
+				.bppt-block-N {
+			background: #fdf6e3 !important;			padding: 25px 15px 25px 15px !important;			margin: 10px 0px 10px 0px !important;			border-radius: 12px !important;		}
+				.bppt-block-N .bppt_pricing,
+		.bppt-block-N .bppt_container,
+		.bppt-block-N .bppt_table3,
+		.bppt-block-N .priceTableBGBefore,
+		.bppt-block-N .priceTableGradient {
+			background: transparent !important;
+		}
+						.bppt-block-N .bppt_pricing,
+		.bppt-block-N .bppt_container,
+		.bppt-block-N .bppt_table3,
+		.bppt-block-N .priceTableBGBefore,
+		.bppt-block-N .priceTableGradient {
+			display: grid !important;
+			grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+			gap: 18px 24px !important;
+			justify-content: stretch !important;
+		}
+		.bppt-block-N .bppt_pricing .plan,
+		.bppt-block-N .bppt_pricing .plan-inner,
+		.bppt-block-N .bppt_container .pricingTableTwo,
+		.bppt-block-N .bppt_table3 .pricingTable,
+		.bppt-block-N .priceTableBGBefore .pricingTableFour,
+		.bppt-block-N .priceTableBGBefore .pricingTableFour .pricingContent,
+		.bppt-block-N .priceTableGradient .pricingTable {
+			width: 100% !important;
+			max-width: 100% !important;
+			min-width: 0 !important;
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+		}
+		.bppt-block-N .bppt_pricing .plan-inner,
+		.bppt-block-N .bppt_container .pricingTableTwo,
+		.bppt-block-N .bppt_table3 .pricingTable,
+		.bppt-block-N .priceTableBGBefore .pricingTableFour .pricingContent,
+		.bppt-block-N .priceTableGradient .pricingTable {
+			position: relative !important;
+		}
+		@media only screen and (max-width: 1024px) {
+			.bppt-block-N .bppt_pricing,
+			.bppt-block-N .bppt_container,
+			.bppt-block-N .bppt_table3,
+			.bppt-block-N .priceTableBGBefore,
+			.bppt-block-N .priceTableGradient {
+				grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+				gap: 9px 12px !important;
+			}
+			.bppt-block-N h3, .bppt-block-N .title { font-size: 22px !important;  }
+.bppt-block-N .price, .bppt-block-N .price-value, .bppt-block-N .amount { font-size: 22px !important;  }
+.bppt-block-N .price span, .bppt-block-N .price-value span, .bppt-block-N .duration { font-size: 22px !important;  }
+.bppt-block-N li { font-size: 22px !important;  }
+.bppt-block-N a { font-size: 22px !important;  }
+		}
+		@media only screen and (max-width: 640px) {
+			.bppt-block-N .bppt_pricing,
+			.bppt-block-N .bppt_container,
+			.bppt-block-N .bppt_table3,
+			.bppt-block-N .priceTableBGBefore,
+			.bppt-block-N .priceTableGradient {
+				grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+				gap: 5px 6px !important;
+			}
+			.bppt-block-N h3, .bppt-block-N .title { font-size: 19px !important;  }
+.bppt-block-N .price, .bppt-block-N .price-value, .bppt-block-N .amount { font-size: 19px !important;  }
+.bppt-block-N .price span, .bppt-block-N .price-value span, .bppt-block-N .duration { font-size: 19px !important;  }
+.bppt-block-N li { font-size: 19px !important;  }
+.bppt-block-N a { font-size: 19px !important;  }
+		}
+
+				.bppt-block-N .hot {
+			color: #000000 !important;			background: #00ff99 !important;			border-radius: 8px !important;		}
+		
+				.bppt-block-N .hot:hover,
+		.bppt-block-N .plan:hover .hot,
+		.bppt-block-N .bppt_pricing .plan:hover .hot,
+		.bppt-block-N .pricingTableTwo:hover .hot,
+		.bppt-block-N .bppt_container .pricingTableTwo:hover .hot,
+		.bppt-block-N .pricingTable:hover .hot,
+		.bppt-block-N .bppt_table3 .pricingTable:hover .hot,
+		.bppt-block-N .pricingTableFour:hover .hot,
+		.bppt-block-N .priceTableBGBefore .pricingTableFour:hover .hot,
+		.bppt-block-N .priceTableGradient .pricingTable:hover .hot {
+			color: #ffffff !important;			background: #009955 !important;		}
+		
+				.bppt-block-N li.disable {
+			color: #cc0000 !important;		}
+		.bppt-block-N li.disable:before {
+			color: #cc0000 !important;		}
+		
+						.bppt-block-N .bppt_table3 .pricingTable,
+				.bppt-block-N .bppt_table3 .pricingTable .pricingTable-header,
+				.bppt-block-N .bppt_table3 .pricingTable .pricing-content {
+					background: #eef7ff !important;				}
+				.bppt-block-N .bppt_table3 .pricingTable {
+					padding: 12px 14px 12px 14px !important;					margin: 6px 0px 6px 0px !important;					border-radius: 16px !important;					border: 3px dashed #aa3300 !important;					box-shadow: 2px 4px 9px 1px #336699 !important;				}
+												.bppt-block-N .bppt_table3 .pricingTable .title {
+					color: #112233 !important;				}
+												.bppt-block-N .bppt_table3 .pricingTable .title {
+					text-align: left !important;					font-family: "Lato", sans-serif !important; font-weight: 600 !important; text-transform: uppercase !important; line-height: 40px !important; letter-spacing: 1px !important; font-size: 26px !important; 				}
+												.bppt-block-N .bppt_table3 .pricingTable .price-value {
+					background: #ffdd55 !important;				}
+												.bppt-block-N .bppt_table3 .pricingTable .price-value .amount {
+					color: #223344 !important;					font-family: "Roboto", sans-serif !important; font-weight: 600 !important; text-transform: uppercase !important; line-height: 40px !important; letter-spacing: 1px !important; font-size: 26px !important; 				}
+												.bppt-block-N .bppt_table3 .pricingTable .price-value .duration {
+					color: #445566 !important;					font-family: "Rubik", sans-serif !important; font-weight: 600 !important; text-transform: uppercase !important; line-height: 40px !important; letter-spacing: 1px !important; font-size: 26px !important; 				}
+												.bppt-block-N .bppt_table3 .pricingTable .pricing-content ul li {
+					color: #556677 !important;					font-family: "Poppins", sans-serif !important; font-weight: 600 !important; text-transform: uppercase !important; line-height: 40px !important; letter-spacing: 1px !important; font-size: 26px !important; 				}
+												.bppt-block-N .bppt_table3 .pricingTable .pricingTable-signup-three a {
+					color: #ffff00 !important;					padding: 9px 21px 9px 21px !important;					border-radius: 18px !important;					border: 2px solid #009900 !important;					box-shadow: 0px 3px 6px 0px #999999 !important;					font-family: "Lato", sans-serif !important; font-weight: 600 !important; text-transform: uppercase !important; line-height: 40px !important; letter-spacing: 1px !important; font-size: 26px !important; 				}
+												.bppt-block-N .bppt_table3 .pricingTable .pricingTable-signup-three a {
+					background: #550055 !important;				}
+												.bppt-block-N .bppt_table3 .pricingTable .pricingTable-signup-three a:hover {
+					color: #00ffff !important;				}
+												.bppt-block-N .bppt_table3 .pricingTable .pricingTable-signup-three a:hover {
+					background: #220022 !important;				}
+								.bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .title, .bppt-block-N .bppt-plan-1:not(#_) .title { color: #8800cc !important; }
+.bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .price-value, .bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricingTable-signup-three a, .bppt-block-N .bppt-plan-1:not(#_) .price-value, .bppt-block-N .bppt-plan-1:not(#_) .pricingTable-signup-three a { background: #8800cc !important; }
+.bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricingTable-signup-three a, .bppt-block-N .bppt-plan-1:not(#_) .pricingTable-signup-three a { background: #cc0088 !important; }
+.bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricingTable-signup-three a, .bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricingTable-signup-three a:hover, .bppt-block-N .bppt-plan-1:not(#_) .pricingTable-signup-three a, .bppt-block-N .bppt-plan-1:not(#_) .pricingTable-signup-three a:hover { color: #ffffee !important; }
+.bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_), .bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricingTable-header, .bppt-block-N .bppt_table3 .pricingTable.bppt-plan-1:not(#_) .pricing-content, .bppt-block-N .bppt-plan-1:not(#_), .bppt-block-N .bppt-plan-1:not(#_) .pricingTable-header, .bppt-block-N .bppt-plan-1:not(#_) .pricing-content { background: #fff0fa !important; background-color: #fff0fa !important; }
+	</style>
+				<div class="bppt_table3">
+									<div class="pricingTable default bppt-plan-0">
+													<div class="hot">Hot</div>
+												<div class="pricingTable-header">
+							<h3 class="title">Starter</h3>
+						</div>
+						<div class="price-value">
+							<span class="amount">€9.99</span>
+							<span class="duration">/week</span>
+						</div>
+													<div class="pricing-content">
+								<ul>
+																			<li class="">Enabled item</li>
+																			<li class="disable">Disabled item</li>
+																			<li class="">No flag</li>
+																	</ul>
+							</div>
+												<div class="pricingTable-signup-three">
+							<a href="https://example.com/?a=1&#038;b=2" target="_blank" rel="noopener noreferrer">Go</a>
+						</div>
+					</div>
+									<div class="pricingTable purple bppt-plan-1">
+													<div class="hot">Best &lt;b&gt;value&lt;/b&gt;</div>
+												<div class="pricingTable-header">
+							<h3 class="title">Team</h3>
+						</div>
+						<div class="price-value">
+							<span class="amount">৳29</span>
+							<span class="duration">/month</span>
+						</div>
+													<div class="pricing-content">
+								<ul>
+																			<li class="">Enabled item</li>
+																			<li class="disable">Disabled item</li>
+																			<li class="">No flag</li>
+																	</ul>
+							</div>
+												<div class="pricingTable-signup-three">
+							<a href="#">Buy</a>
+						</div>
+					</div>
+									<div class="pricingTable pink bppt-plan-2">
+												<div class="pricingTable-header">
+							<h3 class="title">Pro</h3>
+						</div>
+						<div class="price-value">
+							<span class="amount">$99</span>
+							<span class="duration">/year</span>
+						</div>
+												<div class="pricingTable-signup-three">
+							<a href="">Order</a>
+						</div>
+					</div>
+									<div class="pricingTable default bppt-plan-3">
+												<div class="pricingTable-header">
+							<h3 class="title">Max</h3>
+						</div>
+						<div class="price-value">
+							<span class="amount">$199</span>
+							<span class="duration">/year</span>
+						</div>
+													<div class="pricing-content">
+								<ul>
+																			<li class="">Enabled item</li>
+																			<li class="disable">Disabled item</li>
+																			<li class="">No flag</li>
+																	</ul>
+							</div>
+												<div class="pricingTable-signup-three">
+							<a href="/x">Order</a>
+						</div>
+					</div>
+							</div>
+			</div>

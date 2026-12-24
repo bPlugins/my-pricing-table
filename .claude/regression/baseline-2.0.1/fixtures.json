@@ -1,0 +1,1423 @@
+{
+    "block-untouched": [],
+    "block-default-demo-1": {
+        "theme": "demo-1"
+    },
+    "block-custom-demo-1": {
+        "theme": "demo-1",
+        "columns": {
+            "desktop": 4,
+            "tablet": 2,
+            "mobile": 1
+        },
+        "columnGap": {
+            "desktop": "24px",
+            "tablet": "12px",
+            "mobile": "6px"
+        },
+        "rowGap": {
+            "desktop": "18px",
+            "tablet": "9px",
+            "mobile": "5px"
+        },
+        "tables": [
+            {
+                "name": "Starter",
+                "price": "9.99",
+                "currency": "€",
+                "unit": "week",
+                "badge": "",
+                "isFeatured": true,
+                "colorScheme": "default",
+                "btnText": "Go",
+                "btnLink": "https://example.com/?a=1&b=2",
+                "btnNewTab": true,
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Team",
+                "price": "29",
+                "currency": "৳",
+                "unit": "month",
+                "badge": "Best <b>value</b>",
+                "isFeatured": true,
+                "colorScheme": "purple",
+                "btnText": "Buy",
+                "btnLink": "#",
+                "headerBg": "#8800cc",
+                "btnBg": "#cc0088",
+                "btnColor": "#ffffee",
+                "cardBg": "#fff0fa",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Pro",
+                "price": "99",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "blue",
+                "btnText": "Order",
+                "btnLink": "",
+                "features": []
+            },
+            {
+                "name": "Max",
+                "price": "199",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "unknown",
+                "btnText": "Order",
+                "btnLink": "/x",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            }
+        ],
+        "styles": {
+            "demo-1": {
+                "wrapBg": {
+                    "type": "solid",
+                    "color": "#fdf6e3"
+                },
+                "wrapPadding": {
+                    "top": "25px",
+                    "right": "15px",
+                    "bottom": "25px",
+                    "left": "15px"
+                },
+                "wrapMargin": {
+                    "top": "10px",
+                    "right": "0px",
+                    "bottom": "10px",
+                    "left": "0px"
+                },
+                "wrapRadius": "12px",
+                "cardBg": {
+                    "type": "solid",
+                    "color": "#eef7ff"
+                },
+                "cardPadding": {
+                    "top": "12px",
+                    "right": "14px",
+                    "bottom": "12px",
+                    "left": "14px"
+                },
+                "cardMargin": {
+                    "top": "6px",
+                    "right": "0px",
+                    "bottom": "6px",
+                    "left": "0px"
+                },
+                "cardRadius": "16px",
+                "cardShadow": [
+                    {
+                        "hOffset": "2px",
+                        "vOffset": "4px",
+                        "blur": "9px",
+                        "spreed": "1px",
+                        "color": "#336699",
+                        "isInset": false
+                    }
+                ],
+                "cardBorderStyle": "dashed",
+                "cardBorderWidth": "3px",
+                "cardBorderColor": "#aa3300",
+                "titleColor": "#112233",
+                "titleAlign": "left",
+                "titleTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "priceColor": "#223344",
+                "priceBg": "#ffdd55",
+                "priceTypo": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "unitColor": "#445566",
+                "unitTypo": {
+                    "fontFamily": "Rubik",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "featureColor": "#556677",
+                "featureDisabledColor": "#cc0000",
+                "featureTypo": {
+                    "fontFamily": "Poppins",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "badgeColors": {
+                    "color": "#000000",
+                    "bgType": "solid",
+                    "bg": "#00ff99"
+                },
+                "badgeHoverColors": {
+                    "color": "#ffffff",
+                    "bgType": "solid",
+                    "bg": "#009955"
+                },
+                "badgeRadius": "8px",
+                "btnColors": {
+                    "color": "#ffff00",
+                    "bgType": "solid",
+                    "bg": "#550055"
+                },
+                "btnHoverColors": {
+                    "color": "#00ffff",
+                    "bgType": "solid",
+                    "bg": "#220022"
+                },
+                "btnTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "btnPadding": {
+                    "top": "9px",
+                    "right": "21px",
+                    "bottom": "9px",
+                    "left": "21px"
+                },
+                "btnRadius": "18px",
+                "btnBorderStyle": "solid",
+                "btnBorderWidth": "2px",
+                "btnBorderColor": "#009900",
+                "btnShadow": [
+                    {
+                        "hOffset": "0px",
+                        "vOffset": "3px",
+                        "blur": "6px",
+                        "spreed": "0px",
+                        "color": "#999999",
+                        "isInset": false
+                    }
+                ]
+            }
+        }
+    },
+    "block-default-demo-2": {
+        "theme": "demo-2"
+    },
+    "block-custom-demo-2": {
+        "theme": "demo-2",
+        "columns": {
+            "desktop": 4,
+            "tablet": 2,
+            "mobile": 1
+        },
+        "columnGap": {
+            "desktop": "24px",
+            "tablet": "12px",
+            "mobile": "6px"
+        },
+        "rowGap": {
+            "desktop": "18px",
+            "tablet": "9px",
+            "mobile": "5px"
+        },
+        "tables": [
+            {
+                "name": "Starter",
+                "price": "9.99",
+                "currency": "€",
+                "unit": "week",
+                "badge": "",
+                "isFeatured": true,
+                "colorScheme": "default",
+                "btnText": "Go",
+                "btnLink": "https://example.com/?a=1&b=2",
+                "btnNewTab": true,
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Team",
+                "price": "29",
+                "currency": "৳",
+                "unit": "month",
+                "badge": "Best <b>value</b>",
+                "isFeatured": true,
+                "colorScheme": "purple",
+                "btnText": "Buy",
+                "btnLink": "#",
+                "headerBg": "#8800cc",
+                "btnBg": "#cc0088",
+                "btnColor": "#ffffee",
+                "cardBg": "#fff0fa",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Pro",
+                "price": "99",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "blue",
+                "btnText": "Order",
+                "btnLink": "",
+                "features": []
+            },
+            {
+                "name": "Max",
+                "price": "199",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "unknown",
+                "btnText": "Order",
+                "btnLink": "/x",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            }
+        ],
+        "styles": {
+            "demo-2": {
+                "wrapBg": {
+                    "type": "solid",
+                    "color": "#fdf6e3"
+                },
+                "wrapPadding": {
+                    "top": "25px",
+                    "right": "15px",
+                    "bottom": "25px",
+                    "left": "15px"
+                },
+                "wrapMargin": {
+                    "top": "10px",
+                    "right": "0px",
+                    "bottom": "10px",
+                    "left": "0px"
+                },
+                "wrapRadius": "12px",
+                "cardBg": {
+                    "type": "solid",
+                    "color": "#eef7ff"
+                },
+                "cardPadding": {
+                    "top": "12px",
+                    "right": "14px",
+                    "bottom": "12px",
+                    "left": "14px"
+                },
+                "cardMargin": {
+                    "top": "6px",
+                    "right": "0px",
+                    "bottom": "6px",
+                    "left": "0px"
+                },
+                "cardRadius": "16px",
+                "cardShadow": [
+                    {
+                        "hOffset": "2px",
+                        "vOffset": "4px",
+                        "blur": "9px",
+                        "spreed": "1px",
+                        "color": "#336699",
+                        "isInset": false
+                    }
+                ],
+                "cardBorderStyle": "dashed",
+                "cardBorderWidth": "3px",
+                "cardBorderColor": "#aa3300",
+                "titleColor": "#112233",
+                "titleAlign": "left",
+                "titleTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "priceColor": "#223344",
+                "priceBg": "#ffdd55",
+                "priceTypo": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "unitColor": "#445566",
+                "unitTypo": {
+                    "fontFamily": "Rubik",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "featureColor": "#556677",
+                "featureDisabledColor": "#cc0000",
+                "featureTypo": {
+                    "fontFamily": "Poppins",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "badgeColors": {
+                    "color": "#000000",
+                    "bgType": "solid",
+                    "bg": "#00ff99"
+                },
+                "badgeHoverColors": {
+                    "color": "#ffffff",
+                    "bgType": "solid",
+                    "bg": "#009955"
+                },
+                "badgeRadius": "8px",
+                "btnColors": {
+                    "color": "#ffff00",
+                    "bgType": "solid",
+                    "bg": "#550055"
+                },
+                "btnHoverColors": {
+                    "color": "#00ffff",
+                    "bgType": "solid",
+                    "bg": "#220022"
+                },
+                "btnTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "btnPadding": {
+                    "top": "9px",
+                    "right": "21px",
+                    "bottom": "9px",
+                    "left": "21px"
+                },
+                "btnRadius": "18px",
+                "btnBorderStyle": "solid",
+                "btnBorderWidth": "2px",
+                "btnBorderColor": "#009900",
+                "btnShadow": [
+                    {
+                        "hOffset": "0px",
+                        "vOffset": "3px",
+                        "blur": "6px",
+                        "spreed": "0px",
+                        "color": "#999999",
+                        "isInset": false
+                    }
+                ]
+            }
+        }
+    },
+    "block-default-demo-3": {
+        "theme": "demo-3"
+    },
+    "block-custom-demo-3": {
+        "theme": "demo-3",
+        "columns": {
+            "desktop": 4,
+            "tablet": 2,
+            "mobile": 1
+        },
+        "columnGap": {
+            "desktop": "24px",
+            "tablet": "12px",
+            "mobile": "6px"
+        },
+        "rowGap": {
+            "desktop": "18px",
+            "tablet": "9px",
+            "mobile": "5px"
+        },
+        "tables": [
+            {
+                "name": "Starter",
+                "price": "9.99",
+                "currency": "€",
+                "unit": "week",
+                "badge": "",
+                "isFeatured": true,
+                "colorScheme": "default",
+                "btnText": "Go",
+                "btnLink": "https://example.com/?a=1&b=2",
+                "btnNewTab": true,
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Team",
+                "price": "29",
+                "currency": "৳",
+                "unit": "month",
+                "badge": "Best <b>value</b>",
+                "isFeatured": true,
+                "colorScheme": "purple",
+                "btnText": "Buy",
+                "btnLink": "#",
+                "headerBg": "#8800cc",
+                "btnBg": "#cc0088",
+                "btnColor": "#ffffee",
+                "cardBg": "#fff0fa",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Pro",
+                "price": "99",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "blue",
+                "btnText": "Order",
+                "btnLink": "",
+                "features": []
+            },
+            {
+                "name": "Max",
+                "price": "199",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "unknown",
+                "btnText": "Order",
+                "btnLink": "/x",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            }
+        ],
+        "styles": {
+            "demo-3": {
+                "wrapBg": {
+                    "type": "solid",
+                    "color": "#fdf6e3"
+                },
+                "wrapPadding": {
+                    "top": "25px",
+                    "right": "15px",
+                    "bottom": "25px",
+                    "left": "15px"
+                },
+                "wrapMargin": {
+                    "top": "10px",
+                    "right": "0px",
+                    "bottom": "10px",
+                    "left": "0px"
+                },
+                "wrapRadius": "12px",
+                "cardBg": {
+                    "type": "solid",
+                    "color": "#eef7ff"
+                },
+                "cardPadding": {
+                    "top": "12px",
+                    "right": "14px",
+                    "bottom": "12px",
+                    "left": "14px"
+                },
+                "cardMargin": {
+                    "top": "6px",
+                    "right": "0px",
+                    "bottom": "6px",
+                    "left": "0px"
+                },
+                "cardRadius": "16px",
+                "cardShadow": [
+                    {
+                        "hOffset": "2px",
+                        "vOffset": "4px",
+                        "blur": "9px",
+                        "spreed": "1px",
+                        "color": "#336699",
+                        "isInset": false
+                    }
+                ],
+                "cardBorderStyle": "dashed",
+                "cardBorderWidth": "3px",
+                "cardBorderColor": "#aa3300",
+                "titleColor": "#112233",
+                "titleAlign": "left",
+                "titleTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "priceColor": "#223344",
+                "priceBg": "#ffdd55",
+                "priceTypo": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "unitColor": "#445566",
+                "unitTypo": {
+                    "fontFamily": "Rubik",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "featureColor": "#556677",
+                "featureDisabledColor": "#cc0000",
+                "featureTypo": {
+                    "fontFamily": "Poppins",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "badgeColors": {
+                    "color": "#000000",
+                    "bgType": "solid",
+                    "bg": "#00ff99"
+                },
+                "badgeHoverColors": {
+                    "color": "#ffffff",
+                    "bgType": "solid",
+                    "bg": "#009955"
+                },
+                "badgeRadius": "8px",
+                "btnColors": {
+                    "color": "#ffff00",
+                    "bgType": "solid",
+                    "bg": "#550055"
+                },
+                "btnHoverColors": {
+                    "color": "#00ffff",
+                    "bgType": "solid",
+                    "bg": "#220022"
+                },
+                "btnTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "btnPadding": {
+                    "top": "9px",
+                    "right": "21px",
+                    "bottom": "9px",
+                    "left": "21px"
+                },
+                "btnRadius": "18px",
+                "btnBorderStyle": "solid",
+                "btnBorderWidth": "2px",
+                "btnBorderColor": "#009900",
+                "btnShadow": [
+                    {
+                        "hOffset": "0px",
+                        "vOffset": "3px",
+                        "blur": "6px",
+                        "spreed": "0px",
+                        "color": "#999999",
+                        "isInset": false
+                    }
+                ]
+            }
+        }
+    },
+    "block-default-demo-4": {
+        "theme": "demo-4"
+    },
+    "block-custom-demo-4": {
+        "theme": "demo-4",
+        "columns": {
+            "desktop": 4,
+            "tablet": 2,
+            "mobile": 1
+        },
+        "columnGap": {
+            "desktop": "24px",
+            "tablet": "12px",
+            "mobile": "6px"
+        },
+        "rowGap": {
+            "desktop": "18px",
+            "tablet": "9px",
+            "mobile": "5px"
+        },
+        "tables": [
+            {
+                "name": "Starter",
+                "price": "9.99",
+                "currency": "€",
+                "unit": "week",
+                "badge": "",
+                "isFeatured": true,
+                "colorScheme": "default",
+                "btnText": "Go",
+                "btnLink": "https://example.com/?a=1&b=2",
+                "btnNewTab": true,
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Team",
+                "price": "29",
+                "currency": "৳",
+                "unit": "month",
+                "badge": "Best <b>value</b>",
+                "isFeatured": true,
+                "colorScheme": "purple",
+                "btnText": "Buy",
+                "btnLink": "#",
+                "headerBg": "#8800cc",
+                "btnBg": "#cc0088",
+                "btnColor": "#ffffee",
+                "cardBg": "#fff0fa",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Pro",
+                "price": "99",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "blue",
+                "btnText": "Order",
+                "btnLink": "",
+                "features": []
+            },
+            {
+                "name": "Max",
+                "price": "199",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "unknown",
+                "btnText": "Order",
+                "btnLink": "/x",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            }
+        ],
+        "styles": {
+            "demo-4": {
+                "wrapBg": {
+                    "type": "solid",
+                    "color": "#fdf6e3"
+                },
+                "wrapPadding": {
+                    "top": "25px",
+                    "right": "15px",
+                    "bottom": "25px",
+                    "left": "15px"
+                },
+                "wrapMargin": {
+                    "top": "10px",
+                    "right": "0px",
+                    "bottom": "10px",
+                    "left": "0px"
+                },
+                "wrapRadius": "12px",
+                "cardBg": {
+                    "type": "solid",
+                    "color": "#eef7ff"
+                },
+                "cardPadding": {
+                    "top": "12px",
+                    "right": "14px",
+                    "bottom": "12px",
+                    "left": "14px"
+                },
+                "cardMargin": {
+                    "top": "6px",
+                    "right": "0px",
+                    "bottom": "6px",
+                    "left": "0px"
+                },
+                "cardRadius": "16px",
+                "cardShadow": [
+                    {
+                        "hOffset": "2px",
+                        "vOffset": "4px",
+                        "blur": "9px",
+                        "spreed": "1px",
+                        "color": "#336699",
+                        "isInset": false
+                    }
+                ],
+                "cardBorderStyle": "dashed",
+                "cardBorderWidth": "3px",
+                "cardBorderColor": "#aa3300",
+                "titleColor": "#112233",
+                "titleAlign": "left",
+                "titleTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "priceColor": "#223344",
+                "priceBg": "#ffdd55",
+                "priceTypo": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "unitColor": "#445566",
+                "unitTypo": {
+                    "fontFamily": "Rubik",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "featureColor": "#556677",
+                "featureDisabledColor": "#cc0000",
+                "featureTypo": {
+                    "fontFamily": "Poppins",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "badgeColors": {
+                    "color": "#000000",
+                    "bgType": "solid",
+                    "bg": "#00ff99"
+                },
+                "badgeHoverColors": {
+                    "color": "#ffffff",
+                    "bgType": "solid",
+                    "bg": "#009955"
+                },
+                "badgeRadius": "8px",
+                "btnColors": {
+                    "color": "#ffff00",
+                    "bgType": "solid",
+                    "bg": "#550055"
+                },
+                "btnHoverColors": {
+                    "color": "#00ffff",
+                    "bgType": "solid",
+                    "bg": "#220022"
+                },
+                "btnTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "btnPadding": {
+                    "top": "9px",
+                    "right": "21px",
+                    "bottom": "9px",
+                    "left": "21px"
+                },
+                "btnRadius": "18px",
+                "btnBorderStyle": "solid",
+                "btnBorderWidth": "2px",
+                "btnBorderColor": "#009900",
+                "btnShadow": [
+                    {
+                        "hOffset": "0px",
+                        "vOffset": "3px",
+                        "blur": "6px",
+                        "spreed": "0px",
+                        "color": "#999999",
+                        "isInset": false
+                    }
+                ]
+            }
+        }
+    },
+    "block-default-demo-5": {
+        "theme": "demo-5"
+    },
+    "block-custom-demo-5": {
+        "theme": "demo-5",
+        "columns": {
+            "desktop": 4,
+            "tablet": 2,
+            "mobile": 1
+        },
+        "columnGap": {
+            "desktop": "24px",
+            "tablet": "12px",
+            "mobile": "6px"
+        },
+        "rowGap": {
+            "desktop": "18px",
+            "tablet": "9px",
+            "mobile": "5px"
+        },
+        "tables": [
+            {
+                "name": "Starter",
+                "price": "9.99",
+                "currency": "€",
+                "unit": "week",
+                "badge": "",
+                "isFeatured": true,
+                "colorScheme": "default",
+                "btnText": "Go",
+                "btnLink": "https://example.com/?a=1&b=2",
+                "btnNewTab": true,
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Team",
+                "price": "29",
+                "currency": "৳",
+                "unit": "month",
+                "badge": "Best <b>value</b>",
+                "isFeatured": true,
+                "colorScheme": "purple",
+                "btnText": "Buy",
+                "btnLink": "#",
+                "headerBg": "#8800cc",
+                "btnBg": "#cc0088",
+                "btnColor": "#ffffee",
+                "cardBg": "#fff0fa",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            },
+            {
+                "name": "Pro",
+                "price": "99",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "blue",
+                "btnText": "Order",
+                "btnLink": "",
+                "features": []
+            },
+            {
+                "name": "Max",
+                "price": "199",
+                "currency": "$",
+                "unit": "year",
+                "colorScheme": "unknown",
+                "btnText": "Order",
+                "btnLink": "/x",
+                "features": [
+                    {
+                        "text": "Enabled item",
+                        "enabled": true
+                    },
+                    {
+                        "text": "Disabled item",
+                        "enabled": false
+                    },
+                    {
+                        "text": "No flag"
+                    }
+                ]
+            }
+        ],
+        "styles": {
+            "demo-5": {
+                "wrapBg": {
+                    "type": "solid",
+                    "color": "#fdf6e3"
+                },
+                "wrapPadding": {
+                    "top": "25px",
+                    "right": "15px",
+                    "bottom": "25px",
+                    "left": "15px"
+                },
+                "wrapMargin": {
+                    "top": "10px",
+                    "right": "0px",
+                    "bottom": "10px",
+                    "left": "0px"
+                },
+                "wrapRadius": "12px",
+                "cardBg": {
+                    "type": "solid",
+                    "color": "#eef7ff"
+                },
+                "cardPadding": {
+                    "top": "12px",
+                    "right": "14px",
+                    "bottom": "12px",
+                    "left": "14px"
+                },
+                "cardMargin": {
+                    "top": "6px",
+                    "right": "0px",
+                    "bottom": "6px",
+                    "left": "0px"
+                },
+                "cardRadius": "16px",
+                "cardShadow": [
+                    {
+                        "hOffset": "2px",
+                        "vOffset": "4px",
+                        "blur": "9px",
+                        "spreed": "1px",
+                        "color": "#336699",
+                        "isInset": false
+                    }
+                ],
+                "cardBorderStyle": "dashed",
+                "cardBorderWidth": "3px",
+                "cardBorderColor": "#aa3300",
+                "titleColor": "#112233",
+                "titleAlign": "left",
+                "titleTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "priceColor": "#223344",
+                "priceBg": "#ffdd55",
+                "priceTypo": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "unitColor": "#445566",
+                "unitTypo": {
+                    "fontFamily": "Rubik",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "featureColor": "#556677",
+                "featureDisabledColor": "#cc0000",
+                "featureTypo": {
+                    "fontFamily": "Poppins",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "badgeColors": {
+                    "color": "#000000",
+                    "bgType": "solid",
+                    "bg": "#00ff99"
+                },
+                "badgeHoverColors": {
+                    "color": "#ffffff",
+                    "bgType": "solid",
+                    "bg": "#009955"
+                },
+                "badgeRadius": "8px",
+                "btnColors": {
+                    "color": "#ffff00",
+                    "bgType": "solid",
+                    "bg": "#550055"
+                },
+                "btnHoverColors": {
+                    "color": "#00ffff",
+                    "bgType": "solid",
+                    "bg": "#220022"
+                },
+                "btnTypo": {
+                    "fontFamily": "Lato",
+                    "fontWeight": 600,
+                    "textTransform": "uppercase",
+                    "lineHeight": "40px",
+                    "letterSpace": "1px",
+                    "fontSize": {
+                        "desktop": 26,
+                        "tablet": 22,
+                        "mobile": 19
+                    }
+                },
+                "btnPadding": {
+                    "top": "9px",
+                    "right": "21px",
+                    "bottom": "9px",
+                    "left": "21px"
+                },
+                "btnRadius": "18px",
+                "btnBorderStyle": "solid",
+                "btnBorderWidth": "2px",
+                "btnBorderColor": "#009900",
+                "btnShadow": [
+                    {
+                        "hOffset": "0px",
+                        "vOffset": "3px",
+                        "blur": "6px",
+                        "spreed": "0px",
+                        "color": "#999999",
+                        "isInset": false
+                    }
+                ]
+            }
+        }
+    },
+    "edge-gradient-backgrounds": {
+        "styles": {
+            "demo-1": {
+                "wrapBg": {
+                    "type": "gradient",
+                    "color": "",
+                    "gradient": "linear-gradient(90deg,#ff0000,#0000ff)"
+                },
+                "cardBg": {
+                    "type": "gradient",
+                    "color": "#ffffff",
+                    "gradient": "linear-gradient(90deg,#00ff00,#ffff00)"
+                }
+            }
+        }
+    },
+    "edge-image-background": {
+        "styles": {
+            "demo-1": {
+                "wrapBg": {
+                    "type": "image",
+                    "color": "",
+                    "image": {
+                        "url": "http://plugins.local/x.png"
+                    }
+                }
+            }
+        }
+    },
+    "edge-gradient-button": {
+        "styles": {
+            "demo-1": {
+                "btnColors": {
+                    "color": "#ffffff",
+                    "bgType": "gradient",
+                    "bg": "#323232",
+                    "gradient": "linear-gradient(90deg,#ff0000,#0000ff)"
+                }
+            }
+        }
+    },
+    "edge-partial-typography": {
+        "styles": {
+            "demo-1": {
+                "titleTypo": {
+                    "fontSize": {
+                        "desktop": 31
+                    }
+                },
+                "btnPadding": {
+                    "top": "3px"
+                }
+            }
+        }
+    },
+    "edge-numeric-columns": {
+        "columns": 2,
+        "columnGap": "40px",
+        "rowGap": "5px"
+    },
+    "edge-empty-strings": {
+        "tables": [
+            {
+                "name": "",
+                "price": "",
+                "currency": "",
+                "unit": "",
+                "btnText": "",
+                "btnLink": "",
+                "features": []
+            }
+        ]
+    },
+    "edge-no-tables": {
+        "tables": []
+    },
+    "edge-table-id": {
+        "tableId": "99000003"
+    },
+    "edge-legacy-id-attribute": {
+        "id": 99000001
+    },
+    "edge-align-full": {
+        "align": "full"
+    }
+}

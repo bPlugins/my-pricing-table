@@ -1,4 +1,6 @@
 // !Adjusted with post.scss
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
 window.copybpptAdminShortcode = id => {
@@ -7,8 +9,8 @@ window.copybpptAdminShortcode = id => {
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'bpricing');
+	tooltip.textContent = __('Copied Successfully!', 'my-pricing-table');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'bpricing');
+		tooltip.textContent = __('Copy To Clipboard', 'my-pricing-table');
 	}, 1500);
 }

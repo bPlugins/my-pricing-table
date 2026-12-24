@@ -42,6 +42,15 @@ jobs:
         if: ${{ always() && hashFiles('phpcs-report.xml') != '' }}
         run: cs2pr --graceful-warnings phpcs-report.xml || true
 
+  block-contract:
+    name: Saved blocks stay valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: node .github/scripts/check-block-contract.js
+
   plugin-check:
     name: Plugin Check
     runs-on: ubuntu-latest
@@ -52,17 +61,10 @@ jobs:
       # Check only what ships; the folder name must match the plugin slug.
       - name: Prepare plugin files
         run: |
-          mkdir -p "$RUNNER_TEMP/my-pricing-table"
-          rsync -a \
-            --exclude='.*' \
-            --exclude='*.zip' \
-            --exclude='node_modules' \
-            --exclude='phpcs.xml.dist' \
-            --exclude='package.json' \
-            --exclude='package-lock.json' \
-            --exclude='webpack.config.js' \
-            ./ "$RUNNER_TEMP/my-pricing-table/"
+          bash stage-dist.sh "$RUNNER_TEMP"
 
       - uses: WordPress/plugin-check-action@v1
         with:
           build-dir: ${{ runner.temp }}/my-pricing-table
+          # Third-party Codestar Framework, with its own text domain and prefix. The same exclusion as in phpcs.xml.dist.
+          exclude-directories: inc/csf

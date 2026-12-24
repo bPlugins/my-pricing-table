@@ -44,31 +44,31 @@ CSF::createSection( $prefix, array(
     array(
       'id'          => 'pricing_table',
       'type'        => 'group',
-      'title'       => esc_html__('Pricing Table','bpricing'),
-      'button_title'=> esc_html__('Add New Pricing Table', 'bpricing'),
+      'title'       => esc_html__('Pricing Table','my-pricing-table'),
+      'button_title'=> esc_html__('Add New Pricing Table', 'my-pricing-table'),
       'accordion_title_number'  => true,
-      'accordion_title_prefix'  => esc_html__('Pricing Table :: ', 'bpricing'),
+      'accordion_title_prefix'  => esc_html__('Pricing Table :: ', 'my-pricing-table'),
       'fields'      => array(
         // A Submessage
 
         array(
           'id'      => 'plan_name',
           'type'    => 'text',
-          'title'   => esc_html__('Plan Name', 'bpricing'),
-          'desc'    => esc_html__('Input Your Pricing Plan Name', 'bpricing'),
-          'default' => esc_html__('Basic Plan', 'bpricing'),
+          'title'   => esc_html__('Plan Name', 'my-pricing-table'),
+          'desc'    => esc_html__('Input Your Pricing Plan Name', 'my-pricing-table'),
+          'default' => esc_html__('Basic Plan', 'my-pricing-table'),
         ),
         array(
           'id'      => 'plan_price',
           'type'    => 'text',
-          'title'   => esc_html__('Plan Price', 'bpricing'),
-          'desc'    => esc_html__('Set Your Plan Price', 'bpricing'),
+          'title'   => esc_html__('Plan Price', 'my-pricing-table'),
+          'desc'    => esc_html__('Set Your Plan Price', 'my-pricing-table'),
           'default' => 22,
         ),
         array(
           'id'       => 'plan_currency',
           'type'     => 'button_set',
-          'title'    => esc_html__('Currency', 'bpricing'),
+          'title'    => esc_html__('Currency', 'my-pricing-table'),
           'options'  => array(
             '$'     => '$',
             '¥'    => '¥',
@@ -81,14 +81,14 @@ CSF::createSection( $prefix, array(
         array(
           'id'      => 'plan_price_unit',
           'type'    => 'text',
-          'title'   => esc_html__('Plan Price Unit Text', 'bpricing'),
-          'desc'    => esc_html__('Set Your Plan Price Unit', 'bpricing'),
-          'default' => esc_html__('Per Month', 'bpricing'),
+          'title'   => esc_html__('Plan Price Unit Text', 'my-pricing-table'),
+          'desc'    => esc_html__('Set Your Plan Price Unit', 'my-pricing-table'),
+          'default' => esc_html__('Per Month', 'my-pricing-table'),
         ),
         array(
           'id'       => 'plan_color_opt1',
           'type'     => 'button_set',
-          'title'    => esc_html__('Color scheme', 'bpricing'),
+          'title'    => esc_html__('Color scheme', 'my-pricing-table'),
           'options'  => array(
             'none'      => 'default',
             'basic'     => 'cyan',
@@ -101,7 +101,7 @@ CSF::createSection( $prefix, array(
         array(
           'id'       => 'plan_color_opt2',
           'type'     => 'button_set',
-          'title'    => esc_html__('Color scheme', 'bpricing'),
+          'title'    => esc_html__('Color scheme', 'my-pricing-table'),
           'options'  => array(
             'none'    => 'default',
             'pink'    => 'Pink',
@@ -115,7 +115,7 @@ CSF::createSection( $prefix, array(
         array(
           'id'       => 'plan_color_opt3',
           'type'     => 'button_set',
-          'title'    => esc_html__('Color scheme', 'bpricing'),
+          'title'    => esc_html__('Color scheme', 'my-pricing-table'),
           'options'  => array(
             'none'    => 'default',
             'purple'  => 'Purple',
@@ -127,7 +127,7 @@ CSF::createSection( $prefix, array(
         array(
           'id'       => 'plan_color_opt4',
           'type'     => 'button_set',
-          'title'    => esc_html__('Color scheme', 'bpricing'),
+          'title'    => esc_html__('Color scheme', 'my-pricing-table'),
           'options'  => array(
             'none'    => 'default',
             'orange'  => 'Orange',
@@ -139,7 +139,7 @@ CSF::createSection( $prefix, array(
         array(
           'id'       => 'plan_color_opt5',
           'type'     => 'button_set',
-          'title'    => esc_html__('Color scheme', 'bpricing'),
+          'title'    => esc_html__('Color scheme', 'my-pricing-table'),
           'options'  => array(
             'none'   => 'default',
             'green'  => 'Green',
@@ -151,7 +151,7 @@ CSF::createSection( $prefix, array(
         array(
           'id'      => 'plan_recommended',
           'type'    => 'switcher',
-          'title'   => esc_html__('Recommended Plan','bpricing'),
+          'title'   => esc_html__('Recommended Plan','my-pricing-table'),
           'text_on'  => 'Yes',
           'text_off' => 'No',
           'default' => false,
@@ -160,22 +160,22 @@ CSF::createSection( $prefix, array(
         array(
           'id'      => 'plan_recommded_text',
           'type'    => 'text',
-          'title'   => esc_html__('Input Featured text','bpricing'),
+          'title'   => esc_html__('Input Featured text','my-pricing-table'),
           'default' => 'Hot',
           'dependency' => array( 'plan_recommended', '==', 'true' ),
         ),
         array(
           'id'      => 'plan_btn_text',
           'type'    => 'text',
-          'title'   => esc_html__('Plan Button Text', 'bpricing'),
-          'desc'    => esc_html__('Input Your Plan Button  Label text', 'bpricing'),
-          'default' => esc_html__('Order Now', 'bpricing'),
+          'title'   => esc_html__('Plan Button Text', 'my-pricing-table'),
+          'desc'    => esc_html__('Input Your Plan Button  Label text', 'my-pricing-table'),
+          'default' => esc_html__('Order Now', 'my-pricing-table'),
         ),
         array(
           'id'      => 'plan_btn_link',
           'type'    => 'text',
-          'title'   => esc_html__('Plan Button Link', 'bpricing'),
-          'desc'    => esc_html__('Input Your Button Link', 'bpricing'),
+          'title'   => esc_html__('Plan Button Link', 'my-pricing-table'),
+          'desc'    => esc_html__('Input Your Button Link', 'my-pricing-table'),
           'dependency' => array( 'plan_btn_text', '!=', '' ),
         ),
 
@@ -190,22 +190,22 @@ CSF::createSection( $prefix, array(
           'id'     => 'plan_features',
           'type'   => 'group',
           'title'  => 'Plan Feature Items',
-          'button_title'  => __('Add Features', 'bpricing'),
+          'button_title'  => __('Add Features', 'my-pricing-table'),
           'accordion_title_number'  => true,
           'fields' => array(
 
             array(
               'id'    => 'feat_item_chk',
               'type'  => 'checkbox',
-              'title' => esc_html__('Enable/Disable', 'bpricing'),
-              'desc'  => esc_html__('Check this box to Enable this item', 'bpricing'),
+              'title' => esc_html__('Enable/Disable', 'my-pricing-table'),
+              'desc'  => esc_html__('Check this box to Enable this item', 'my-pricing-table'),
               'class' => 'pt_item_check',
               'dependency' => array( 'pricing_demo', 'any', 'demo-4,demo-5', 'all'),
             ),       
             array(
               'id'    => 'feat_item',
               'type'  => 'text',
-              'title' => esc_html__('Item', 'bpricing'),
+              'title' => esc_html__('Item', 'my-pricing-table'),
             ), 
 
           ),

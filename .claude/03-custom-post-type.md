@@ -1,5 +1,8 @@
 # Custom Post Type — `bppt-pricing-table`
 
+> **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
+> No `menu_position`: the menu is now just after Comments (was just before). "Lagacy" is "Legacy". `register_cpt()` loads `wp-admin/includes/plugin.php` when needed. "Checking Notice" is gone.
+
 ## Registration
 
 **File:** `includes/class-bpptCPT.php` → `BPPTAdmin::register_cpt()`  
@@ -57,7 +60,7 @@ The callback outputs a single `<div id='bpptDashboard'>` element with a `data-in
 
 ```php
 [
-    'version'   => BPPT_PLUGIN_VERSION,  // '1.0.1'
+    'version'   => BPPT_PLUGIN_VERSION,
     'isPremium' => false,
     'adminUrl'  => admin_url(),
 ]
@@ -102,3 +105,11 @@ When viewing the CPT, replaces the default WordPress admin footer with a review 
 ### Admin Notice
 
 Displays a "Checking Notice" success notice on the `plugins.php` page. (This appears to be a development placeholder.)
+
+## Verified for 2.0.1
+
+- `show_in_rest` is `true`, but the type supports only `title`, so WordPress keeps the **classic editor** (`post_type_supports( ..., 'editor' )` is false). The shortcode copy button in the block's `ClipBoard.js` therefore never shows on this post type.
+- Menu label "Lagacy" depends on `is_plugin_active()`, called on `init` on the frontend too. On core versions that do not load `wp-admin/includes/plugin.php` there, this is a fatal error (WP 7.2 loads it; older versions were not tested).
+- Uncommitted change on 2026-12-23: an `is_object( bptb_fs() )` guard in `register_cpt()`.
+- The "Publish" to "Save" change is a `gettext` filter that runs for every translated string and compares the *translation call's* source text with `Publish`.
+- The post list copy button is `window.copybpptAdminShortcode` (`src/admin/post.js`), called from an inline `onclick`. Keep the global name.
