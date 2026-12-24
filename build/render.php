@@ -10,9 +10,12 @@ if ( ! $table_id && ! empty( $attributes['id'] ) ) {
 }
 
 if ( $table_id ) {
-	echo BPPTPricingTable::bppt_bprincing_table( [ 'id' => $table_id ] );
+	echo wp_kses_post( BPPTPricingTable::bppt_bprincing_table( [ 'id' => $table_id ] ) );
+	echo BPPTPricingTable::bppt_fetched_table_styles( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- printed by WP_Styles.
 	return;
 }
+
+BPPTPricingTable::bppt_table_is_rendered();
 
 // 2. Render from block.json attributes
 $theme   = ! empty( $attributes['theme'] ) ? $attributes['theme'] : 'demo-1';
@@ -32,8 +35,21 @@ $row_gaps = ! empty( $attributes['rowGap'] ) && is_array( $attributes['rowGap'] 
 	'tablet'  => '20px',
 	'mobile'  => '15px',
 ];
+// Saved values go into the <style> element below: unsafe ones are removed here, once, for all of it.
+$columns     = bppt_clean_css_values( $columns );
+$col_gaps    = bppt_clean_css_values( $col_gaps );
+$row_gaps    = bppt_clean_css_values( $row_gaps );
+$tables      = array_values( $tables );
+foreach ( $tables as $i => $tbl ) {
+	foreach ( [ 'headerBg', 'priceBg', 'btnBg', 'btnColor', 'cardBg' ] as $key ) {
+		if ( isset( $tbl[ $key ] ) ) {
+			$tables[ $i ][ $key ] = bppt_clean_css_values( $tbl[ $key ] );
+		}
+	}
+}
+
 $styles_attr       = ! empty( $attributes['styles'] ) && is_array( $attributes['styles'] ) ? $attributes['styles'] : [];
-$user_theme_styles = ! empty( $styles_attr[ $theme ] ) && is_array( $styles_attr[ $theme ] ) ? $styles_attr[ $theme ] : [];
+$user_theme_styles = ! empty( $styles_attr[ $theme ] ) && is_array( $styles_attr[ $theme ] ) ? bppt_clean_css_values( $styles_attr[ $theme ] ) : [];
 
 $default_theme_styles = [
 	'demo-1' => [
@@ -248,148 +264,6 @@ $default_theme_styles = [
 $theme_defaults = $default_theme_styles[ $theme ] ?? $default_theme_styles['demo-1'];
 $theme_style    = array_merge( $theme_defaults, $user_theme_styles );
 
-// Color scheme mapper for each theme
-if ( ! function_exists( 'bppt_get_effective_scheme' ) ) {
-	function bppt_get_effective_scheme( $theme, $scheme, $index ) {
-		$schemes = [
-			'demo-1' => [ 'basic', 'standard', 'ultimite' ],
-			'demo-2' => [ 'lemon', 'purple', 'pink', 'sky', 'red' ],
-			'demo-3' => [ 'purple', 'pink' ],
-			'demo-4' => [ 'purple', 'orange' ],
-			'demo-5' => [ 'green', 'blue' ],
-		];
-		$defaults = [
-			'demo-1' => [ 'default', 'standard', 'ultimite' ],
-			'demo-2' => [ 'lemon', 'purple', 'pink', 'sky', 'red' ],
-			'demo-3' => [ 'default', 'purple', 'pink' ],
-			'demo-4' => [ 'default', 'purple', 'orange' ],
-			'demo-5' => [ 'default', 'green', 'blue' ],
-		];
-		$valid = $schemes[ $theme ] ?? [];
-		if ( ! empty( $scheme ) && 'default' !== $scheme && in_array( $scheme, $valid, true ) ) {
-			return $scheme;
-		}
-		$def = $defaults[ $theme ] ?? $defaults['demo-1'];
-		return $def[ $index % count( $def ) ];
-	}
-}
-
-// Helper functions for CSS generation
-if ( ! function_exists( 'bppt_get_bg_css' ) ) {
-	function bppt_get_bg_css( $bg ) {
-		if ( empty( $bg ) ) {
-			return '';
-		}
-		if ( is_string( $bg ) ) {
-			return 'background: ' . esc_attr( $bg ) . ' !important;';
-		}
-		if ( is_array( $bg ) && ! empty( $bg['color'] ) ) {
-			return 'background: ' . esc_attr( $bg['color'] ) . ' !important;';
-		}
-		if ( is_array( $bg ) && ! empty( $bg['type'] ) && 'gradient' === $bg['type'] && ! empty( $bg['gradient'] ) ) {
-			return 'background: ' . esc_attr( $bg['gradient'] ) . ' !important;';
-		}
-		return '';
-	}
-}
-
-if ( ! function_exists( 'bppt_get_box_css' ) ) {
-	function bppt_get_box_css( $box ) {
-		if ( empty( $box ) || ! is_array( $box ) ) {
-			return '';
-		}
-		$t = ! empty( $box['top'] ) ? $box['top'] : '0px';
-		$r = ! empty( $box['right'] ) ? $box['right'] : '0px';
-		$b = ! empty( $box['bottom'] ) ? $box['bottom'] : '0px';
-		$l = ! empty( $box['left'] ) ? $box['left'] : '0px';
-		return "{$t} {$r} {$b} {$l}";
-	}
-}
-
-if ( ! function_exists( 'bppt_get_typo_css' ) ) {
-	function bppt_get_typo_css( $typo, $device = 'desktop' ) {
-		if ( empty( $typo ) || ! is_array( $typo ) ) {
-			return '';
-		}
-		$css = '';
-		if ( ! empty( $typo['fontFamily'] ) && 'Default' !== $typo['fontFamily'] ) {
-			$css .= 'font-family: "' . esc_attr( $typo['fontFamily'] ) . '", sans-serif !important; ';
-		}
-		if ( ! empty( $typo['fontWeight'] ) ) {
-			$css .= 'font-weight: ' . esc_attr( $typo['fontWeight'] ) . ' !important; ';
-		}
-		if ( ! empty( $typo['fontStyle'] ) ) {
-			$css .= 'font-style: ' . esc_attr( $typo['fontStyle'] ) . ' !important; ';
-		}
-		if ( ! empty( $typo['textTransform'] ) ) {
-			$css .= 'text-transform: ' . esc_attr( $typo['textTransform'] ) . ' !important; ';
-		}
-		if ( ! empty( $typo['lineHeight'] ) ) {
-			$lh = is_numeric( $typo['lineHeight'] ) ? $typo['lineHeight'] . 'px' : $typo['lineHeight'];
-			$css .= 'line-height: ' . esc_attr( $lh ) . ' !important; ';
-		}
-		if ( ! empty( $typo['letterSpace'] ) ) {
-			$ls = is_numeric( $typo['letterSpace'] ) ? $typo['letterSpace'] . 'px' : $typo['letterSpace'];
-			$css .= 'letter-spacing: ' . esc_attr( $ls ) . ' !important; ';
-		}
-		if ( ! empty( $typo['fontSize'] ) ) {
-			$fs = is_array( $typo['fontSize'] ) ? ( $typo['fontSize'][$device] ?? $typo['fontSize']['desktop'] ?? '' ) : $typo['fontSize'];
-			if ( ! empty( $fs ) ) {
-				$fs = is_numeric( $fs ) ? $fs . 'px' : $fs;
-				$css .= 'font-size: ' . esc_attr( $fs ) . ' !important; ';
-			}
-		}
-		return $css;
-	}
-}
-
-if ( ! function_exists( 'bppt_get_responsive_typo_css' ) ) {
-	function bppt_get_responsive_typo_css( $typo, $device = 'desktop' ) {
-		if ( empty( $typo ) || ! is_array( $typo ) || empty( $typo['fontSize'] ) ) {
-			return '';
-		}
-		$fs = is_array( $typo['fontSize'] ) ? ( $typo['fontSize'][$device] ?? '' ) : ( 'desktop' === $device ? $typo['fontSize'] : '' );
-		if ( empty( $fs ) ) {
-			return '';
-		}
-		$fs = is_numeric( $fs ) ? $fs . 'px' : $fs;
-		return 'font-size: ' . esc_attr( $fs ) . ' !important; ';
-	}
-}
-
-if ( ! function_exists( 'bppt_get_shadow_css' ) ) {
-	function bppt_get_shadow_css( $shadows ) {
-		if ( empty( $shadows ) || ! is_array( $shadows ) ) {
-			return '';
-		}
-		$parts = [];
-		foreach ( $shadows as $s ) {
-			if ( ! is_array( $s ) ) {
-				continue;
-			}
-			$h     = ! empty( $s['hOffset'] ) ? $s['hOffset'] : '0px';
-			$v     = ! empty( $s['vOffset'] ) ? $s['vOffset'] : '0px';
-			$b     = ! empty( $s['blur'] ) ? $s['blur'] : '0px';
-			$sp    = ! empty( $s['spread'] ) ? $s['spread'] : ( ! empty( $s['spreed'] ) ? $s['spreed'] : '0px' );
-			$c     = ! empty( $s['color'] ) ? $s['color'] : 'rgba(0,0,0,0.1)';
-			$inset = ! empty( $s['inset'] ) || ! empty( $s['isInset'] ) ? 'inset' : '';
-			$parts[] = trim( "{$h} {$v} {$b} {$sp} {$c} {$inset}" );
-		}
-		return ! empty( $parts ) ? 'box-shadow: ' . implode( ', ', $parts ) . ' !important;' : '';
-	}
-}
-
-if ( ! function_exists( 'bppt_get_border_css' ) ) {
-	function bppt_get_border_css( $style, $width, $color ) {
-		if ( empty( $style ) || 'none' === $style ) {
-			return '';
-		}
-		$w = ! empty( $width ) ? $width : '1px';
-		$c = ! empty( $color ) ? $color : '#e0e0e0';
-		return 'border: ' . esc_attr( $w ) . ' ' . esc_attr( $style ) . ' ' . esc_attr( $c ) . ' !important;';
-	}
-}
-
 $has_wrap_pad = ! empty( $theme_style['wrapPadding'] ) && is_array( $theme_style['wrapPadding'] ) && count( array_filter( $theme_style['wrapPadding'], function( $v ) { return '' !== $v && null !== $v; } ) ) > 0;
 $has_wrap_mar = ! empty( $theme_style['wrapMargin'] ) && is_array( $theme_style['wrapMargin'] ) && count( array_filter( $theme_style['wrapMargin'], function( $v ) { return '' !== $v && null !== $v; } ) ) > 0;
 $wrap_pad     = $has_wrap_pad ? bppt_get_box_css( $theme_style['wrapPadding'] ) : '';
@@ -456,9 +330,9 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 	'class' => 'bppt-pricing-table-block bppt-theme-' . esc_attr( $theme ) . ' ' . $unique_id,
 ] );
 
-ob_start();
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS values: bppt_clean_css_values() above, then esc_attr(). HTML escaping of whole rules would break selectors (">") and font names.
 ?>
-<div <?php echo $wrapper_attributes; ?>>
+<div <?php echo wp_kses_data( $wrapper_attributes ); ?>>
 	<style>
 		<?php if ( $wrap_bg || $wrap_pad || $wrap_mar || $wrap_radius ) : ?>
 		.<?php echo esc_attr( $unique_id ); ?> {
@@ -1141,6 +1015,7 @@ ob_start();
 		?>
 	</style>
 	<?php
+	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	switch ( $theme ) {
 		case 'demo-1':
 			wp_enqueue_style( 'bppt_pt_style_1' );
@@ -1149,12 +1024,12 @@ ob_start();
 			<div class="bppt_pricing">
 				<?php foreach ( $tables as $i => $tbl ) :
 					$scheme     = bppt_get_effective_scheme( 'demo-1', $tbl['colorScheme'] ?? '', $i );
-					$btn_target = ! empty( $tbl['btnNewTab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+					$btn_target = ! empty( $tbl['btnNewTab'] );
 				?>
 					<div class="plan <?php echo esc_attr( trim( $scheme . ' bppt-plan-' . $i ) ); ?>">
 						<div class="plan-inner">
 							<?php if ( ! empty( $tbl['isFeatured'] ) ) : ?>
-								<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'bpricing' ) ); ?></div>
+								<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'my-pricing-table' ) ); ?></div>
 							<?php endif; ?>
 							<div class="plan-entry-title">
 								<h3><?php echo esc_html( $tbl['name'] ?? '' ); ?></h3>
@@ -1168,13 +1043,13 @@ ob_start();
 										<?php foreach ( $tbl['features'] as $feat ) :
 											$is_dis = isset( $feat['enabled'] ) && false === $feat['enabled'];
 										?>
-											<li class="<?php echo $is_dis ? 'disable' : ''; ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
+											<li class="<?php echo esc_attr( $is_dis ? 'disable' : '' ); ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
 										<?php endforeach; ?>
 									</ul>
 								</div>
 							<?php endif; ?>
 							<div class="bttn">
-								<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'bpricing' ) ); ?></a>
+								<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'my-pricing-table' ) ); ?></a>
 							</div>
 						</div>
 					</div>
@@ -1189,11 +1064,11 @@ ob_start();
 			<div class="bppt_container">
 				<?php foreach ( $tables as $i => $tbl ) :
 					$scheme     = bppt_get_effective_scheme( 'demo-2', $tbl['colorScheme'] ?? '', $i );
-					$btn_target = ! empty( $tbl['btnNewTab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+					$btn_target = ! empty( $tbl['btnNewTab'] );
 				?>
 					<div class="pricingTableTwo <?php echo esc_attr( trim( $scheme . ' bppt-plan-' . $i ) ); ?>">
 						<?php if ( ! empty( $tbl['isFeatured'] ) ) : ?>
-							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'bpricing' ) ); ?></div>
+							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'my-pricing-table' ) ); ?></div>
 						<?php endif; ?>
 						<div>
 							<div class="pricingTable-header">
@@ -1208,13 +1083,13 @@ ob_start();
 										<?php foreach ( $tbl['features'] as $feat ) :
 											$is_dis = isset( $feat['enabled'] ) && false === $feat['enabled'];
 										?>
-											<li class="<?php echo $is_dis ? 'disable' : ''; ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
+											<li class="<?php echo esc_attr( $is_dis ? 'disable' : '' ); ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
 										<?php endforeach; ?>
 									</ul>
 								</div>
 							<?php endif; ?>
 							<div class="pricingTable-signup">
-								<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'bpricing' ) ); ?></a>
+								<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'my-pricing-table' ) ); ?></a>
 							</div>
 						</div>
 					</div>
@@ -1229,11 +1104,11 @@ ob_start();
 			<div class="bppt_table3">
 				<?php foreach ( $tables as $i => $tbl ) :
 					$scheme     = bppt_get_effective_scheme( 'demo-3', $tbl['colorScheme'] ?? '', $i );
-					$btn_target = ! empty( $tbl['btnNewTab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+					$btn_target = ! empty( $tbl['btnNewTab'] );
 				?>
 					<div class="pricingTable <?php echo esc_attr( trim( $scheme . ' bppt-plan-' . $i ) ); ?>">
 						<?php if ( ! empty( $tbl['isFeatured'] ) ) : ?>
-							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'bpricing' ) ); ?></div>
+							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'my-pricing-table' ) ); ?></div>
 						<?php endif; ?>
 						<div class="pricingTable-header">
 							<h3 class="title"><?php echo esc_html( $tbl['name'] ?? '' ); ?></h3>
@@ -1248,13 +1123,13 @@ ob_start();
 									<?php foreach ( $tbl['features'] as $feat ) :
 										$is_dis = isset( $feat['enabled'] ) && false === $feat['enabled'];
 									?>
-										<li class="<?php echo $is_dis ? 'disable' : ''; ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
+										<li class="<?php echo esc_attr( $is_dis ? 'disable' : '' ); ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
 									<?php endforeach; ?>
 								</ul>
 							</div>
 						<?php endif; ?>
 						<div class="pricingTable-signup-three">
-							<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'bpricing' ) ); ?></a>
+							<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'my-pricing-table' ) ); ?></a>
 						</div>
 					</div>
 				<?php endforeach; ?>
@@ -1269,12 +1144,12 @@ ob_start();
 			<div class="priceTableBGBefore <?php echo esc_attr( $cols_class ); ?>">
 				<?php foreach ( $tables as $i => $tbl ) :
 					$scheme     = bppt_get_effective_scheme( 'demo-4', $tbl['colorScheme'] ?? '', $i );
-					$btn_target = ! empty( $tbl['btnNewTab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+					$btn_target = ! empty( $tbl['btnNewTab'] );
 				?>
 					<div class="pricingTableFour <?php echo esc_attr( trim( $scheme . ' bppt-plan-' . $i ) ); ?>">
 						<div class="pricingContent">
 							<?php if ( ! empty( $tbl['isFeatured'] ) ) : ?>
-								<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'bpricing' ) ); ?></div>
+								<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'my-pricing-table' ) ); ?></div>
 							<?php endif; ?>
 							<div>
 								<div class="pricingHeader">
@@ -1285,7 +1160,7 @@ ob_start();
 										<?php foreach ( $tbl['features'] as $feat ) :
 											$is_dis = isset( $feat['enabled'] ) && false === $feat['enabled'];
 										?>
-											<li class="<?php echo $is_dis ? 'disable' : ''; ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
+											<li class="<?php echo esc_attr( $is_dis ? 'disable' : '' ); ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
 										<?php endforeach; ?>
 									</ul>
 								<?php endif; ?>
@@ -1296,7 +1171,7 @@ ob_start();
 									<span class="duration"><?php echo esc_html( $tbl['unit'] ?? 'month' ); ?></span>
 								</div>
 								<div class="pricingSignUp">
-									<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'bpricing' ) ); ?></a>
+									<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'my-pricing-table' ) ); ?></a>
 								</div>
 							</div>
 						</div>
@@ -1314,11 +1189,11 @@ ob_start();
 			<div class="priceTableGradient <?php echo esc_attr( $cols_class ); ?>">
 				<?php foreach ( $tables as $i => $tbl ) :
 					$scheme     = bppt_get_effective_scheme( 'demo-5', $tbl['colorScheme'] ?? '', $i );
-					$btn_target = ! empty( $tbl['btnNewTab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+					$btn_target = ! empty( $tbl['btnNewTab'] );
 				?>
 					<div class="pricingTable <?php echo esc_attr( trim( $scheme . ' bppt-plan-' . $i ) ); ?>">
 						<?php if ( ! empty( $tbl['isFeatured'] ) ) : ?>
-							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'bpricing' ) ); ?></div>
+							<div class="hot"><?php echo esc_html( ! empty( $tbl['badge'] ) ? $tbl['badge'] : __( 'Hot', 'my-pricing-table' ) ); ?></div>
 						<?php endif; ?>
 						<div>
 							<div class="pricingHeader">
@@ -1333,13 +1208,13 @@ ob_start();
 									<?php foreach ( $tbl['features'] as $feat ) :
 										$is_dis = isset( $feat['enabled'] ) && false === $feat['enabled'];
 									?>
-										<li class="<?php echo $is_dis ? 'disable' : ''; ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
+										<li class="<?php echo esc_attr( $is_dis ? 'disable' : '' ); ?>"><?php echo esc_html( $feat['text'] ?? '' ); ?></li>
 									<?php endforeach; ?>
 								</ul>
 							<?php endif; ?>
 						</div>
 						<div class="pricingSignUp">
-							<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'bpricing' ) ); ?></a>
+							<a href="<?php echo esc_url( $tbl['btnLink'] ?? '#' ); ?>"<?php echo $btn_target ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $tbl['btnText'] ?? __( 'Choose Plan', 'my-pricing-table' ) ); ?></a>
 						</div>
 					</div>
 				<?php endforeach; ?>
@@ -1350,4 +1225,4 @@ ob_start();
 	?>
 </div>
 <?php
-echo ob_get_clean();
+echo BPPTPricingTable::bppt_fetched_table_styles( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- printed by WP_Styles.

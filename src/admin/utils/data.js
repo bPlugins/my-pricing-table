@@ -1,7 +1,10 @@
+import logo from '../assets/logo.png';
+import thumbnail from '../assets/icon.svg';
+
 const slug = 'my-pricing-table';
 
 export const dashboardInfo = (info) => {
-	const { version, hasPro, adminUrl } = info;
+	const { version, adminUrl, googleFonts, googleFontsNonce } = info;
 
 	return {
 		name: `My Pricing Table`,
@@ -9,36 +12,46 @@ export const dashboardInfo = (info) => {
 		description: 'A lightweight WordPress plugin that helps you create and embed beautiful, responsive pricing tables in minutes.',
 		slug,
 		version,
-		isPremium:true,
-		hasPro,
+		isPremium: false,
 		adminUrl,
-		displayOurPlugins: true,
-		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/my-pricing-table/assets/icon.svg?rev=3623305`,
-			thumbnail: `https://ps.w.org/my-pricing-table/assets/icon.svg?rev=3623305`,
-		},
-		logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-		banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+		googleFonts,
+		googleFontsNonce,
+		media: { logo, thumbnail },
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
 			landing: `https://pricing-table.bplugins.com/`,
 			docs: `https://bplugins.com/support/`,
-			pricing: `https://bplugins.com/products/${slug}/pricing`,
+			pricing: 'https://bplugins.com/products/b-pricing-table/pricing/',
 		},
 		startButton: {
 			label: 'Add New Table',
 			url: `post-new.php?post_type=bppt-pricing-table`
-		},
-		freemius: {
-			product_id: 19836,
-			plan_id: 32912,
-			public_key: 'pk_a175d9d65767cc56ca88c39e031a9'
 		}
 	};
 };
 
 export const changelogs = [
+	{
+		version: '2.0.2',
+		type: 'update',
+		list: [
+			'Security: saved style values are checked before they are printed.',
+			'Security: visitors no longer see tables that are drafts, private or in the trash.',
+			'Template fonts (Lato, Poppins, Roboto, Rubik) are now included in the plugin and no longer load from Google.',
+			'Added a "Load Google Fonts" setting for the block editor.',
+			'Styles load only on pages with a pricing table.',
+			'Fixed a critical error on WordPress 6.5 to 6.7.',
+			'The plugin no longer deactivates B Pricing Table Pro.',
+			'Updated the Codestar Framework to 2.3.1.',
+		]
+	},
+	{
+		version: '2.0.1',
+		type: 'new',
+		list: [
+			'Added a Black Friday deal page with live sale prices.',
+		]
+	},
 	{
 		version: '2.0.0',
 		type: 'update',
@@ -104,17 +117,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs,
 	changelogsLimit: 5,
-	changelogsReadMoreLabel: 'View on WordPress.org',
-	proFeatures: [
-		'5 professionally designed responsive templates',
-		'Multiple color schemes per template',
-		'Multi-currency support ($, ¥, €, ৳, ﷼)',
-		'Featured / Recommended badge for hot plans',
-		'Enable / disable feature items with checkmarks and crosses',
-		'Custom call-to-action button labels and links',
-		'Universal shortcodes compatible with all page builders',
-		'Priority customer support and regular updates',
-	]
+	changelogsReadMoreLabel: 'View on WordPress.org'
 });
 
 export const demoInfo = {
@@ -162,17 +165,4 @@ export const demoInfo = {
 			]
 		}
 	]
-};
-
-export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-	pluginId: 19836,
-	planId: 32912,
-	licenses: [1, 3, null],
-	button: {
-		label: 'Buy Now ➜'
-	},
-	featured: {
-		selected: 3
-	}
 };

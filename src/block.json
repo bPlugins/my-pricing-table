@@ -5,7 +5,7 @@
 	"title": "Pricing Table",
 	"category": "widgets",
 	"description": "Make beautiful pricing tables with this block.",
-	"version": "2.0.0",
+	"version": "2.0.2",
 	"keywords": [
 		"pricing",
 		"pricing table",
@@ -13,7 +13,7 @@
 		"table",
 		"bppt"
 	],
-	"textdomain": "bpricing",
+	"textdomain": "my-pricing-table",
 	"attributes": {
 		"theme": {
 			"type": "string",
@@ -125,7 +125,7 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": [
 		"file:./index.css",
-		"google_font",
+		"bppt-fonts",
 		"bppt_pt_style_1",
 		"bppt_pt_style_2",
 		"bppt_pt_style_3",
@@ -134,7 +134,7 @@
 	],
 	"style": [
 		"file:./view.css",
-		"google_font",
+		"bppt-fonts",
 		"bppt_pt_style_1",
 		"bppt_pt_style_2",
 		"bppt_pt_style_3",

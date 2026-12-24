@@ -1,0 +1,158 @@
+{
+	"_comment": "What saved blocks of existing users depend on. CI fails if any of this changes. Update only with the owner's explicit permission. New attributes may be added.",
+	"name": "bppt/pricing-table",
+	"apiVersion": 3,
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"attributes": {
+		"theme": {
+			"type": "string",
+			"default": "demo-1"
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 3,
+				"tablet": 2,
+				"mobile": 1
+			}
+		},
+		"columnGap": {
+			"type": "object",
+			"default": {
+				"desktop": "20px",
+				"tablet": "15px",
+				"mobile": "10px"
+			}
+		},
+		"rowGap": {
+			"type": "object",
+			"default": {
+				"desktop": "30px",
+				"tablet": "20px",
+				"mobile": "15px"
+			}
+		},
+		"styles": {
+			"type": "object",
+			"default": {}
+		},
+		"tables": {
+			"type": "array",
+			"default": [
+				{
+					"name": "Basic",
+					"price": "19",
+					"currency": "$",
+					"unit": "month",
+					"badge": "",
+					"isFeatured": false,
+					"colorScheme": "default",
+					"btnText": "Get Started",
+					"btnLink": "#",
+					"features": [
+						{
+							"text": "5 Projects",
+							"enabled": true
+						},
+						{
+							"text": "10 GB Storage",
+							"enabled": true
+						},
+						{
+							"text": "Basic Support",
+							"enabled": true
+						},
+						{
+							"text": "Custom Domain",
+							"enabled": false
+						},
+						{
+							"text": "24/7 Dedicated Support",
+							"enabled": false
+						}
+					]
+				},
+				{
+					"name": "Standard",
+					"price": "49",
+					"currency": "$",
+					"unit": "month",
+					"badge": "Hot",
+					"isFeatured": true,
+					"colorScheme": "standard",
+					"btnText": "Choose Plan",
+					"btnLink": "#",
+					"features": [
+						{
+							"text": "20 Projects",
+							"enabled": true
+						},
+						{
+							"text": "50 GB Storage",
+							"enabled": true
+						},
+						{
+							"text": "Priority Support",
+							"enabled": true
+						},
+						{
+							"text": "Custom Domain",
+							"enabled": true
+						},
+						{
+							"text": "24/7 Dedicated Support",
+							"enabled": false
+						}
+					]
+				},
+				{
+					"name": "Premium",
+					"price": "99",
+					"currency": "$",
+					"unit": "month",
+					"badge": "Popular",
+					"isFeatured": false,
+					"colorScheme": "ultimite",
+					"btnText": "Upgrade Now",
+					"btnLink": "#",
+					"features": [
+						{
+							"text": "Unlimited Projects",
+							"enabled": true
+						},
+						{
+							"text": "500 GB Storage",
+							"enabled": true
+						},
+						{
+							"text": "VIP Support",
+							"enabled": true
+						},
+						{
+							"text": "Custom Domain",
+							"enabled": true
+						},
+						{
+							"text": "24/7 Dedicated Support",
+							"enabled": true
+						}
+					]
+				}
+			]
+		},
+		"tableId": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	}
+}

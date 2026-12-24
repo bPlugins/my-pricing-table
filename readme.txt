@@ -2,12 +2,12 @@
 Contributors: bplugins,shihabshamim
 Tags: pricing table, comparison table, table, pricing, block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.0.0
-Requires PHP: 7.1
+Tested up to: 7.2
+Stable tag: 2.0.2
+Requires PHP: 7.2
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 
 A lightweight WordPress plugin to create beautiful, customizable, and fully responsive pricing tables in minutes.
@@ -23,8 +23,8 @@ A lightweight WordPress plugin to create beautiful, customizable, and fully resp
 * **Container & Wrapper Styling**: Full control over background color, gradients, padding, margin, border, and border radius.
 * **Color Customization**: Built-in preset color schemes plus custom overrides for headers, cards, buttons, and badges.
 * **Featured & Recommended Badge**: Highlight popular plans with custom badge text, background color, text color, and hover effects.
-* **Typography Controls**: Customizable font size, weight, line-height, text transform, and Google Fonts support.
-* **Custom Currency Symbols**: Multi-currency support ($, ¥, €, ৳, ﷼, etc.) with flexible unit positioning.
+* **Typography Controls**: Customizable font size, weight, line-height, and text transform. Lato, Poppins, Roboto and Rubik are included.
+* **Currency Symbols**: Any currency symbol in the block; $, ¥, €, ৳ and ﷼ in shortcode tables.
 * **Feature List with Status**: Toggle individual plan features on or off with checkmark and cross indicators.
 * **Action Buttons**: Custom button labels, links, target window attributes, colors, hover states, and border radius.
 * **Universal Shortcodes**: Classic CPT shortcode generator `[bp-table id=...]` compatible with all popular page builders (Elementor, Divi, Beaver Builder, etc.).
@@ -48,7 +48,7 @@ Liked this plugin? Hate it? Want a new feature? Just let us know: [Send your fee
 
 🔥 **[Html5 Video Player](https://wpvideoplayer.com/)** – Best video player plugin for WordPress.
 
-🔥 **[PDF Poster](http://pdfposter.com/)** – A fully-featured PDF Viewer Plugin for WordPress.
+🔥 **[PDF Poster](https://pdfposter.com/)** – A fully-featured PDF Viewer Plugin for WordPress.
 
 🔥 **[StreamCast](https://wordpress.org/plugins/streamcast)** – A fully-featured Radio Player Plugin for WordPress.
 
@@ -73,7 +73,7 @@ Create a table under **Pricing Table → Add New Pricing Table**, copy the gener
 
 = Can I change the currency symbol? =
 
-Yes, you can set a custom currency symbol for your prices.
+Yes. The Pricing Table block accepts any symbol. Shortcode tables offer $, ¥, €, ৳ and ﷼.
 
 = Can I customize the button text and link? =
 
@@ -83,7 +83,70 @@ Yes, each table supports a custom call-to-action text and link.
 
 Yes. You can use your preferred colors and pick a color scheme to match your website.
 
+= Which fonts can I use? =
+
+Lato, Poppins, Roboto and Rubik are included in the plugin. In the block you can also choose another Google font. The page shows it if your theme or the visitor's device has it. To preview such a font in the block editor, turn on **Pricing Table → Help And Demo → Settings → Load Google Fonts**.
+
+= The styles are missing when my theme or a custom script adds a table. What can I do? =
+
+On a new site, the plugin loads its styles only on pages with a pricing table. If it cannot find a table before the page starts, the styles load with the table, and after that on every page. The same goes for a table that arrives with Ajax or the REST API. Sites that used version 2.0.1 or older load them on every page, as before. To always load them, add this to your theme: `add_filter( 'bppt_load_table_styles', '__return_true' );`
+
+== External Services ==
+
+Pages your visitors see make no request to another server through this plugin.
+
+= Google Fonts =
+
+The block editor can load a Google font that you choose in a Pricing Table block, so that you can preview it. This happens only while **Load Google Fonts** is on (Pricing Table → Help And Demo → Settings). The setting is off on new sites. It is on if your site already had a Pricing Table block when you updated from version 2.0.1 or earlier, because the editor loaded these fonts before.
+
+While it is on, the browser of the person editing sends its IP address, its user agent and the name of the font to Google (fonts.googleapis.com and fonts.gstatic.com) when the editor shows a block that uses the font.
+
+This service is provided by Google: [Terms of Service](https://developers.google.com/fonts/terms), [Privacy Policy](https://policies.google.com/privacy).
+
+= Links =
+
+The plugin's dashboard has links to bplugins.com, wordpress.org and facebook.com. Nothing is sent to these sites unless you click a link.
+
+== Source Code & Build ==
+
+The files in `build/` are compiled from the readable source in these public repositories:
+
+* This plugin: [github.com/bPlugins/my-pricing-table](https://github.com/bPlugins/my-pricing-table), tag `v2.0.2`
+* bpl-tools, the shared bPlugins components: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag `v3.1.2`
+
+To build, put both folders next to each other and run in `my-pricing-table`:
+
+1. `npm ci`
+2. `npm run build`
+
+== Third-Party Libraries ==
+
+* [Codestar Framework](https://codestarframework.com/) 2.3.1, Premium edition, modified by bPlugins (GPLv2 or later). The changes are listed in `inc/csf/CHANGES.md`.
+* [Font Awesome Free](https://fontawesome.com/), in Codestar Framework (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT)
+* Lato, Poppins, Roboto and Rubik fonts (SIL OFL 1.1), licences in `public/fonts/`
+* [React Router](https://reactrouter.com/) (MIT)
+* [Immer](https://immerjs.github.io/immer/) (MIT)
+* [dnd kit](https://dndkit.com/) (MIT)
+
 == Changelog ==
+
+= 2.0.2 =
+* Security: Saved style values are checked before they are printed on the page.
+* Security: Visitors no longer see shortcode tables that are drafts, private, password-protected or in the trash.
+* Fixed: Critical error on WordPress 6.5 to 6.7.
+* Fixed: Activating the plugin no longer deactivates B Pricing Table Pro.
+* Fixed: Pricing table settings could be missing or lost when another plugin includes Codestar Framework.
+* Fixed: Very large pricing tables lost plans when they were saved.
+* Changed: Lato, Poppins, Roboto and Rubik are included in the plugin and no longer load from Google.
+* Changed: Styles no longer affect other parts of the page. On new sites they load only on pages with a pricing table; existing sites keep loading them on every page.
+* Changed: The Pricing Table menu is now below Comments.
+* Added: "Load Google Fonts" setting for the block editor.
+* Added: Shortcode `[bppt-table]`. `[bp-table]` keeps working.
+* Removed: The Black Friday page.
+* Updated: Codestar Framework 2.3.1.
+
+= 2.0.1 =
+* Added a Black Friday deal page with live sale prices.
 
 = 2.0.0 =
 * Major release: Introduced Gutenberg Block with live visual editor.
@@ -99,3 +162,8 @@ Yes. You can use your preferred colors and pick a color scheme to match your web
 
 = 1.0.0 =
 * Initial Release.
+
+== Upgrade Notice ==
+
+= 2.0.2 =
+Security release. Shortcode tables that are not published are no longer shown to visitors.

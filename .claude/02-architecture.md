@@ -1,136 +1,42 @@
-# Architecture & File Structure
+# Architecture
 
-## Directory Tree
-
-```
-my-pricing-table/
-├── pricing-table.php              # Main plugin bootstrap (entry point)
-├── package.json                   # NPM config (wp-scripts based)
-├── webpack.config.js              # Custom Webpack config
-├── .eslintrc.js                   # ESLint configuration
-├── .gitignore                     # Git ignores node_modules & zip
-├── readme.txt                     # WordPress.org readme
-│
-├── includes/                      # Core PHP classes
-│   ├── class-bpptCPT.php          # Custom Post Type + Admin menu
-│   └── class-bpptPricingTable.php # Main plugin class (shortcode, assets, admin UI)
-│
-├── inc/
-│   ├── metabox-options.php        # CSF metabox field definitions
-│   ├── admin/                     # React admin dashboard source
-│   │   ├── dashboard.js           # Dashboard entry point
-│   │   ├── dashboard.scss         # Dashboard styles
-│   │   ├── post.js                # Post list/edit JS (copy shortcode)
-│   │   ├── post.scss              # Post list/edit styles (shortcode tooltip)
-│   │   ├── Components/
-│   │   │   ├── App.js             # React Router app shell
-│   │   │   ├── Layout.js          # Dashboard layout with nav
-│   │   │   └── Welcome.js         # Welcome/overview page
-│   │   ├── utils/
-│   │   │   └── data.js            # Dashboard data, pricing info, demo gallery data
-│   │   └── assets/
-│   │       └── pricing-table-block.png  # Block preview image
-│   │
-│   └── csf/                       # Codestar Framework (embedded, v2.2.6)
-│       ├── csf-config.php         # CSF bootstrap
-│       ├── classes/               # CSF PHP classes (setup, fields, metabox, etc.)
-│       ├── fields/                # Individual field type renderers (40+ types)
-│       ├── functions/             # Helper functions (actions, sanitize, validate)
-│       ├── assets/                # CSF CSS, JS, SCSS, images
-│       ├── views/                 # CSF welcome/about pages
-│       ├── samples/               # CSF sample configurations
-│       └── languages/             # CSF translations (20+ languages)
-│
-├── public/                        # Frontend assets
-│   ├── css/
-│   │   ├── custom-style.css       # Shortcode generator & item checkbox styles
-│   │   ├── pricing-table-1.css    # Template 1 (Lato, card with circular price badge)
-│   │   ├── pricing-table-2.css    # Template 2 (Rubik, ribbon/banner style)
-│   │   ├── pricing-table-3.css    # Template 3 (Poppins, gradient bar)
-│   │   ├── pricing-table-4.css    # Template 4 (Roboto, card with background shape)
-│   │   └── pricing-table-5.css    # Template 5 (Roboto, arrow banner gradient)
-│   └── img/
-│       ├── demo-1.png through demo-5.png  # Template preview images
-│
-├── build/                         # Compiled output (wp-scripts build)
-│   ├── admin/
-│   │   ├── dashboard.js           # Compiled React dashboard
-│   │   ├── dashboard.css          # Compiled dashboard styles
-│   │   └── dashboard.asset.php    # WP dependency manifest
-│   ├── admin-post.js              # Compiled post.js
-│   ├── admin-post.css             # Compiled post.scss
-│   └── images/
-│       └── support.d3257a73.png   # Hashed support image
-│
-└── node_modules/                  # NPM dependencies (gitignored)
-```
-
-## Architectural Flow
+> **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
+> New: `includes/render-helpers.php` (CSS checks and the `bppt_get_*_css()` helpers moved from `src/render.php`), `includes/class-bppt-settings.php`, `public/fonts/` with `public/css/bppt-fonts.css`, `src/utils/googleFonts.js`, `src/admin/Components/Settings.js`, `src/admin/fonts*`, `tools/`, `stage-dist.sh`, `.distignore`, `.github/scripts/check-block-contract.js`.
+> Removed: `includes/admin/`, `inc/admin/`, both zips, `pricing-table-block.png`.
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│                     WordPress Core                           │
-│  ┌────────┐   ┌──────────────────────────────────────────┐  │
-│  │ init   │──▶│ register_cpt('bppt-pricing-table')       │  │
-│  └────────┘   │        (class-bpptCPT.php)               │  │
-│               └──────────────────────────────────────────┘  │
-│                                                              │
-│  ┌──────────────────┐   ┌────────────────────────────────┐  │
-│  │ admin_menu       │──▶│ Submenu "Help And Demo"         │  │
-│  │                  │   │ Renders #bpptDashboard div       │  │
-│  └──────────────────┘   └─────────────┬──────────────────┘  │
-│                                       │                      │
-│  ┌──────────────────┐                 ▼                      │
-│  │ admin_enqueue    │   ┌────────────────────────────────┐  │
-│  │ _scripts         │──▶│ React App (dashboard.js)        │  │
-│  │                  │   │  └─ App.js (HashRouter)          │  │
-│  └──────────────────┘   │     ├─ /welcome → Welcome.js    │  │
-│                         │     ├─ /filter-demos → Demos     │  │
-│                         │     └─ /pricing → Pricing        │  │
-│                         └────────────────────────────────┘  │
-│                                                              │
-│  ┌──────────────────┐   ┌────────────────────────────────┐  │
-│  │ CSF Metabox      │──▶│ _bpptable_ meta fields         │  │
-│  │ (metabox-options) │   │  ├─ pricing_demo (image_select)│  │
-│  │                  │   │  └─ pricing_table (group)       │  │
-│  └──────────────────┘   └────────────────────────────────┘  │
-│                                                              │
-│  ┌──────────────────┐   ┌────────────────────────────────┐  │
-│  │ [bp-table id=X]  │──▶│ bppt_bprincing_table()         │  │
-│  │ Shortcode        │   │  ├─ Reads _bpptable_ meta      │  │
-│  │                  │   │  ├─ Selects template (demo-1–5) │  │
-│  └──────────────────┘   │  ├─ Enqueues per-template CSS   │  │
-│                         │  └─ Outputs HTML via ob_start   │  │
-│                         └────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────┘
+pricing-table.php                      bootstrap, constants, activation
+includes/class-bpptPricingTable.php    BPPTPricingTable: hooks, assets, block registration, shortcode, list table
+includes/class-bpptCPT.php             BPPTAdmin: post type, "Help And Demo" page (loaded on plugins_loaded)
+includes/admin/Deal.php                BPPT\Admin\Deal: sale page
+inc/metabox-options.php                Codestar fields for classic tables
+inc/csf/                               bundled Codestar 2.3.1, bPlugins build v2.3.1-bpl.2 (third party, never edit)
+inc/admin/                             STALE copy of src/admin. Not built, but shipped
+public/css, public/img                 CSS and preview images of the classic templates
+src/                                   block and dashboard source
+  index.js, block.json, render.php, view.js, style.scss, editor.scss, themes/_theme-N.scss
+  Components/Backend/{Edit,Theme,ClipBoard}.js, Settings/{Settings,General,Style}.js
+  Components/Common/Style.js           editor CSS output
+  utils/themeStyles.js                 style defaults, merge, CSS generator for the editor
+  admin/                               dashboard, deal page, post-list script
+build/                                 compiled output. This is what WordPress loads
 ```
 
-## Technology Stack
+## Boot order
+1. `pricing-table.php` loads Codestar, the metabox fields, `BPPTPricingTable` (instantiated), `Deal` (instantiated).
+2. `plugins_loaded`: `class-bpptCPT.php` is loaded and instantiates `BPPTAdmin`.
+3. `init` 9: assets registered. `init` 10: block registered from `build/`, post type registered.
 
-| Layer | Technology |
-|---|---|
-| **Backend** | PHP 7.2+ (WordPress Plugin API) |
-| **Options Framework** | Codestar Framework (CSF) v2.2.6 (embedded) |
-| **Frontend Admin** | React 18 + React Router v7 (HashRouter) |
-| **Build Tool** | @wordpress/scripts (Webpack) |
-| **Linting** | ESLint (eslint:recommended + plugin:react/recommended) |
-| **Styling** | SCSS (admin), plain CSS (frontend templates) |
-| **Dependencies** | react-hot-toast, react-router-dom |
-| **External Tools** | bpl-tools (shared admin components, imported relatively from `../../../../bpl-tools/`) |
+## Data flow
+```
+Classic:  metabox -> postmeta _bpptable_ (one serialized array) -> [bp-table id=N] -> bppt_bprincing_table() -> HTML + public/css
+Block:    inspector -> attributes in the block comment (save() returns null) -> build/render.php -> HTML + inline <style> + view.css + public/css
+Bridge:   block with tableId (or an undeclared "id" attribute) -> bppt_bprincing_table()
+```
 
-## Build System
+**The block has two implementations that must stay in step**: `render.php` (frontend) and `Theme.js` + `Common/Style.js` + `themeStyles.js` (editor). Markup, defaults, colour scheme fallback and CSS are written twice. The default style values were compared by script and are identical (0 differences; 39 or 40 keys per theme). The generated CSS is not: see 12.
 
-**Webpack entry points** (from `webpack.config.js`):
+`src/render.php` is copied to `build/render.php`. Edit `src/` and build.
 
-| Entry | Source | Output |
-|---|---|---|
-| `admin/dashboard` | `./inc/admin/dashboard.js` | `build/admin/dashboard.js` + `.css` |
-| `admin-post` | `./inc/admin/post.js` | `build/admin-post.js` + `.css` |
-
-The RTL CSS plugin is explicitly filtered out. ESLint runs as a Webpack plugin.
-
-**NPM Scripts:**
-- `npm run build` — Production build
-- `npm run start` — Development mode with watch
-- `npm run plugin-zip` — Create distribution ZIP
-- `npm run bundle` — Full build + i18n + gulp bundle + zip
+## External services
+Google Fonts (all frontend pages, and an `@import` inside `view.css`), jsDelivr (Font Awesome, by Codestar in admin), ps.w.org and pricing-table.bplugins.com images, WordPress.org plugin API and Freemius checkout (dashboard, through bpl-tools).

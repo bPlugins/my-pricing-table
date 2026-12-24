@@ -1,9 +1,10 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import Header from '../../../../bpl-tools/Admin/Header';
+import Header from '../../../../bpl-tools/Admin/Header/Base';
 
 const navigation = [
 	{ name: 'Welcome', href: '/welcome' },
 	{ name: 'Demos', href: '/demos' },
+	{ name: 'Settings', href: '/settings' },
 ];
 
 const Layout = (props) => {

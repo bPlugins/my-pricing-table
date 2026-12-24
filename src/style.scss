@@ -1,6 +1,3 @@
-// Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;600&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500&display=swap');
-
 // Base wrapper
 .wp-block-bppt-pricing-table,
 .bppt-pricing-table-block,
@@ -32,8 +29,14 @@
 .bppt_pricing .plan-entry-title > h3 {
 	color: #fff !important;
 }
-.pricingTableTwo .pricingTable-header .title {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-header .title {
 	color: #fff !important;
+}
+// Browsers without :where() (before 2021).
+@supports not selector(:where(a)) {
+	.pricingTableTwo .pricingTable-header .title {
+		color: #fff !important;
+	}
 }
 
 // Ensure all card containers have relative positioning for absolute badges
@@ -46,12 +49,7 @@
 }
 
 // Hot / Featured Badge for all themes
-.hot,
-.bppt_pricing .hot,
-.bppt_container .hot,
-.bppt_table3 .hot,
-.priceTableBGBefore .hot,
-.priceTableGradient .hot {
+@mixin hot-badge {
 	position: absolute !important;
 	top: -8px !important;
 	right: 12px !important;
@@ -70,6 +68,17 @@
 	display: inline-block;
 	white-space: nowrap;
 	pointer-events: auto;
+}
+// Two rules: a browser without :where() (before 2021) drops the whole rule that has it.
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .hot {
+	@include hot-badge;
+}
+.bppt_pricing .hot,
+.bppt_container .hot,
+.bppt_table3 .hot,
+.priceTableBGBefore .hot,
+.priceTableGradient .hot {
+	@include hot-badge;
 }
 
 // Import all 5 Themes

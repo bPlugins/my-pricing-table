@@ -15,11 +15,11 @@ import { ItemsPanel, Device, Label, ColorControl } from '../../../../../bpl-tool
 import { emUnit, perUnit, pxUnit } from '../../../../../bpl-tools/utils/options';
 
 export const THEME_OPTIONS = [
-	{ label: __('Theme 1 — Circular Price Badge', 'bpricing'), value: 'demo-1' },
-	{ label: __('Theme 2 — Ribbon & Banner Style', 'bpricing'), value: 'demo-2' },
-	{ label: __('Theme 3 — Gradient Bar Style', 'bpricing'), value: 'demo-3' },
-	{ label: __('Theme 4 — Modern Card Shape', 'bpricing'), value: 'demo-4' },
-	{ label: __('Theme 5 — Arrow Banner Gradient', 'bpricing'), value: 'demo-5' }
+	{ label: __('Theme 1 — Circular Price Badge', 'my-pricing-table'), value: 'demo-1' },
+	{ label: __('Theme 2 — Ribbon & Banner Style', 'my-pricing-table'), value: 'demo-2' },
+	{ label: __('Theme 3 — Gradient Bar Style', 'my-pricing-table'), value: 'demo-3' },
+	{ label: __('Theme 4 — Modern Card Shape', 'my-pricing-table'), value: 'demo-4' },
+	{ label: __('Theme 5 — Arrow Banner Gradient', 'my-pricing-table'), value: 'demo-5' }
 ];
 
 export const THEME_SCHEMES = {
@@ -49,33 +49,33 @@ export const getEffectiveScheme = (theme, colorScheme, index) => {
 
 export const COLOR_SCHEMES = {
 	'demo-1': [
-		{ label: __('Auto / Default (By Column)', 'bpricing'), value: 'default' },
-		{ label: __('Basic (Mint Green)', 'bpricing'), value: 'basic' },
-		{ label: __('Standard (Ocean Blue)', 'bpricing'), value: 'standard' },
-		{ label: __('Ultimate (Coral Pink)', 'bpricing'), value: 'ultimite' }
+		{ label: __('Auto / Default (By Column)', 'my-pricing-table'), value: 'default' },
+		{ label: __('Basic (Mint Green)', 'my-pricing-table'), value: 'basic' },
+		{ label: __('Standard (Ocean Blue)', 'my-pricing-table'), value: 'standard' },
+		{ label: __('Ultimate (Coral Pink)', 'my-pricing-table'), value: 'ultimite' }
 	],
 	'demo-2': [
-		{ label: __('Auto / Default (By Column)', 'bpricing'), value: 'default' },
-		{ label: __('Lemon (Green)', 'bpricing'), value: 'lemon' },
-		{ label: __('Purple', 'bpricing'), value: 'purple' },
-		{ label: __('Pink', 'bpricing'), value: 'pink' },
-		{ label: __('Sky (Sky Blue)', 'bpricing'), value: 'sky' },
-		{ label: __('Crimson Red', 'bpricing'), value: 'red' }
+		{ label: __('Auto / Default (By Column)', 'my-pricing-table'), value: 'default' },
+		{ label: __('Lemon (Green)', 'my-pricing-table'), value: 'lemon' },
+		{ label: __('Purple', 'my-pricing-table'), value: 'purple' },
+		{ label: __('Pink', 'my-pricing-table'), value: 'pink' },
+		{ label: __('Sky (Sky Blue)', 'my-pricing-table'), value: 'sky' },
+		{ label: __('Crimson Red', 'my-pricing-table'), value: 'red' }
 	],
 	'demo-3': [
-		{ label: __('Auto / Default (By Column)', 'bpricing'), value: 'default' },
-		{ label: __('Purple', 'bpricing'), value: 'purple' },
-		{ label: __('Pink', 'bpricing'), value: 'pink' }
+		{ label: __('Auto / Default (By Column)', 'my-pricing-table'), value: 'default' },
+		{ label: __('Purple', 'my-pricing-table'), value: 'purple' },
+		{ label: __('Pink', 'my-pricing-table'), value: 'pink' }
 	],
 	'demo-4': [
-		{ label: __('Auto / Default (By Column)', 'bpricing'), value: 'default' },
-		{ label: __('Purple', 'bpricing'), value: 'purple' },
-		{ label: __('Orange', 'bpricing'), value: 'orange' }
+		{ label: __('Auto / Default (By Column)', 'my-pricing-table'), value: 'default' },
+		{ label: __('Purple', 'my-pricing-table'), value: 'purple' },
+		{ label: __('Orange', 'my-pricing-table'), value: 'orange' }
 	],
 	'demo-5': [
-		{ label: __('Auto / Default (By Column)', 'bpricing'), value: 'default' },
-		{ label: __('Green', 'bpricing'), value: 'green' },
-		{ label: __('Blue', 'bpricing'), value: 'blue' }
+		{ label: __('Auto / Default (By Column)', 'my-pricing-table'), value: 'default' },
+		{ label: __('Green', 'my-pricing-table'), value: 'green' },
+		{ label: __('Blue', 'my-pricing-table'), value: 'blue' }
 	]
 };
 
@@ -113,7 +113,7 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 	};
 
 	const addFeature = () => {
-		const features = [...(currentPlan.features || []), { text: __('New Feature', 'bpricing'), enabled: true }];
+		const features = [...(currentPlan.features || []), { text: __('New Feature', 'my-pricing-table'), enabled: true }];
 		updatePlan('features', features);
 	};
 
@@ -125,7 +125,7 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 	return (
 		<div className="bppt-plan-item-settings" style={{ padding: '6px 0' }}>
 			<TextControl
-				label={__('Plan Name', 'bpricing')}
+				label={__('Plan Name', 'my-pricing-table')}
 				value={currentPlan.name || ''}
 				onChange={val => updatePlan('name', val)}
 			/>
@@ -133,14 +133,14 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 			<div style={{ display: 'flex', gap: '8px' }}>
 				<div style={{ flex: 1 }}>
 					<TextControl
-						label={__('Currency', 'bpricing')}
+						label={__('Currency', 'my-pricing-table')}
 						value={currentPlan.currency || '$'}
 						onChange={val => updatePlan('currency', val)}
 					/>
 				</div>
 				<div style={{ flex: 2 }}>
 					<TextControl
-						label={__('Price', 'bpricing')}
+						label={__('Price', 'my-pricing-table')}
 						value={currentPlan.price || ''}
 						onChange={val => updatePlan('price', val)}
 					/>
@@ -148,46 +148,46 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 			</div>
 
 			<TextControl
-				label={__('Billing Period / Unit', 'bpricing')}
+				label={__('Billing Period / Unit', 'my-pricing-table')}
 				value={currentPlan.unit || ''}
 				onChange={val => updatePlan('unit', val)}
-				help={__('e.g. month, year', 'bpricing')}
+				help={__('e.g. month, year', 'my-pricing-table')}
 			/>
 
 			<SelectControl
-				label={__('Color Scheme', 'bpricing')}
+				label={__('Color Scheme', 'my-pricing-table')}
 				value={currentSchemes.some(s => s.value === currentPlan.colorScheme) ? currentPlan.colorScheme : 'default'}
 				options={currentSchemes}
 				onChange={val => updatePlan('colorScheme', val)}
-				help={(!currentPlan.colorScheme || currentPlan.colorScheme === 'default') ? sprintf(__('Auto palette uses: %s', 'bpricing'), effectiveScheme) : undefined}
+				help={(!currentPlan.colorScheme || currentPlan.colorScheme === 'default') ? sprintf(__('Auto palette uses: %s', 'my-pricing-table'), effectiveScheme) : undefined}
 			/>
 
 			<div style={{ marginTop: '12px', marginBottom: '14px', padding: '10px', background: '#ffffff', border: '1px solid #e2e4e7', borderRadius: '4px' }}>
 				<div style={{ fontWeight: 600, fontSize: '12px', marginBottom: '8px', color: '#1e1e1e' }}>
-					{__('Custom Column Colors (Optional Override)', 'bpricing')}
+					{__('Custom Column Colors (Optional Override)', 'my-pricing-table')}
 				</div>
 				<ColorControl
-					label={__('Header / Accent Color:', 'bpricing')}
+					label={__('Header / Accent Color:', 'my-pricing-table')}
 					value={currentPlan.headerBg || ''}
 					onChange={val => updatePlan('headerBg', val)}
 				/>
 				<div style={{ marginTop: '8px' }}>
 					<ColorControl
-						label={__('Button Background Color:', 'bpricing')}
+						label={__('Button Background Color:', 'my-pricing-table')}
 						value={currentPlan.btnBg || ''}
 						onChange={val => updatePlan('btnBg', val)}
 					/>
 				</div>
 				<div style={{ marginTop: '8px' }}>
 					<ColorControl
-						label={__('Button Text Color:', 'bpricing')}
+						label={__('Button Text Color:', 'my-pricing-table')}
 						value={currentPlan.btnColor || ''}
 						onChange={val => updatePlan('btnColor', val)}
 					/>
 				</div>
 				<div style={{ marginTop: '8px' }}>
 					<ColorControl
-						label={__('Card Background Color:', 'bpricing')}
+						label={__('Card Background Color:', 'my-pricing-table')}
 						value={currentPlan.cardBg || ''}
 						onChange={val => updatePlan('cardBg', val)}
 					/>
@@ -195,11 +195,11 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 			</div>
 
 			<ToggleControl
-				label={__('Featured / Hot Plan', 'bpricing')}
+				label={__('Featured / Hot Plan', 'my-pricing-table')}
 				checked={Boolean(currentPlan.isFeatured)}
 				onChange={val => {
 					if (val && !currentPlan.badge) {
-						updatePlanFields({ isFeatured: val, badge: __('Hot', 'bpricing') });
+						updatePlanFields({ isFeatured: val, badge: __('Hot', 'my-pricing-table') });
 					} else {
 						updatePlan('isFeatured', val);
 					}
@@ -208,36 +208,36 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 
 			{currentPlan.isFeatured && (
 				<TextControl
-					label={__('Badge Text', 'bpricing')}
+					label={__('Badge Text', 'my-pricing-table')}
 					value={currentPlan.badge ?? 'Hot'}
 					onChange={val => updatePlan('badge', val)}
-					help={__('e.g. "Hot", "Popular", "Best Value"', 'bpricing')}
+					help={__('e.g. "Hot", "Popular", "Best Value"', 'my-pricing-table')}
 				/>
 			)}
 
 			<TextControl
-				label={__('Button Text', 'bpricing')}
+				label={__('Button Text', 'my-pricing-table')}
 				value={currentPlan.btnText || ''}
 				onChange={val => updatePlan('btnText', val)}
 			/>
 
 			<TextControl
-				label={__('Button URL', 'bpricing')}
+				label={__('Button URL', 'my-pricing-table')}
 				value={currentPlan.btnLink || ''}
 				onChange={val => updatePlan('btnLink', val)}
 			/>
 
 			<ToggleControl
-				label={__('Open Link in New Tab', 'bpricing')}
+				label={__('Open Link in New Tab', 'my-pricing-table')}
 				checked={Boolean(currentPlan.btnNewTab)}
 				onChange={val => updatePlan('btnNewTab', val)}
 			/>
 
 			<div style={{ marginTop: '16px', borderTop: '1px solid #e0e0e0', paddingTop: '12px' }}>
 				<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-					<h4 style={{ margin: 0, fontSize: '13px' }}>{__('Plan Features', 'bpricing')}</h4>
+					<h4 style={{ margin: 0, fontSize: '13px' }}>{__('Plan Features', 'my-pricing-table')}</h4>
 					<Button isSmall variant="secondary" onClick={addFeature}>
-						{__('+ Add Feature', 'bpricing')}
+						{__('+ Add Feature', 'my-pricing-table')}
 					</Button>
 				</div>
 
@@ -302,9 +302,9 @@ const General = ({ attributes, setAttributes }) => {
 
 	return (
 		<>
-			<PanelBody title={__('Select Theme', 'bpricing')} initialOpen={true}>
+			<PanelBody title={__('Select Theme', 'my-pricing-table')} initialOpen={true}>
 				<SelectControl
-					label={__('Theme Design', 'bpricing')}
+					label={__('Theme Design', 'my-pricing-table')}
 					value={theme}
 					options={THEME_OPTIONS}
 					onChange={val => {
@@ -315,13 +315,13 @@ const General = ({ attributes, setAttributes }) => {
 						}));
 						setAttributes({ theme: val, tables: nextTables });
 					}}
-					help={__('Choose one of the 5 built-in pricing table designs.', 'bpricing')}
+					help={__('Choose one of the 5 built-in pricing table designs.', 'my-pricing-table')}
 				/>
 			</PanelBody>
 
-			<PanelBody className="bPlPanelBody" title={__('Layout', 'bpricing')} initialOpen={true}>
+			<PanelBody className="bPlPanelBody" title={__('Layout', 'my-pricing-table')} initialOpen={true}>
 				<PanelRow style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-					<Label className="mb5">{__('Columns:', 'bpricing')}</Label>
+					<Label className="mb5">{__('Columns:', 'my-pricing-table')}</Label>
 					<Device />
 				</PanelRow>
 				<RangeControl
@@ -338,7 +338,7 @@ const General = ({ attributes, setAttributes }) => {
 				/>
 
 				<PanelRow style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', marginBottom: '8px' }}>
-					<Label className="mb5">{__('Column Gap:', 'bpricing')}</Label>
+					<Label className="mb5">{__('Column Gap:', 'my-pricing-table')}</Label>
 					<Device />
 				</PanelRow>
 				<UnitControl
@@ -352,7 +352,7 @@ const General = ({ attributes, setAttributes }) => {
 				/>
 
 				<PanelRow style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', marginBottom: '8px' }}>
-					<Label className="mb5">{__('Row Gap:', 'bpricing')}</Label>
+					<Label className="mb5">{__('Row Gap:', 'my-pricing-table')}</Label>
 					<Device />
 				</PanelRow>
 				<UnitControl
@@ -366,28 +366,28 @@ const General = ({ attributes, setAttributes }) => {
 				/>
 			</PanelBody>
 
-			<PanelBody title={__('Pricing Columns / Plans', 'bpricing')} initialOpen={false}>
+			<PanelBody title={__('Pricing Columns / Plans', 'my-pricing-table')} initialOpen={false}>
 				<ItemsPanel
 					{...{ attributes, setAttributes }}
 					arrKey="tables"
 					newItem={{
-						name: sprintf(__('Plan %d', 'bpricing'), (tables?.length || 0) + 1),
+						name: sprintf(__('Plan %d', 'my-pricing-table'), (tables?.length || 0) + 1),
 						price: '29',
 						currency: '$',
 						unit: 'month',
 						badge: '',
 						isFeatured: false,
 						colorScheme: 'default',
-						btnText: __('Choose Plan', 'bpricing'),
+						btnText: __('Choose Plan', 'my-pricing-table'),
 						btnLink: '#',
 						features: [
-							{ text: __('Feature 1', 'bpricing'), enabled: true },
-							{ text: __('Feature 2', 'bpricing'), enabled: true },
-							{ text: __('Feature 3', 'bpricing'), enabled: true }
+							{ text: __('Feature 1', 'my-pricing-table'), enabled: true },
+							{ text: __('Feature 2', 'my-pricing-table'), enabled: true },
+							{ text: __('Feature 3', 'my-pricing-table'), enabled: true }
 						]
 					}}
 					ItemSettings={PlanItemSettings}
-					itemLabel={__('Plan', 'bpricing')}
+					itemLabel={__('Plan', 'my-pricing-table')}
 					title="name"
 					design="sortable"
 					minItem={1}

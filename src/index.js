@@ -1,3 +1,4 @@
+import './utils/googleFonts';
 import { registerBlockType } from '@wordpress/blocks';
 import './editor.scss';
 import metadata from './block.json';

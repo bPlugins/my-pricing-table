@@ -5,7 +5,7 @@
   align-content: space-around;
   justify-content: center;
 }
-.pricingTableTwo {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo {
   background-color: #f1f1f1;
   font-family: "Rubik", sans-serif;
   text-align: center;
@@ -14,8 +14,8 @@
   position: relative;
   z-index: 1;
 }
-.pricingTableTwo:before,
-.pricingTableTwo:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo:after {
   content: "";
   background: linear-gradient(to left bottom, #a10903 45%, transparent 50%);
   height: 40px;
@@ -25,26 +25,26 @@
   left: -15px;
   z-index: -1;
 }
-.pricingTableTwo:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo:after {
   transform: rotateY(180deg);
   left: auto;
   right: -15px;
 }
-.pricingTableTwo .pricingTable-header {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-header {
   color: #fff;
   background: #f53c25;
   padding: 15px 0 25px;
   margin: 0 -15px;
   clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
 }
-.pricingTableTwo .title {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .title {
   font-size: 28px;
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
   margin: 0;
 }
-.pricingTableTwo .price-value {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .price-value {
   color: #000;
   font-size: 69px;
   font-weight: 500;
@@ -54,7 +54,7 @@
   padding-bottom: 10px;
   width: 53%;
 }
-.pricingTableTwo .price-value > span {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .price-value > span {
   position: absolute;
   bottom: 3px;
   right: 4px;
@@ -63,21 +63,21 @@
   font-style: italic;
   font-weight: 400;
 }
-.pricingTableTwo .pricing-content {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricing-content {
   padding: 20px 0;
   margin: 0 -13px;
   border-right: 15px solid #f53c25;
   border-left: 15px solid #f53c25;
   margin-bottom: 50px;
 }
-.pricingTableTwo .pricing-content ul {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricing-content ul {
   text-align: left;
   padding: 0;
   margin: 0;
   list-style: none;
   display: inline-block;
 }
-.pricingTableTwo .pricing-content li {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricing-content li {
   color: #404040;
   font-size: 15px;
   font-weight: 500;
@@ -86,7 +86,7 @@
   padding-left: 15px;
   position: relative;
 }
-.pricingTableTwo .pricing-content li:before {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricing-content li:before {
   content: "";
   background: #f53c25;
   width: 10px;
@@ -97,14 +97,14 @@
   left: 0;
 }
 
-.pricingTable-signup {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTable-signup {
   position: absolute;
   bottom: 0;
   margin: auto;
   left: 0;
   right: 0;
 }
-.pricingTableTwo .pricingTable-signup a {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-signup a {
   color: #fff;
   background: #f53c25;
   font-size: 25px;
@@ -117,12 +117,12 @@
   transition: all 0.3s;
   text-decoration: none;
 }
-.pricingTableTwo .pricingTable-signup a:hover {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-signup a:hover {
   background: #a10903;
   text-shadow: 0 0 5px #000;
 }
-.pricingTableTwo .pricingTable-signup a:before,
-.pricingTableTwo .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-signup a:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-signup a:after {
   content: "";
   background: linear-gradient(to left bottom, #a10903 48%, transparent 50%);
   height: 50%;
@@ -132,103 +132,103 @@
   bottom: 0;
   z-index: -1;
 }
-.pricingTableTwo .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo .pricingTable-signup a:after {
   transform: rotateY(180deg);
   left: auto;
   right: -25%;
 }
-.pricingTableTwo.pink:before,
-.pricingTableTwo.pink:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink:after {
   background: linear-gradient(to left bottom, #c51162 45%, transparent 50%);
 }
-.pricingTableTwo.pink .pricingTable-header {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricingTable-header {
   background: #f50057;
 }
-.pricingTableTwo.pink .pricing-content {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricing-content {
   border-color: #f50057;
 }
-.pricingTableTwo.pink .pricing-content li:before,
-.pricingTableTwo.pink .pricingTable-signup a {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricing-content li:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricingTable-signup a {
   background: #f50057;
 }
-.pricingTableTwo.pink .pricingTable-signup a:before,
-.pricingTableTwo.pink .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricingTable-signup a:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricingTable-signup a:after {
   background: linear-gradient(to left bottom, #c51162 48%, transparent 50%);
 }
-.pricingTableTwo.pink .pricingTable-signup a:hover {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.pink .pricingTable-signup a:hover {
   background: #c51162;
 }
 
-.pricingTableTwo.purple:before,
-.pricingTableTwo.purple:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple:after {
   background: linear-gradient(to left bottom, #512da8 45%, transparent 50%);
 }
-.pricingTableTwo.purple .pricingTable-header {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricingTable-header {
   background: #8e44ad;
 }
-.pricingTableTwo.purple .pricing-content {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricing-content {
   border-color: #8e44ad;
 }
-.pricingTableTwo.purple .pricing-content li:before,
-.pricingTableTwo.purple .pricingTable-signup a {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricing-content li:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricingTable-signup a {
   background: #8e44ad;
 }
-.pricingTableTwo.purple .pricingTable-signup a:before,
-.pricingTableTwo.purple .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricingTable-signup a:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricingTable-signup a:after {
   background: linear-gradient(to left bottom, #512da8 48%, transparent 50%);
 }
-.pricingTableTwo.purple .pricingTable-signup a:hover {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.purple .pricingTable-signup a:hover {
   background: #512da8;
 }
 
 /* skycolor */
-.pricingTableTwo.sky:before,
-.pricingTableTwo.sky:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky:after {
   background: linear-gradient(to left bottom, #2bcbba 45%, transparent 50%);
 }
-.pricingTableTwo.sky .pricingTable-header {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricingTable-header {
   background: #2bcbba;
 }
-.pricingTableTwo.sky .pricing-content {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricing-content {
   border-color: #2bcbba;
 }
 
-.pricingTableTwo.sky .pricing-content li:before,
-.pricingTableTwo.sky .pricingTable-signup a {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricing-content li:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricingTable-signup a {
   background: #2bcbba;
 }
-.pricingTableTwo.sky .pricingTable-signup a:before,
-.pricingTableTwo.sky .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricingTable-signup a:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricingTable-signup a:after {
   background: linear-gradient(to left bottom, #2bcbba 48%, transparent 50%);
 }
-.pricingTableTwo.sky .pricingTable-signup a:hover {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.sky .pricingTable-signup a:hover {
   background: #0fb9b1;
 }
 /* Lemon */
-.pricingTableTwo.lemon:before,
-.pricingTableTwo.lemon:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon:after {
   background: linear-gradient(to left bottom, #4cd137 45%, transparent 50%);
 }
-.pricingTableTwo.lemon .pricingTable-header {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricingTable-header {
   background: #4cd137;
 }
-.pricingTableTwo.lemon .pricing-content {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricing-content {
   border-color: #4cd137;
 }
-.pricingTableTwo.lemon .pricing-content li:before,
-.pricingTableTwo.lemon .pricingTable-signup a {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricing-content li:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricingTable-signup a {
   background: #4cd137;
 }
-.pricingTableTwo.lemon .pricingTable-signup a:before,
-.pricingTableTwo.lemon .pricingTable-signup a:after {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricingTable-signup a:before,
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricingTable-signup a:after {
   background: linear-gradient(to left bottom, #4cd137 48%, transparent 50%);
 }
-.pricingTableTwo.lemon .pricingTable-signup a:hover {
+:where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo.lemon .pricingTable-signup a:hover {
   background: #44bd32;
 }
 
 @media only screen and (min-width: 922px) {
-  .pricingTableTwo {
+  :where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo {
     margin: 0 auto 60px;
     min-width: 270px;
     width: calc(100% / 3 - 58px);
@@ -236,8 +236,241 @@
   }
 }
 @media only screen and (max-width: 576px) {
-  .pricingTableTwo {
+  :where(.bppt_pricing, .bppt_container, .bppt_table3, .priceTableBGBefore, .priceTableGradient) .pricingTableTwo {
     margin: 0 auto 60px;
     width: 280px;
+  }
+}
+
+/* Browsers without :where() (before 2021): the rules above as they were up to 2.0.1. */
+@supports not selector(:where(a)) {
+  .pricingTableTwo {
+    background-color: #f1f1f1;
+    font-family: "Rubik", sans-serif;
+    text-align: center;
+    width: 280px;
+    margin: 0 24px 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .pricingTableTwo:before,
+  .pricingTableTwo:after {
+    content: "";
+    background: linear-gradient(to left bottom, #a10903 45%, transparent 50%);
+    height: 40px;
+    width: 15px;
+    position: absolute;
+    top: 50px;
+    left: -15px;
+    z-index: -1;
+  }
+  .pricingTableTwo:after {
+    transform: rotateY(180deg);
+    left: auto;
+    right: -15px;
+  }
+  .pricingTableTwo .pricingTable-header {
+    color: #fff;
+    background: #f53c25;
+    padding: 15px 0 25px;
+    margin: 0 -15px;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  }
+  .pricingTableTwo .title {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .pricingTableTwo .price-value {
+    color: #000;
+    font-size: 69px;
+    font-weight: 500;
+    border-bottom: 2px solid #999;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+    width: 53%;
+  }
+  .pricingTableTwo .price-value > span {
+    position: absolute;
+    bottom: 3px;
+    right: 4px;
+    font-size: 18px;
+    font-weight: normal;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .pricingTableTwo .pricing-content {
+    padding: 20px 0;
+    margin: 0 -13px;
+    border-right: 15px solid #f53c25;
+    border-left: 15px solid #f53c25;
+    margin-bottom: 50px;
+  }
+  .pricingTableTwo .pricing-content ul {
+    text-align: left;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: inline-block;
+  }
+  .pricingTableTwo .pricing-content li {
+    color: #404040;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 40px;
+    padding-left: 15px;
+    position: relative;
+  }
+  .pricingTableTwo .pricing-content li:before {
+    content: "";
+    background: #f53c25;
+    width: 10px;
+    height: 10px;
+    border-radius: 20px;
+    position: absolute;
+    top: 15px;
+    left: 0;
+  }
+  .pricingTable-signup {
+    position: absolute;
+    bottom: 0;
+    margin: auto;
+    left: 0;
+    right: 0;
+  }
+  .pricingTableTwo .pricingTable-signup a {
+    color: #fff;
+    background: #f53c25;
+    font-size: 25px;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    display: inline-block;
+    position: relative;
+    bottom: -28px;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .pricingTableTwo .pricingTable-signup a:hover {
+    background: #a10903;
+    text-shadow: 0 0 5px #000;
+  }
+  .pricingTableTwo .pricingTable-signup a:before,
+  .pricingTableTwo .pricingTable-signup a:after {
+    content: "";
+    background: linear-gradient(to left bottom, #a10903 48%, transparent 50%);
+    height: 50%;
+    width: 25%;
+    position: absolute;
+    left: -25%;
+    bottom: 0;
+    z-index: -1;
+  }
+  .pricingTableTwo .pricingTable-signup a:after {
+    transform: rotateY(180deg);
+    left: auto;
+    right: -25%;
+  }
+  .pricingTableTwo.pink:before,
+  .pricingTableTwo.pink:after {
+    background: linear-gradient(to left bottom, #c51162 45%, transparent 50%);
+  }
+  .pricingTableTwo.pink .pricingTable-header {
+    background: #f50057;
+  }
+  .pricingTableTwo.pink .pricing-content {
+    border-color: #f50057;
+  }
+  .pricingTableTwo.pink .pricing-content li:before,
+  .pricingTableTwo.pink .pricingTable-signup a {
+    background: #f50057;
+  }
+  .pricingTableTwo.pink .pricingTable-signup a:before,
+  .pricingTableTwo.pink .pricingTable-signup a:after {
+    background: linear-gradient(to left bottom, #c51162 48%, transparent 50%);
+  }
+  .pricingTableTwo.pink .pricingTable-signup a:hover {
+    background: #c51162;
+  }
+  .pricingTableTwo.purple:before,
+  .pricingTableTwo.purple:after {
+    background: linear-gradient(to left bottom, #512da8 45%, transparent 50%);
+  }
+  .pricingTableTwo.purple .pricingTable-header {
+    background: #8e44ad;
+  }
+  .pricingTableTwo.purple .pricing-content {
+    border-color: #8e44ad;
+  }
+  .pricingTableTwo.purple .pricing-content li:before,
+  .pricingTableTwo.purple .pricingTable-signup a {
+    background: #8e44ad;
+  }
+  .pricingTableTwo.purple .pricingTable-signup a:before,
+  .pricingTableTwo.purple .pricingTable-signup a:after {
+    background: linear-gradient(to left bottom, #512da8 48%, transparent 50%);
+  }
+  .pricingTableTwo.purple .pricingTable-signup a:hover {
+    background: #512da8;
+  }
+  .pricingTableTwo.sky:before,
+  .pricingTableTwo.sky:after {
+    background: linear-gradient(to left bottom, #2bcbba 45%, transparent 50%);
+  }
+  .pricingTableTwo.sky .pricingTable-header {
+    background: #2bcbba;
+  }
+  .pricingTableTwo.sky .pricing-content {
+    border-color: #2bcbba;
+  }
+  .pricingTableTwo.sky .pricing-content li:before,
+  .pricingTableTwo.sky .pricingTable-signup a {
+    background: #2bcbba;
+  }
+  .pricingTableTwo.sky .pricingTable-signup a:before,
+  .pricingTableTwo.sky .pricingTable-signup a:after {
+    background: linear-gradient(to left bottom, #2bcbba 48%, transparent 50%);
+  }
+  .pricingTableTwo.sky .pricingTable-signup a:hover {
+    background: #0fb9b1;
+  }
+  .pricingTableTwo.lemon:before,
+  .pricingTableTwo.lemon:after {
+    background: linear-gradient(to left bottom, #4cd137 45%, transparent 50%);
+  }
+  .pricingTableTwo.lemon .pricingTable-header {
+    background: #4cd137;
+  }
+  .pricingTableTwo.lemon .pricing-content {
+    border-color: #4cd137;
+  }
+  .pricingTableTwo.lemon .pricing-content li:before,
+  .pricingTableTwo.lemon .pricingTable-signup a {
+    background: #4cd137;
+  }
+  .pricingTableTwo.lemon .pricingTable-signup a:before,
+  .pricingTableTwo.lemon .pricingTable-signup a:after {
+    background: linear-gradient(to left bottom, #4cd137 48%, transparent 50%);
+  }
+  .pricingTableTwo.lemon .pricingTable-signup a:hover {
+    background: #44bd32;
+  }
+  @media only screen and (min-width: 922px) {
+    .pricingTableTwo {
+      margin: 0 auto 60px;
+      min-width: 270px;
+      width: calc(100% / 3 - 58px);
+      margin: 0 29px 70px 29px;
+    }
+  }
+  @media only screen and (max-width: 576px) {
+    .pricingTableTwo {
+      margin: 0 auto 60px;
+      width: 280px;
+    }
   }
 }

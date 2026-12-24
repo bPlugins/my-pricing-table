@@ -7,8 +7,8 @@ import Style from './Style';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const tabs = [
-		{ name: 'general', title: __('General', 'bpricing'), className: 'bppt-tab-general' },
-		{ name: 'style', title: __('Style', 'bpricing'), className: 'bppt-tab-style' }
+		{ name: 'general', title: __('General', 'my-pricing-table'), className: 'bppt-tab-general' },
+		{ name: 'style', title: __('Style', 'my-pricing-table'), className: 'bppt-tab-style' }
 	];
 
 	return (

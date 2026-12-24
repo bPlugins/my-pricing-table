@@ -1,0 +1,9 @@
+*.map
+node_modules
+./src
+./tools
+./package.json
+./package-lock.json
+./phpcs.xml.dist
+./stage-dist.sh
+./webpack.config.js
