@@ -10,7 +10,7 @@ $prefix = '_bpptable_';
 // Create a metabox
 //
 CSF::createMetabox( $prefix, array(
-  'title'        => 'Pricing Table Settings',
+  'title'        => esc_html__('Pricing Table Settings', 'my-pricing-table'),
   'post_type'    => 'bppt-pricing-table',
   'show_restore' => true,
 ) );
@@ -25,7 +25,7 @@ CSF::createSection( $prefix, array(
   array(
     'type'    => 'notice',
     'style'   => 'info',
-    'content' => '<h3>Please, Click on the "Add New Pricing Table" button to create new pricing table Items.</h3>',
+    'content' => '<h3>' . esc_html__('Please, Click on the "Add New Pricing Table" button to create new pricing table Items.', 'my-pricing-table') . '</h3>',
   ),
   array(
     'id'        => 'pricing_demo',
