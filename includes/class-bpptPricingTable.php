@@ -420,7 +420,8 @@ class BPPTPricingTable {
 
       self::bppt_table_is_rendered();
 
-      $myPricingMetas  = $pricing_metas['pricing_table'] ? $pricing_metas['pricing_table'] : array();
+      $myPricingMetas  = bppt_clean_classic_plans($pricing_metas['pricing_table'] ?? []);
+      $pricing_metas['pricing_demo'] = $pricing_metas['pricing_demo'] ?? '';
 
     ?>
 
@@ -529,7 +530,7 @@ class BPPTPricingTable {
 
               <div class="pricing-content">
                 <ul>
-                  <?php foreach ($pricing_meta['plan_features'] as $features_item): ?>
+                  <?php foreach ($pricing_meta['plan_features'] ?? [] as $features_item): ?>
                     <li><?php echo esc_html($features_item['feat_item']); ?></li>
                   <?php endforeach; ?>
                 </ul>

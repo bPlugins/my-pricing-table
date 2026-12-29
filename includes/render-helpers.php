@@ -8,18 +8,61 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * The servers images may load from: this site, and where its uploads are.
+ *
+ * @return string[] Host names in lower case.
+ */
+function bppt_image_hosts() {
+  static $hosts = null;
+
+  if (null === $hosts) {
+    $uploads = wp_get_upload_dir();
+    $hosts   = [];
+
+    foreach ([home_url(), site_url(), $uploads['baseurl']] as $url) {
+      $hosts[] = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    }
+
+    $hosts = array_values(array_unique(array_filter($hosts)));
+  }
+
+  return $hosts;
+}
+
+/**
+ * Whether an image address stays on this site: relative, embedded, or with one of bppt_image_hosts().
+ *
+ * @param string $url Address from url(), without quotes.
+ * @return bool
+ */
+function bppt_is_local_image($url) {
+  if (0 === stripos($url, 'data:image/')) {
+    return true;
+  }
+
+  if (preg_match('~^(?:https?:)?//([\w\-.]+)(?=[/?#]|$)~i', $url, $match)) {
+    return in_array(strtolower($match[1]), bppt_image_hosts(), true);
+  }
+
+  // Relative. "http:host" and "///host" also lead to another server.
+  return 0 !== strpos($url, '//') && false === strpos($url, ':');
+}
+
+/**
  * Whether a saved style value can be printed in the block's <style> element.
  *
  * Refuses anything that could end the declaration, the rule or the element. An image address is allowed in
- * url() without quotes: http(s), relative, or an embedded image. Quotes and "&" are refused: esc_attr() turns them into entities, and the ";" of an entity ends a declaration.
+ * url() without quotes: one of this site, or an embedded image. Another server would see the visitors. Quotes and "&" are refused: esc_attr() turns them into entities, and the ";" of an entity ends a declaration.
  * The editor uses the same rules: src/utils/cleanCSSValues.js.
  *
  * @param string $value Saved value: a colour, length, gradient, font name…
  * @return bool
  */
 function bppt_is_safe_css_value($value) {
-  // A plain image address is safe: take it out before the other checks.
-  $value = preg_replace('~\burl\(\s*(?:(?:https?:)?[\w\-./%?=+,@\~#]+|data:image/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)~i', '', $value);
+  // A plain image address of this site is safe: take it out before the other checks.
+  $value = preg_replace_callback('~\burl\(\s*((?:https?:)?[\w\-./%?=+,@\~#]+|data:image/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)~i', function ($match) {
+    return bppt_is_local_image($match[1]) ? '' : $match[0];
+  }, $value);
 
   return !preg_match('~[;{}<>\\\\"\'&\x00-\x08\x0B\x0C\x0E-\x1F]|/\*|\*/|@import|javascript:|(?:url|src|element|expression|paint)\s*\(~i', $value)
     && substr_count($value, '(') === substr_count($value, ')');
@@ -65,6 +108,131 @@ function bppt_clean_css_values($values) {
   }
 
   return $values;
+}
+
+/**
+ * Keeps the parts of a saved list that are text or numbers. Anything else would print "Array" or stop PHP 8.
+ *
+ * @param array $values Saved list, for example one size per device.
+ * @return array
+ */
+function bppt_keep_scalars($values) {
+  return array_filter($values, 'is_scalar');
+}
+
+/**
+ * Removes style values of a wrong type, so the default is used for them. Other values are not changed.
+ *
+ * @param array $styles   Saved styles of one theme.
+ * @param array $defaults Default styles of the theme.
+ * @return array
+ */
+function bppt_drop_wrong_style_types($styles, $defaults) {
+  foreach ($styles as $key => $value) {
+    if (!is_array($value)) {
+      continue;
+    }
+
+    // One colour, size or keyword is expected.
+    if (!is_array($defaults[$key] ?? '')) {
+      unset($styles[$key]);
+      continue;
+    }
+
+    foreach ($value as $part => $item) {
+      if (!is_array($item)) {
+        continue;
+      }
+
+      // Lists inside a style: a font size per device, and the shadows.
+      if ('fontSize' === $part || is_int($part)) {
+        $styles[$key][$part] = bppt_keep_scalars($item);
+      } else {
+        unset($styles[$key][$part]);
+      }
+    }
+  }
+
+  return $styles;
+}
+
+/**
+ * Prepares a saved plan of the block for printing. The type of these values is not checked when a post is saved,
+ * and PHP 8 stops with an error on a list where text is expected. A correct plan is not changed.
+ *
+ * @param mixed $plan Saved plan.
+ * @return array
+ */
+function bppt_clean_plan($plan) {
+  if (!is_array($plan)) {
+    return [];
+  }
+
+  foreach (['name', 'price', 'currency', 'unit', 'badge', 'btnText', 'btnLink'] as $key) {
+    if (isset($plan[$key]) && !is_scalar($plan[$key])) {
+      unset($plan[$key]);
+    }
+  }
+
+  foreach (['headerBg', 'priceBg', 'btnBg', 'btnColor', 'cardBg'] as $key) {
+    if (isset($plan[$key])) {
+      $color      = bppt_clean_css_values($plan[$key]);
+      $plan[$key] = is_array($color) ? bppt_keep_scalars($color) : $color;
+    }
+  }
+
+  if (isset($plan['features'])) {
+    $plan['features'] = is_array($plan['features']) ? $plan['features'] : [];
+
+    foreach ($plan['features'] as $index => $feature) {
+      if (!is_array($feature)) {
+        $plan['features'][$index] = [];
+      } elseif (isset($feature['text']) && !is_scalar($feature['text'])) {
+        unset($plan['features'][$index]['text']);
+      }
+    }
+  }
+
+  return $plan;
+}
+
+/**
+ * Prepares the saved plans of a classic table for printing, for the same reason as bppt_clean_plan().
+ *
+ * Missing texts become empty, which prints the same. Correct plans are not changed.
+ *
+ * @param mixed $plans Saved plans.
+ * @return array[]
+ */
+function bppt_clean_classic_plans($plans) {
+  $texts = ['plan_name', 'plan_price', 'plan_currency', 'plan_price_unit', 'plan_color_opt1', 'plan_color_opt2', 'plan_color_opt3', 'plan_color_opt4', 'plan_color_opt5', 'plan_recommended', 'plan_recommded_text', 'plan_btn_text', 'plan_btn_link'];
+  $clean = [];
+
+  foreach (is_array($plans) ? $plans : [] as $plan) {
+    if (!is_array($plan)) {
+      continue;
+    }
+
+    foreach ($texts as $key) {
+      $plan[$key] = isset($plan[$key]) && is_scalar($plan[$key]) ? $plan[$key] : '';
+    }
+
+    if (isset($plan['plan_features'])) {
+      $features = is_array($plan['plan_features']) ? array_filter($plan['plan_features'], 'is_array') : [];
+
+      foreach ($features as $index => $feature) {
+        foreach (['feat_item', 'feat_item_chk'] as $key) {
+          $features[$index][$key] = isset($feature[$key]) && is_scalar($feature[$key]) ? $feature[$key] : '';
+        }
+      }
+
+      $plan['plan_features'] = $features;
+    }
+
+    $clean[] = $plan;
+  }
+
+  return $clean;
 }
 
 // Color scheme mapper for each theme

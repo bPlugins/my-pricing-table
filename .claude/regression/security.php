@@ -33,9 +33,11 @@ foreach ( [ 'demo-1', 'demo-2', 'demo-3', 'demo-4', 'demo-5' ] as $th ) {
 		}
 	}
 }
-foreach ( [ 'url(https://x.test/a.jpg?v=1)', 'url(//x.test/a.jpg)', 'url(/a/b.png)', 'url(data:image/png;base64,iVBORw0KGgo=)', 'linear-gradient(90deg, #fff, #000), url(https://x.test/a.jpg)', 'image-set(url(a.png) 1x, url(b.png) 2x)' ] as $v ) {
+$own = wp_parse_url( home_url(), PHP_URL_HOST );
+foreach ( [ "url(https://$own/a.jpg?v=1)" => 1, "url(//$own/a.jpg)" => 1, 'url(/a/b.png)' => 1, 'url(data:image/png;base64,iVBORw0KGgo=)' => 1, "linear-gradient(90deg, #fff, #000), url(https://$own/a.jpg)" => 1, 'image-set(url(a.png) 1x, url(b.png) 2x)' => 1,
+	'url(https://x.test/a.jpg)' => 0, 'url(//x.test/a.jpg)' => 0, 'url(///x.test/a.jpg)' => 0, 'url(http:x.test/a.jpg)' => 0, "url(//$own@x.test/a.jpg)" => 0, "url(//$own.x.test/a.jpg)" => 0, 'image-set(url(//x.test/a) 1x)' => 0 ] as $v => $kept ) {
 	$h = $block( [ 'theme' => 'demo-1', 'styles' => [ 'demo-1' => [ 'wrapBg' => [ 'type' => 'solid', 'color' => $v ] ] ], 'tables' => [ [ 'name' => 'P' ] ] ] );
-	$t( "image kept: $v", false !== strpos( $h, "background: $v !important" ) );
+	$t( "image: $v", (bool) $kept === ( false !== strpos( $h, "background: $v !important" ) ) && ( $kept || false === strpos( $h, 'x.test' ) ) );
 }
 $t( 'semicolon at the end', '#ff0000' === bppt_clean_css_values( '#ff0000;' ) && [ 'a' => '10px' ] === bppt_clean_css_values( [ 'a' => '10px; ' ] ) );
 /* 2. HTML in text fields and links stays text. */
