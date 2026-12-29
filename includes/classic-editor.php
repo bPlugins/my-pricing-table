@@ -83,7 +83,9 @@ function bppt_load_metabox() {
  * Moves this plugin before the plugin that loaded an incomplete Codestar copy, and opens the screen again.
  *
  * Only the order of these two in the list of active plugins changes, and only on a site where the panel cannot
- * be shown otherwise. WordPress sorts the list when a plugin is activated; the next visit then repeats this.
+ * be shown otherwise. WordPress sorts the list when a plugin is activated; the next visit of an administrator
+ * then repeats this. Everybody else sees bppt_codestar_notice() until then. This runs before WordPress checks the
+ * login, so the capability is checked here.
  *
  * @return void
  */
@@ -91,7 +93,7 @@ function bppt_load_before_codestar_owner() {
   $method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_key(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';
   $url    = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 
-  if ('get' !== $method || !$url || !class_exists('CSF') || headers_sent()) {
+  if (!current_user_can('manage_options') || 'get' !== $method || !$url || !class_exists('CSF') || headers_sent()) {
     return;
   }
 
