@@ -20,7 +20,7 @@ A lightweight WordPress plugin to create beautiful, customizable, and fully resp
 * **Powerful Gutenberg Block**: Create and customize pricing tables visually inside the block editor with instant live preview.
 * **5 Professionally Designed Themes**: Includes Circular Price Badge, Ribbon & Banner, Gradient Bar, Modern Card, and Arrow Banner Gradient styles.
 * **Fully Responsive**: Dedicated responsive column controls for desktop, tablet, and mobile displays.
-* **Container & Wrapper Styling**: Full control over background color, gradients, padding, margin, border, and border radius.
+* **Container & Card Styling**: Background color, padding, margin and border radius for the container and the cards, plus a border and shadow for the cards.
 * **Color Customization**: Built-in preset color schemes plus custom overrides for headers, cards, buttons, and badges.
 * **Featured & Recommended Badge**: Highlight popular plans with custom badge text, background color, text color, and hover effects.
 * **Typography Controls**: Customizable font size, weight, line-height, and text transform. Lato, Poppins, Roboto and Rubik are included.
@@ -98,6 +98,8 @@ Pages your visitors see make no request to another server through this plugin.
 = Google Fonts =
 
 The block editor can load a Google font that you choose in a Pricing Table block, so that you can preview it. This happens only while **Load Google Fonts** is on (Pricing Table → Help And Demo → Settings). The setting is off on new sites. It is on if your site already had a Pricing Table block when you updated from version 2.0.1 or earlier, because the editor loaded these fonts before.
+
+The fonts included in the plugin (Lato 400 and 700, Poppins 400 and 600, Roboto 400, 500 and 700, Rubik 400 and 500) are never requested from Google. Another weight of these four fonts is.
 
 While it is on, the browser of the person editing sends its IP address, its user agent and the name of the font to Google (fonts.googleapis.com and fonts.gstatic.com) when the editor shows a block that uses the font.
 
