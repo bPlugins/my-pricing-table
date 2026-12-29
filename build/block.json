@@ -186,6 +186,5 @@
     "bppt_pt_style_4",
     "bppt_pt_style_5"
   ],
-  "render": "file:./render.php",
-  "viewScript": "file:./view.js"
+  "render": "file:./render.php"
 }
