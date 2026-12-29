@@ -1,7 +1,8 @@
 # Known issues (2.0.1)
 
 > **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
-> Fixed: saved values of a wrong type stopped PHP 8 (`bppt_clean_plan()`, `bppt_clean_classic_plans()`, `bppt_drop_wrong_style_types()`; `src/utils/cleanAttributes.js` in the editor); `javascript:` button addresses in the editor (`src/utils/safeHref.js`); `url()` of another server in style values. An unquoted `url()` of this site or an embedded image still works.
+> Fixed: saved values of a wrong type stopped PHP 8 (`bppt_clean_plan()`, `bppt_clean_classic_plans()`, `bppt_drop_wrong_style_types()`; `src/utils/cleanAttributes.js` in the editor); `javascript:` button addresses in the editor (`src/utils/safeHref.js`).
+> Not fixed, because saved tables may use it: a style value may contain an unquoted `url()` of another server (SEC-4). `ClipBoard.js` stays: a site can force the block editor for tables with the `use_block_editor_for_post` filter.
 > `bppt_load_before_codestar_owner()` runs only for users with `manage_options`.
 > Not fixed, because users would see it: issue 5 (gradients) and the rest of the list below.
 

@@ -1,9 +1,5 @@
 # Testing and regression
 
-> **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
-> `security.php` now expects that an image of another server is refused.
-
-
 > **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
 > **2026-12-24, final code of 2.0.2 (newest results):**
 > - Harness against the code before the last fixes: saved HTML identical, 0 computed styles and 0 of 123 screenshots changed.

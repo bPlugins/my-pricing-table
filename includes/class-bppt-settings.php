@@ -86,7 +86,7 @@ class BPPT_Settings {
   }
 
   /**
-   * Passes the setting to the block editor (src/utils/googleFonts.js), and the hosts block styles may load images from.
+   * Passes the setting to the block editor (src/utils/googleFonts.js).
    *
    * @return void
    */
@@ -96,8 +96,7 @@ class BPPT_Settings {
       'settingsUrl' => current_user_can('manage_options') ? admin_url('edit.php?post_type=bppt-pricing-table&page=my-pricing-table#/settings') : '',
     ];
 
-    // The second value is for src/utils/cleanCSSValues.js.
-    wp_add_inline_script('bppt-pricing-table-editor-script', 'window.bpptGoogleFonts = ' . wp_json_encode($data) . '; window.bpptImageHosts = ' . wp_json_encode(bppt_image_hosts()) . ';', 'before');
+    wp_add_inline_script('bppt-pricing-table-editor-script', 'window.bpptGoogleFonts = ' . wp_json_encode($data) . ';', 'before');
   }
 
   /**

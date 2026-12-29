@@ -8,61 +8,18 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * The servers images may load from: this site, and where its uploads are.
- *
- * @return string[] Host names in lower case.
- */
-function bppt_image_hosts() {
-  static $hosts = null;
-
-  if (null === $hosts) {
-    $uploads = wp_get_upload_dir();
-    $hosts   = [];
-
-    foreach ([home_url(), site_url(), $uploads['baseurl']] as $url) {
-      $hosts[] = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
-    }
-
-    $hosts = array_values(array_unique(array_filter($hosts)));
-  }
-
-  return $hosts;
-}
-
-/**
- * Whether an image address stays on this site: relative, embedded, or with one of bppt_image_hosts().
- *
- * @param string $url Address from url(), without quotes.
- * @return bool
- */
-function bppt_is_local_image($url) {
-  if (0 === stripos($url, 'data:image/')) {
-    return true;
-  }
-
-  if (preg_match('~^(?:https?:)?//([\w\-.]+)(?=[/?#]|$)~i', $url, $match)) {
-    return in_array(strtolower($match[1]), bppt_image_hosts(), true);
-  }
-
-  // Relative. "http:host" and "///host" also lead to another server.
-  return 0 !== strpos($url, '//') && false === strpos($url, ':');
-}
-
-/**
  * Whether a saved style value can be printed in the block's <style> element.
  *
  * Refuses anything that could end the declaration, the rule or the element. An image address is allowed in
- * url() without quotes: one of this site, or an embedded image. Another server would see the visitors. Quotes and "&" are refused: esc_attr() turns them into entities, and the ";" of an entity ends a declaration.
+ * url() without quotes: http(s), relative, or an embedded image. Quotes and "&" are refused: esc_attr() turns them into entities, and the ";" of an entity ends a declaration.
  * The editor uses the same rules: src/utils/cleanCSSValues.js.
  *
  * @param string $value Saved value: a colour, length, gradient, font name…
  * @return bool
  */
 function bppt_is_safe_css_value($value) {
-  // A plain image address of this site is safe: take it out before the other checks.
-  $value = preg_replace_callback('~\burl\(\s*((?:https?:)?[\w\-./%?=+,@\~#]+|data:image/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)~i', function ($match) {
-    return bppt_is_local_image($match[1]) ? '' : $match[0];
-  }, $value);
+  // A plain image address is safe: take it out before the other checks.
+  $value = preg_replace('~\burl\(\s*(?:(?:https?:)?[\w\-./%?=+,@\~#]+|data:image/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)~i', '', $value);
 
   return !preg_match('~[;{}<>\\\\"\'&\x00-\x08\x0B\x0C\x0E-\x1F]|/\*|\*/|@import|javascript:|(?:url|src|element|expression|paint)\s*\(~i', $value)
     && substr_count($value, '(') === substr_count($value, ')');

@@ -2,22 +2,11 @@
 // eslint-disable-next-line no-control-regex
 const UNSAFE = /[;{}<>\\"'&\u0000-\u0008\u000B\u000C\u000E-\u001F]|\/\*|\*\/|@import|javascript:|(?:url|src|element|expression|paint)\s*\(/i;
 
-// A plain image address of this site is safe, or an embedded image, without quotes. Another server would see who opens the page.
-const IMAGE = /\burl\(\s*((?:https?:)?[\w\-./%?=+,@~#]+|data:image\/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)/gi;
-
-// Printed by includes/class-bppt-settings.php: the hosts of the site and of its uploads.
-const imageHosts = () => window.bpptImageHosts || [window.location.hostname];
-
-const isLocalImage = url => {
-	if (/^data:image\//i.test(url)) return true;
-	const host = url.match(/^(?:https?:)?\/\/([\w\-.]+)(?=[/?#]|$)/i);
-	if (host) return imageHosts().includes(host[1].toLowerCase());
-	// Relative. "http:host" and "///host" also lead to another server.
-	return !url.startsWith('//') && !url.includes(':');
-};
+// A plain image address is safe: http(s), relative, or an embedded image, without quotes.
+const IMAGE = /\burl\(\s*(?:(?:https?:)?[\w\-./%?=+,@~#]+|data:image\/[a-z+]+;base64,[a-z0-9+/=]+)\s*\)/gi;
 
 const isSafe = saved => {
-	const value = saved.replace(IMAGE, (match, url) => isLocalImage(url) ? '' : match);
+	const value = saved.replace(IMAGE, '');
 	return !UNSAFE.test(value) && value.split('(').length === value.split(')').length;
 };
 
