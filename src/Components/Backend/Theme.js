@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { getEffectiveScheme } from './Settings/General';
+import { safeHref } from '../../utils/safeHref';
 
 const Theme = ({ attributes }) => {
 	const { theme = 'demo-1', tables = [], columns } = attributes;
@@ -48,7 +49,7 @@ const Theme = ({ attributes }) => {
 									)}
 									<div className="bttn">
 										<a
-											href={tbl.btnLink || '#'}
+											href={safeHref(tbl.btnLink)}
 											target={tbl.btnNewTab ? '_blank' : undefined}
 											rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 										>
@@ -86,7 +87,7 @@ const Theme = ({ attributes }) => {
 									)}
 									<div className="pricingTable-signup">
 										<a
-											href={tbl.btnLink || '#'}
+											href={safeHref(tbl.btnLink)}
 											target={tbl.btnNewTab ? '_blank' : undefined}
 											rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 										>
@@ -125,7 +126,7 @@ const Theme = ({ attributes }) => {
 								)}
 								<div className="pricingTable-signup-three">
 									<a
-										href={tbl.btnLink || '#'}
+										href={safeHref(tbl.btnLink)}
 										target={tbl.btnNewTab ? '_blank' : undefined}
 										rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 									>
@@ -171,7 +172,7 @@ const Theme = ({ attributes }) => {
 										</div>
 										<div className="pricingSignUp">
 											<a
-												href={tbl.btnLink || '#'}
+												href={safeHref(tbl.btnLink)}
 												target={tbl.btnNewTab ? '_blank' : undefined}
 												rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 											>
@@ -218,7 +219,7 @@ const Theme = ({ attributes }) => {
 								</div>
 								<div className="pricingSignUp">
 									<a
-										href={tbl.btnLink || '#'}
+										href={safeHref(tbl.btnLink)}
 										target={tbl.btnNewTab ? '_blank' : undefined}
 										rel={tbl.btnNewTab ? 'noopener noreferrer' : undefined}
 									>
