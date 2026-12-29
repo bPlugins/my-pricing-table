@@ -297,11 +297,16 @@ const safeBorder = (style, width, color) => {
 	return `border: ${width || '1px'} ${style} ${color || '#e0e0e0'} !important;`;
 };
 
+// Weights in public/css/bppt-fonts.css: the editor has these files already.
+const BUNDLED_FONTS = { Lato: [400, 700], Poppins: [400, 600], Roboto: [400, 500, 700], Rubik: [400, 500] };
+
+const isBundledFont = ({ fontFamily, fontVariant }) => (BUNDLED_FONTS[fontFamily] || []).includes(Number(fontVariant || 400));
+
 export const generateThemeCSS = (selector, theme = 'demo-1', st = {}, tables = [], userStyles = {}) => {
 	let fontImports = '';
 	const typos = [st.titleTypo, st.priceTypo, st.unitTypo, st.featureTypo, st.btnTypo];
 	typos.forEach(t => {
-		if (t?.fontFamily && t.fontFamily !== 'Default') {
+		if (t?.fontFamily && t.fontFamily !== 'Default' && !isBundledFont(t)) {
 			const link = getTypoCSS('', t)?.googleFontLink;
 			if (link && !fontImports.includes(link)) {
 				fontImports += `${link}\n`;
