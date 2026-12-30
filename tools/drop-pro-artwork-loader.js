@@ -10,7 +10,12 @@
 module.exports = function dropProArtwork( source, sourceMap, meta ) {
 	const result = /\.js$/.test( this.resourcePath )
 		? source.replace( /(export const (?:crownIcon|upgradeProIcon|lockIcon) = )<svg[\s\S]*?<\/svg>;?/g, '$1null;' )
-		: source.replace( /[^{}/;]*\.onSale\b[^{}]*\{[^{}]*\}/g, '' );
+		: source
+			.replace( /[^{}/;]*\.onSale\b[^{}]*\{[^{}]*\}/g, '' )
+			// Rules for the whole editor, not only for this block.
+			.replace( /\.edit-post-visual-editor \.editor-styles-wrapper\s*\{[^{}]*\}/g, '' )
+			.replace( /\.block-editor-block-list__block\[data-align=['"]?full['"]?\],\s*\.wp-block\[data-align=['"]?full['"]?\]\s*\{[^{}]*\}/g, '' )
+			.replace( /\.components-button\.has-icon \.dashicon\s*\{[^{}]*\}/g, '' );
 
 	this.callback( null, result, sourceMap, meta );
 };

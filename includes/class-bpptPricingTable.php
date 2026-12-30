@@ -102,7 +102,7 @@ class BPPTPricingTable {
     wp_register_style('google_font', false, ['bppt-fonts'], BPPT_PLUGIN_VERSION);
 
     foreach (range(1, 5) as $n) {
-      wp_register_style("bppt_pt_style_$n", BPPT_PLUGIN_DIR . "public/css/pricing-table-$n.css", [], BPPT_PLUGIN_VERSION);
+      wp_register_style("bppt_pt_style_$n", BPPT_PLUGIN_DIR . self::bppt_css_dir() . "pricing-table-$n.css", [], BPPT_PLUGIN_VERSION);
     }
   }
 
@@ -110,13 +110,18 @@ class BPPTPricingTable {
     self::bppt_register_assets();
     if (function_exists('register_block_type') && file_exists(BPPT_PLUGIN_PATH . 'build/block.json')) {
       register_block_type(BPPT_PLUGIN_PATH . 'build');
+
+      if (get_option('bppt_page_wide_styles')) {
+        // The two rules of the block's own stylesheet that were not limited to tables.
+        wp_add_inline_style('bppt-pricing-table-style', file_get_contents(BPPT_PLUGIN_PATH . self::bppt_css_dir() . 'block.css')); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file of this plugin.
+      }
     }
     if (is_admin()) {
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-1.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-2.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-3.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-4.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-5.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-1.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-2.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-3.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-4.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-5.css');
     }
   }
 
@@ -172,7 +177,18 @@ class BPPTPricingTable {
   public static function bppt_add_load_styles_option() {
     if (false === get_option('bppt_load_styles_everywhere')) {
       update_option('bppt_load_styles_everywhere', 1);
+      update_option('bppt_page_wide_styles', 1);
     }
+  }
+
+  /**
+   * Folder of the template styles. A site that updates from 2.0.1 or older keeps the styles of that version: they
+   * also reach content outside the tables, and the look of its pages can depend on that.
+   *
+   * @return string
+   */
+  private static function bppt_css_dir() {
+    return get_option('bppt_page_wide_styles') ? 'public/css/up-to-2.0.1/' : 'public/css/';
   }
 
   /** @var bool Whether a table was rendered in this request. */

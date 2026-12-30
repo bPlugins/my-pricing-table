@@ -1,4 +1,4 @@
-=== My Pricing Table – Create Responsive Pricing Tables ===
+=== My Pricing Table ===
 Contributors: bplugins,shihabshamim
 Tags: pricing table, comparison table, table, pricing, block
 Requires at least: 6.5
@@ -140,8 +140,7 @@ To build, put both folders next to each other and run in `my-pricing-table`:
 * Fixed: Pricing table settings could be missing or lost when another plugin includes Codestar Framework.
 * Fixed: Very large pricing tables lost plans when they were saved.
 * Changed: Lato, Poppins, Roboto and Rubik are included in the plugin and no longer load from Google.
-* Changed: Styles no longer affect other parts of the page. On new sites they load only on pages with a pricing table; existing sites keep loading them on every page.
-* Changed: The Pricing Table menu is now below Comments.
+* Changed: On new sites, styles no longer affect other parts of the page and load only on pages with a pricing table. Existing sites keep the styles of version 2.0.1 on every page.
 * Added: "Load Google Fonts" setting for the block editor.
 * Added: Shortcode `[bppt-table]`. `[bp-table]` keeps working.
 * Removed: The Black Friday page.
