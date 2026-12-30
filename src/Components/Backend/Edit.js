@@ -6,9 +6,11 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import Theme from './Theme';
 import ClipBoard from './ClipBoard';
+import { cleanAttributes } from '../../utils/cleanAttributes';
 
 const Edit = props => {
-	const { attributes, setAttributes, clientId, CPTType, currentPostId } = props;
+	const { setAttributes, clientId, CPTType, currentPostId } = props;
+	const attributes = cleanAttributes(props.attributes);
 	const { tableId, theme = 'demo-1' } = attributes;
 	const blockProps = useBlockProps({
 		className: `bppt-pricing-table-editor-wrapper bppt-theme-${theme} bppt-${clientId}`
@@ -27,7 +29,7 @@ const Edit = props => {
 			{tableId ? (
 				<ServerSideRender
 					block="bppt/pricing-table"
-					attributes={attributes}
+					attributes={props.attributes}
 				/>
 			) : (
 				<Theme attributes={attributes} />

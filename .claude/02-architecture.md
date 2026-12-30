@@ -1,5 +1,9 @@
 # Architecture
 
+> **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
+> `src/view.js` is gone. `build/view.css` comes from the webpack entry `view` (`src/style.scss`); `tools/style-only-entry-plugin.js` removes its empty script. `tools/drop-pro-artwork-loader.js` keeps the crown and lock icons of bpl-tools out of the build.
+
+
 > **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
 > New: `includes/render-helpers.php` (CSS checks and the `bppt_get_*_css()` helpers moved from `src/render.php`), `includes/class-bppt-settings.php`, `public/fonts/` with `public/css/bppt-fonts.css`, `src/utils/googleFonts.js`, `src/admin/Components/Settings.js`, `src/admin/fonts*`, `tools/`, `stage-dist.sh`, `.distignore`, `.github/scripts/check-block-contract.js`.
 > Removed: `includes/admin/`, `inc/admin/`, both zips, `pricing-table-block.png`.

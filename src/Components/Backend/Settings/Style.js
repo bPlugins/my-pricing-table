@@ -59,6 +59,7 @@ const Style = ({ attributes, setAttributes }) => {
 			<PanelBody className="bPlPanelBody" title={__('Container', 'my-pricing-table')} initialOpen={true}>
 				<Background
 					label={__('Container Background:', 'my-pricing-table')}
+					isImage={false}
 					value={currentStyle.wrapBg}
 					onChange={val => updateStyle('wrapBg', val)}
 					defaults={currentDefault.wrapBg}
@@ -96,6 +97,7 @@ const Style = ({ attributes, setAttributes }) => {
 			<PanelBody className="bPlPanelBody" title={__('Card', 'my-pricing-table')} initialOpen={false}>
 				<Background
 					label={__('Card Background:', 'my-pricing-table')}
+					isImage={false}
 					value={currentStyle.cardBg}
 					onChange={val => updateStyle('cardBg', val)}
 					defaults={currentDefault.cardBg}

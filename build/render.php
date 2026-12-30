@@ -36,17 +36,10 @@ $row_gaps = ! empty( $attributes['rowGap'] ) && is_array( $attributes['rowGap'] 
 	'mobile'  => '15px',
 ];
 // Saved values go into the <style> element below: unsafe ones are removed here, once, for all of it.
-$columns     = bppt_clean_css_values( $columns );
-$col_gaps    = bppt_clean_css_values( $col_gaps );
-$row_gaps    = bppt_clean_css_values( $row_gaps );
-$tables      = array_values( $tables );
-foreach ( $tables as $i => $tbl ) {
-	foreach ( [ 'headerBg', 'priceBg', 'btnBg', 'btnColor', 'cardBg' ] as $key ) {
-		if ( isset( $tbl[ $key ] ) ) {
-			$tables[ $i ][ $key ] = bppt_clean_css_values( $tbl[ $key ] );
-		}
-	}
-}
+$columns     = bppt_keep_scalars( bppt_clean_css_values( $columns ) );
+$col_gaps    = bppt_keep_scalars( bppt_clean_css_values( $col_gaps ) );
+$row_gaps    = bppt_keep_scalars( bppt_clean_css_values( $row_gaps ) );
+$tables      = array_map( 'bppt_clean_plan', array_values( $tables ) );
 
 $styles_attr       = ! empty( $attributes['styles'] ) && is_array( $attributes['styles'] ) ? $attributes['styles'] : [];
 $user_theme_styles = ! empty( $styles_attr[ $theme ] ) && is_array( $styles_attr[ $theme ] ) ? bppt_clean_css_values( $styles_attr[ $theme ] ) : [];
@@ -262,6 +255,7 @@ $default_theme_styles = [
 ];
 
 $theme_defaults = $default_theme_styles[ $theme ] ?? $default_theme_styles['demo-1'];
+$user_theme_styles = bppt_drop_wrong_style_types( $user_theme_styles, $theme_defaults );
 $theme_style    = array_merge( $theme_defaults, $user_theme_styles );
 
 $has_wrap_pad = ! empty( $theme_style['wrapPadding'] ) && is_array( $theme_style['wrapPadding'] ) && count( array_filter( $theme_style['wrapPadding'], function( $v ) { return '' !== $v && null !== $v; } ) ) > 0;
@@ -1019,7 +1013,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 	switch ( $theme ) {
 		case 'demo-1':
 			wp_enqueue_style( 'bppt_pt_style_1' );
-			wp_enqueue_style( 'google_font' );
+			wp_enqueue_style( 'bppt-fonts' );
 			?>
 			<div class="bppt_pricing">
 				<?php foreach ( $tables as $i => $tbl ) :

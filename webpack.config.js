@@ -3,6 +3,7 @@ const webpack = require("webpack");
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const AssetPhpGuardPlugin = require("./tools/asset-php-guard-plugin");
+const StyleOnlyEntryPlugin = require("./tools/style-only-entry-plugin");
 
 const tool = (file) => path.resolve(__dirname, "tools", file);
 
@@ -21,6 +22,7 @@ module.exports = {
   ...defaultConfig,
   entry: {
     ...defaultConfig.entry(),
+    view: './src/style.scss',
     'admin/dashboard': './src/admin/dashboard.js',
     'admin-post': './src/admin/post.js'
   },
@@ -39,7 +41,7 @@ module.exports = {
         }
         // The dashboard fonts are bundled (src/admin/fonts.scss): drops a Google Fonts @import of bpl-tools.
         const use = [...rule.use];
-        use.splice(use.length - 1, 0, tool("strip-google-fonts-loader.js"));
+        use.splice(use.length - 1, 0, tool("strip-google-fonts-loader.js"), tool("drop-pro-artwork-loader.js"));
         return { ...rule, use };
       }),
       // Adds the text domain 'my-pricing-table' to the bpl-tools strings, which have none.
@@ -50,12 +52,18 @@ module.exports = {
         enforce: "pre",
         use: [tool("add-text-domain-loader.js")],
       },
+      {
+        test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
+        enforce: "pre",
+        use: [tool("drop-pro-artwork-loader.js")],
+      },
     ],
   },
   plugins: [
     ...plugins,
     new ESLintPlugin({ failOnError: false }),
     new AssetPhpGuardPlugin(),
+    new StyleOnlyEntryPlugin(),
     // Never rendered here; see tools/empty-component.js.
     new webpack.NormalModuleReplacementPlugin(
       /bpl-tools[\\/]Components[\\/](CustomCodeEditor|IconLibrary|SelectPureControl)[\\/]\1(\.js)?$/,

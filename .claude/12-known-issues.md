@@ -1,5 +1,13 @@
 # Known issues (2.0.1)
 
+> **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
+> Fixed: saved values of a wrong type stopped PHP 8 (`bppt_clean_plan()`, `bppt_clean_classic_plans()`, `bppt_drop_wrong_style_types()`; `src/utils/cleanAttributes.js` in the editor); `javascript:` button addresses in the editor (`src/utils/safeHref.js`).
+> Not fixed, because saved tables may use it: a style value may contain an unquoted `url()` of another server (SEC-4). `ClipBoard.js` stays: a site can force the block editor for tables with the `use_block_editor_for_post` filter.
+> Also not fixed, because the editor preview would change by a few pixels: with "Load Google Fonts" on, the block editor requests the four included fonts from Google too (PRV-3).
+> `bppt_load_before_codestar_owner()` runs only for users with `manage_options`.
+> Not fixed, because users would see it: issue 5 (gradients) and the rest of the list below.
+
+
 > **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
 > Fixed: 13 (assets and fonts on every page), 14 (Checking Notice), 16 (fatal on WordPress 6.5 to 6.7), 23 (unused files, except `ClipBoard.js`). The visible layout issues are NOT fixed; they need the owner's permission.
 > Side effect to know: on WordPress 6.5 the old `google_font` link loaded only its last family (Rubik). Pages with only a shortcode in a block theme showed Arial there and now show the intended Lato, Poppins or Roboto. WordPress 7.2 is not affected.

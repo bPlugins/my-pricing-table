@@ -1,5 +1,9 @@
 # Custom Post Type — `bppt-pricing-table`
 
+> **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
+> The copy button and the shortcode field have no inline handlers: `src/admin/post.js` listens to the events. The global `copybpptAdminShortcode` is kept.
+
+
 > **Changed for 2.0.2 (2026-12-23), local and not released yet. Where the text below differs, this note is right.**
 > No `menu_position`: the menu is now just after Comments (was just before). "Lagacy" is "Legacy". `register_cpt()` loads `wp-admin/includes/plugin.php` when needed. "Checking Notice" is gone.
 

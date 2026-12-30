@@ -46,6 +46,7 @@ class BPPTAdmin
             'capability_type' => 'post',
             'has_archive'     => false,
             'hierarchical'    => false,
+            'menu_position'   => 20,
             'supports'        => ['title'],
             'show_in_rest'    => true,
         ];
