@@ -19,8 +19,6 @@ class BPPTPricingTable {
     if (is_admin()) {
       add_filter('post_row_actions', [__CLASS__, 'bppt_remove_row_actions'], 10, 2);
     }
-    add_action('admin_head-post.php', [__CLASS__, 'bppt_hide_publishing_actions']);
-    add_action('admin_head-post-new.php', [__CLASS__, 'bppt_hide_publishing_actions']);
     add_filter('post_updated_messages', [__CLASS__, 'bppt_updated_messages']);
     add_filter('gettext', [__CLASS__, 'bppt_change_publish_button'], 10, 2);
     add_filter('gettext_my-pricing-table', [__CLASS__, 'bppt_old_translation'], 10, 2);
@@ -67,7 +65,7 @@ class BPPTPricingTable {
     }
 
     // List of tables and the edit screen
-    if (self::bppt_is_table_screen() && ('edit.php' === $pagenow || 'post.php' === $pagenow)) {
+    if (self::bppt_is_table_screen() && in_array($pagenow, ['edit.php', 'post.php', 'post-new.php'], true)) {
       $asset = self::bppt_build_asset('admin-post');
 
       wp_enqueue_style('bppt-admin-post-style', BPPT_PLUGIN_DIR . 'build/admin-post.css', [], $asset['version']);
@@ -87,9 +85,14 @@ class BPPTPricingTable {
     return $screen && 'bppt-pricing-table' === $screen->post_type;
   }
 
-  public static function bppt_admin_style(){
+  public static function bppt_admin_style($hook){
     if (self::bppt_is_table_screen()) {
       wp_enqueue_style('bppt-custom-style', BPPT_PLUGIN_DIR . 'public/css/custom-style.css', [], BPPT_PLUGIN_VERSION);
+
+      // HIDE everything in PUBLISH metabox except Move to Trash & PUBLISH button
+      if ('post.php' === $hook || 'post-new.php' === $hook) {
+        wp_add_inline_style('bppt-custom-style', '#misc-publishing-actions,#minor-publishing-actions{display:none}');
+      }
     }
   }
 
@@ -99,7 +102,7 @@ class BPPTPricingTable {
     wp_register_style('google_font', false, ['bppt-fonts'], BPPT_PLUGIN_VERSION);
 
     foreach (range(1, 5) as $n) {
-      wp_register_style("bppt_pt_style_$n", BPPT_PLUGIN_DIR . "public/css/pricing-table-$n.css", [], BPPT_PLUGIN_VERSION);
+      wp_register_style("bppt_pt_style_$n", BPPT_PLUGIN_DIR . self::bppt_css_dir() . "pricing-table-$n.css", [], BPPT_PLUGIN_VERSION);
     }
   }
 
@@ -107,13 +110,18 @@ class BPPTPricingTable {
     self::bppt_register_assets();
     if (function_exists('register_block_type') && file_exists(BPPT_PLUGIN_PATH . 'build/block.json')) {
       register_block_type(BPPT_PLUGIN_PATH . 'build');
+
+      if (get_option('bppt_page_wide_styles')) {
+        // The two rules of the block's own stylesheet that were not limited to tables.
+        wp_add_inline_style('bppt-pricing-table-style', file_get_contents(BPPT_PLUGIN_PATH . self::bppt_css_dir() . 'block.css')); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file of this plugin.
+      }
     }
     if (is_admin()) {
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-1.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-2.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-3.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-4.css');
-      add_editor_style(BPPT_PLUGIN_DIR . 'public/css/pricing-table-5.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-1.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-2.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-3.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-4.css');
+      add_editor_style(BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-5.css');
     }
   }
 
@@ -169,7 +177,18 @@ class BPPTPricingTable {
   public static function bppt_add_load_styles_option() {
     if (false === get_option('bppt_load_styles_everywhere')) {
       update_option('bppt_load_styles_everywhere', 1);
+      update_option('bppt_page_wide_styles', 1);
     }
+  }
+
+  /**
+   * Folder of the template styles. A site that updates from 2.0.1 or older keeps the styles of that version: they
+   * also reach content outside the tables, and the look of its pages can depend on that.
+   *
+   * @return string
+   */
+  private static function bppt_css_dir() {
+    return get_option('bppt_page_wide_styles') ? 'public/css/up-to-2.0.1/' : 'public/css/';
   }
 
   /** @var bool Whether a table was rendered in this request. */
@@ -420,7 +439,8 @@ class BPPTPricingTable {
 
       self::bppt_table_is_rendered();
 
-      $myPricingMetas  = $pricing_metas['pricing_table'] ? $pricing_metas['pricing_table'] : array();
+      $myPricingMetas  = bppt_clean_classic_plans($pricing_metas['pricing_table'] ?? []);
+      $pricing_metas['pricing_demo'] = $pricing_metas['pricing_demo'] ?? '';
 
     ?>
 
@@ -529,7 +549,7 @@ class BPPTPricingTable {
 
               <div class="pricing-content">
                 <ul>
-                  <?php foreach ($pricing_meta['plan_features'] as $features_item): ?>
+                  <?php foreach ($pricing_meta['plan_features'] ?? [] as $features_item): ?>
                     <li><?php echo esc_html($features_item['feat_item']); ?></li>
                   <?php endforeach; ?>
                 </ul>
@@ -656,22 +676,6 @@ class BPPTPricingTable {
     return $idtions;
   }
 
-  // HIDE everything in PUBLISH metabox except Move to Trash & PUBLISH button
-  public static function bppt_hide_publishing_actions(){
-    $my_post_type = 'bppt-pricing-table';
-    global $post;
-    if ($post->post_type == $my_post_type) {
-    ?>
-      <style type="text/css">
-        #misc-publishing-actions,
-        #minor-publishing-actions {
-          display: none;
-        }
-      </style>
-    <?php
-    }
-  }
-
   public static function bppt_updated_messages($messages){
     $messages['bppt-pricing-table'][1] = __('Shortcode updated ', 'my-pricing-table');
     return $messages;
@@ -680,7 +684,7 @@ class BPPTPricingTable {
   public static function bppt_change_publish_button($translation, $text){
     if ('bppt-pricing-table' == get_post_type()) {
       if ($text == 'Publish') {
-        return 'Save';
+        return __('Save', 'my-pricing-table');
       }
     }
 
@@ -700,17 +704,16 @@ class BPPTPricingTable {
   //! CREATE TWO FUNCTIONS TO HANDLE THE COLUMN
   public static function bppt_columns_head_only_pricing($defaults){
     unset($defaults['date']);
-    $defaults['shortCode'] = 'ShortCode';
-    $defaults['date'] = 'Date';
+    $defaults['shortCode'] = __('ShortCode', 'my-pricing-table');
+    $defaults['date'] = __('Date', 'my-pricing-table');
     return $defaults;
   }
 
   public static function bppt_columns_content_only_pricing($column_name, $post_ID){
     if ($column_name == 'shortCode') {
       //! show content of 'directors_name' column
-    //  echo '<input onClick="this.select();" value="[bp-table id=' . esc_attr($post_ID) . ']" >';
       echo '<div class="bpptAdminShortcode" id="bpptAdminShortcode-' . esc_attr( $post_ID ) . '">
-        <input value="[bp-table id=' . esc_attr( $post_ID ) . ']" onclick="copybpptAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+        <input value="[bp-table id=' . esc_attr( $post_ID ) . ']">
           <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'my-pricing-table' ) . '</span>
       </div>';
 
@@ -724,7 +727,7 @@ class BPPTPricingTable {
         <label for="bppt_shortcode"><?php esc_html_e('Copy this shortcode and paste it into your post, page, or text widget content', 'my-pricing-table') ?>:</label>
 
         <span>
-          <input type="text" id="bppt_shortcode" onfocus="this.select();" readonly="readonly" value="[bp-table id=<?php echo esc_attr($post->ID); ?>]" />
+          <input type="text" id="bppt_shortcode" readonly="readonly" value="[bp-table id=<?php echo esc_attr($post->ID); ?>]" />
         </span>
 
       </div>

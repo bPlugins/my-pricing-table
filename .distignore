@@ -1,6 +1,7 @@
 *.map
 node_modules
 ./src
+./inc/csf/assets/scss
 ./tools
 ./package.json
 ./package-lock.json

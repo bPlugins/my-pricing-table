@@ -1,4 +1,4 @@
-=== My Pricing Table – Create Responsive Pricing Tables ===
+=== My Pricing Table ===
 Contributors: bplugins,shihabshamim
 Tags: pricing table, comparison table, table, pricing, block
 Requires at least: 6.5
@@ -20,7 +20,7 @@ A lightweight WordPress plugin to create beautiful, customizable, and fully resp
 * **Powerful Gutenberg Block**: Create and customize pricing tables visually inside the block editor with instant live preview.
 * **5 Professionally Designed Themes**: Includes Circular Price Badge, Ribbon & Banner, Gradient Bar, Modern Card, and Arrow Banner Gradient styles.
 * **Fully Responsive**: Dedicated responsive column controls for desktop, tablet, and mobile displays.
-* **Container & Wrapper Styling**: Full control over background color, gradients, padding, margin, border, and border radius.
+* **Container & Card Styling**: Background color, padding, margin and border radius for the container and the cards, plus a border and shadow for the cards.
 * **Color Customization**: Built-in preset color schemes plus custom overrides for headers, cards, buttons, and badges.
 * **Featured & Recommended Badge**: Highlight popular plans with custom badge text, background color, text color, and hover effects.
 * **Typography Controls**: Customizable font size, weight, line-height, and text transform. Lato, Poppins, Roboto and Rubik are included.
@@ -99,6 +99,8 @@ Pages your visitors see make no request to another server through this plugin.
 
 The block editor can load a Google font that you choose in a Pricing Table block, so that you can preview it. This happens only while **Load Google Fonts** is on (Pricing Table → Help And Demo → Settings). The setting is off on new sites. It is on if your site already had a Pricing Table block when you updated from version 2.0.1 or earlier, because the editor loaded these fonts before.
 
+While it is on, the block editor also requests Lato, Poppins, Roboto and Rubik from Google when a block uses them, although these fonts are included in the plugin.
+
 While it is on, the browser of the person editing sends its IP address, its user agent and the name of the font to Google (fonts.googleapis.com and fonts.gstatic.com) when the editor shows a block that uses the font.
 
 This service is provided by Google: [Terms of Service](https://developers.google.com/fonts/terms), [Privacy Policy](https://policies.google.com/privacy).
@@ -138,8 +140,7 @@ To build, put both folders next to each other and run in `my-pricing-table`:
 * Fixed: Pricing table settings could be missing or lost when another plugin includes Codestar Framework.
 * Fixed: Very large pricing tables lost plans when they were saved.
 * Changed: Lato, Poppins, Roboto and Rubik are included in the plugin and no longer load from Google.
-* Changed: Styles no longer affect other parts of the page. On new sites they load only on pages with a pricing table; existing sites keep loading them on every page.
-* Changed: The Pricing Table menu is now below Comments.
+* Changed: On new sites, styles no longer affect other parts of the page and load only on pages with a pricing table. Existing sites keep the styles of version 2.0.1 on every page.
 * Added: "Load Google Fonts" setting for the block editor.
 * Added: Shortcode `[bppt-table]`. `[bp-table]` keeps working.
 * Removed: The Black Friday page.
