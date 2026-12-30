@@ -3,6 +3,7 @@
 > **Security and clean-up pass, 2026-12-29 (proposal, waits for the owner's approval). Where the text below differs, this note is right.**
 > Fixed: saved values of a wrong type stopped PHP 8 (`bppt_clean_plan()`, `bppt_clean_classic_plans()`, `bppt_drop_wrong_style_types()`; `src/utils/cleanAttributes.js` in the editor); `javascript:` button addresses in the editor (`src/utils/safeHref.js`).
 > Not fixed, because saved tables may use it: a style value may contain an unquoted `url()` of another server (SEC-4). `ClipBoard.js` stays: a site can force the block editor for tables with the `use_block_editor_for_post` filter.
+> Also not fixed, because the editor preview would change by a few pixels: with "Load Google Fonts" on, the block editor requests the four included fonts from Google too (PRV-3).
 > `bppt_load_before_codestar_owner()` runs only for users with `manage_options`.
 > Not fixed, because users would see it: issue 5 (gradients) and the rest of the list below.
 

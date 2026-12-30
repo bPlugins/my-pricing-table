@@ -99,7 +99,7 @@ Pages your visitors see make no request to another server through this plugin.
 
 The block editor can load a Google font that you choose in a Pricing Table block, so that you can preview it. This happens only while **Load Google Fonts** is on (Pricing Table → Help And Demo → Settings). The setting is off on new sites. It is on if your site already had a Pricing Table block when you updated from version 2.0.1 or earlier, because the editor loaded these fonts before.
 
-The fonts included in the plugin (Lato 400 and 700, Poppins 400 and 600, Roboto 400, 500 and 700, Rubik 400 and 500) are never requested from Google. Another weight of these four fonts is.
+While it is on, the block editor also requests Lato, Poppins, Roboto and Rubik from Google when a block uses them, although these fonts are included in the plugin.
 
 While it is on, the browser of the person editing sends its IP address, its user agent and the name of the font to Google (fonts.googleapis.com and fonts.gstatic.com) when the editor shows a block that uses the font.
 
