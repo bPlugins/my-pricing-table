@@ -36,6 +36,9 @@ const cleanPlan = plan => {
 	return features === next.features ? next : { ...next, features };
 };
 
+// A number or true saved as a font would crash the preview. 400 is the usual number.
+const isWrongFont = (value, name) => !!value && typeof value !== 'string' && ('fontFamily' === name || ('fontVariant' === name && 400 !== value));
+
 const cleanThemeStyles = (styles, defaults) => {
 	// One colour, size or keyword is expected.
 	let next = without(styles, (value, key) => isObject(value) && key in defaults && !isObject(defaults[key]));
@@ -44,7 +47,7 @@ const cleanThemeStyles = (styles, defaults) => {
 		if (!isObject(value)) return;
 		const cleaned = Array.isArray(value)
 			? mapSame(value, item => isPlain(item) ? without(item, isObject) : {})
-			: without(value, (part, name) => isObject(part) && !['fontSize', 'image', 'video'].includes(name));
+			: without(value, (part, name) => (isObject(part) && !['fontSize', 'image', 'video'].includes(name)) || isWrongFont(part, name));
 		if (cleaned !== value) next = { ...next, [key]: cleaned };
 	});
 
