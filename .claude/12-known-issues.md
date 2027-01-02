@@ -33,6 +33,25 @@ Still open:
 
 Verified on 2026-12-23 by rendering (R) or by reading the code (C). **Do not fix any of these without permission.** Items marked ⚠ change what existing visitors see.
 
+## WordPress.org checklist, fixed 2027-01-02 (version stays 2.0.2)
+"Old site" = option `bppt_page_wide_styles` is set (updated from 2.0.1 or older). `BPPTPricingTable::bppt_keeps_old_look()` reads it.
+- **REST:** `BPPT_REST_Tables_Controller` lets only users with `edit_posts` list or read tables (visitor 401, subscriber 403). Tables in a page are not affected.
+- **Settings that had no effect (issues 5 and 6 below):** card and button gradients, text decoration, tablet and phone text sizes are printed on **new sites only**. Old sites keep their look; `add_filter( 'bppt_print_all_settings', '__return_true' )` switches it on. The editor follows `window.bpptPrintsAllSettings`.
+- **Incomplete Codestar of another plugin:** the order of active plugins changes only after an administrator presses the button in the notice, no longer by itself.
+- **Footer text** goes through `wp_kses`. **`align`** has an `enum` in `block.json`; an unknown value falls back to `wide`.
+- **Activation redirect** waits for an administrator; Ajax calls and other users no longer use it up.
+- **Second copy:** the copy that loads second stops. Open: 2.0.1 loading **after** this version still fails in its own code. WordPress sorts `my-pricing-table-*` folders first, so this needs an unusual order.
+- **Network:** a site added to a network with this plugin network-active counts as new.
+- **Editor styles** come from disk (`pre_http_request`); each opened editor made five requests to the server itself.
+- **Smooth scrolling** is gone from `public/css/pricing-table-4.css` and `-5.css`; `up-to-2.0.1/` keeps it.
+- Panel and dashboard texts are translatable; the English text is the same.
+
+Left as it is, because old users would see a change. Needs a decision of the owner:
+- Old sites that use the block keep "Load Google Fonts" on for the editor.
+- Old sites keep the page-wide 2.0.1 styles.
+- The Codestar language files stay: 2.0.1 ships and loads them.
+- `menu_position` stays 20.
+
 ## Affects existing users
 1. ⚠ **Block CSS changes the layout of classic tables (R).** `view.css` styles the same class names as the classic templates. When it loads on a page with a classic table:
    | Template | Without | With `view.css` |
@@ -46,8 +65,8 @@ Verified on 2026-12-23 by rendering (R) or by reading the code (C). **Do not fix
 2. ⚠ **Tablet and mobile font sizes do not work on the frontend (R).** The media query rules use weaker selectors (`.UID h3`) and come before the desktop rule, which is also `!important`. Example, theme 2 price on mobile: 69px on the site, 38px in the editor CSS.
 3. ⚠ **Default block layout overflows sideways (R).** With the page's content at full viewport width: theme 2 +39px, theme 3 +20px, theme 4 +60px, theme 5 +10px on tablet and mobile; theme 4 +20px on desktop. Cause: `width: 100%` plus card margin or padding. Actual overflow depends on the site theme's padding.
 4. ⚠ **Side margins of cards differ (R).** The frontend applies the left and right `cardMargin` in themes 2 to 5; the editor CSS resets them to 0.
-5. ⚠ **Gradient and image backgrounds (R).** A gradient is ignored on the frontend if a solid colour is also stored, which is normal for the card background. An image background never shows on the frontend. Both show in the editor.
-6. ⚠ **Button gradient does nothing, in the editor or on the frontend (R).** The badge gradient is supported (C).
+5. (New sites: gradients fixed, see above.) ⚠ **Gradient and image backgrounds (R).** A gradient is ignored on the frontend if a solid colour is also stored, which is normal for the card background. An image background never shows on the frontend. Both show in the editor.
+6. (New sites: fixed, see above.) ⚠ **Button gradient does nothing, in the editor or on the frontend (R).** The badge gradient is supported (C).
 7. ⚠ **Partly saved style objects lose their defaults on the frontend (R).** PHP merges shallowly, the editor deeply. Example: only a top padding saved for the button gives `3px 0 0` instead of `3px 30px 10px`.
 8. ⚠ **Empty button text (R/C):** the frontend shows an empty button, the editor shows "Choose Plan".
 9. ⚠ **Fonts chosen in Typography are not loaded on the frontend (C).** Only Lato, Poppins, Roboto and Rubik are, in a few weights.

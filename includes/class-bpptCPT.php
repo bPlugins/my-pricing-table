@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once BPPT_PLUGIN_PATH . 'includes/class-bppt-rest-tables-controller.php';
+
 class BPPTAdmin
 {
     public function __construct()
@@ -32,7 +34,7 @@ class BPPTAdmin
             'edit_item'      => __('Edit Pricing Table ', 'my-pricing-table'),
             'view_item'      => __('View Pricing Table ', 'my-pricing-table'),
             'all_items'      => __('All Pricing Tables', 'my-pricing-table'),
-            'not_found'      => __('Sorry, we couldn\'t find the Feed you are looking for.', 'my-pricing-table'),
+            'not_found'      => __('No pricing tables found.', 'my-pricing-table'),
         ];
         $args = [
             'labels'          => $labels,
@@ -49,6 +51,7 @@ class BPPTAdmin
             'menu_position'   => 20,
             'supports'        => ['title'],
             'show_in_rest'    => true,
+            'rest_controller_class' => 'BPPT_REST_Tables_Controller',
         ];
         register_post_type('bppt-pricing-table', $args);
     }

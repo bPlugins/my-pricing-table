@@ -209,7 +209,7 @@ const PlanItemSettings = ({ attributes, setAttributes, arrKey = 'tables', index 
 			{currentPlan.isFeatured && (
 				<TextControl
 					label={__('Badge Text', 'my-pricing-table')}
-					value={currentPlan.badge ?? 'Hot'}
+					value={currentPlan.badge ?? __('Hot', 'my-pricing-table')}
 					onChange={val => updatePlan('badge', val)}
 					help={__('e.g. "Hot", "Popular", "Best Value"', 'my-pricing-table')}
 				/>
@@ -374,7 +374,7 @@ const General = ({ attributes, setAttributes }) => {
 						name: sprintf(__('Plan %d', 'my-pricing-table'), (tables?.length || 0) + 1),
 						price: '29',
 						currency: '$',
-						unit: 'month',
+						unit: __('month', 'my-pricing-table'),
 						badge: '',
 						isFeatured: false,
 						colorScheme: 'default',

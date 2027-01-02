@@ -299,17 +299,19 @@ $badge_hov_bg    = ( ! empty( $theme_style['badgeHoverColors']['bgType'] ) && 'g
 $badge_radius    = ! empty( $theme_style['badgeRadius'] ) ? $theme_style['badgeRadius'] : '';
 
 $btn_color     = ! empty( $theme_style['btnColors']['color'] ) ? 'color: ' . esc_attr( $theme_style['btnColors']['color'] ) . ' !important;' : '';
-$btn_bg        = ! empty( $theme_style['btnColors']['bg'] ) ? 'background: ' . esc_attr( $theme_style['btnColors']['bg'] ) . ' !important;' : '';
+$btn_bg_value  = bppt_get_colors_bg( $theme_style['btnColors'] ?? [] );
+$btn_bg        = $btn_bg_value ? 'background: ' . esc_attr( $btn_bg_value ) . ' !important;' : '';
 $btn_hov_color = ! empty( $theme_style['btnHoverColors']['color'] ) ? 'color: ' . esc_attr( $theme_style['btnHoverColors']['color'] ) . ' !important;' : '';
-$btn_hov_bg    = ! empty( $theme_style['btnHoverColors']['bg'] ) ? 'background: ' . esc_attr( $theme_style['btnHoverColors']['bg'] ) . ' !important;' : '';
+$btn_hov_value = bppt_get_colors_bg( $theme_style['btnHoverColors'] ?? [] );
+$btn_hov_bg    = $btn_hov_value ? 'background: ' . esc_attr( $btn_hov_value ) . ' !important;' : '';
 $btn_typo      = bppt_get_typo_css( $theme_style['btnTypo'] ?? [] );
 $btn_pad       = bppt_get_box_css( $theme_style['btnPadding'] ?? [] );
 $btn_radius    = ! empty( $theme_style['btnRadius'] ) ? $theme_style['btnRadius'] : '';
 $btn_border    = bppt_get_border_css( $theme_style['btnBorderStyle'] ?? '', $theme_style['btnBorderWidth'] ?? '', $theme_style['btnBorderColor'] ?? '' );
 $btn_shadow    = bppt_get_shadow_css( $theme_style['btnShadow'] ?? [] );
 
-$has_custom_btn_bg     = ! empty( $user_theme_styles['btnColors']['bg'] );
-$has_custom_btn_hov_bg = ! empty( $user_theme_styles['btnHoverColors']['bg'] );
+$has_custom_btn_bg     = '' !== bppt_get_colors_bg( $user_theme_styles['btnColors'] ?? [] );
+$has_custom_btn_hov_bg = '' !== bppt_get_colors_bg( $user_theme_styles['btnHoverColors'] ?? [] );
 $has_custom_title_col  = ! empty( $user_theme_styles['titleColor'] );
 $has_custom_price_bg   = ! empty( $user_theme_styles['priceBg'] );
 
@@ -405,6 +407,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 			if ( $tab_btn_fs ) {
 				echo ".{$unique_id} a { {$tab_btn_fs} }\n";
 			}
+			echo bppt_get_saved_sizes_css( $unique_id, $user_theme_styles, 'tablet' );
 			?>
 		}
 		@media only screen and (max-width: 640px) {
@@ -437,6 +440,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 			if ( $mob_btn_fs ) {
 				echo ".{$unique_id} a { {$mob_btn_fs} }\n";
 			}
+			echo bppt_get_saved_sizes_css( $unique_id, $user_theme_styles, 'mobile' );
 			?>
 		}
 
@@ -599,10 +603,10 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_container .pricingTableTwo .pricingTable-signup a {
 					<?php echo $btn_bg; ?>
 				}
-				<?php elseif ( ! empty( $theme_style['btnColors']['bg'] ) ) : ?>
+				<?php elseif ( $btn_bg_value ) : ?>
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_container .pricingTableTwo:not(.pink):not(.purple):not(.sky):not(.lemon):not(.red) .pricingTable-signup a,
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_container .pricingTableTwo.default .pricingTable-signup a {
-					background: <?php echo esc_attr( $theme_style['btnColors']['bg'] ); ?>;
+					background: <?php echo esc_attr( $btn_bg_value ); ?>;
 				}
 				<?php endif; ?>
 				<?php if ( $btn_hov_color ) : ?>
@@ -721,10 +725,10 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_table3 .pricingTable .pricingTable-signup-three a {
 					<?php echo $btn_bg; ?>
 				}
-				<?php elseif ( ! empty( $theme_style['btnColors']['bg'] ) ) : ?>
+				<?php elseif ( $btn_bg_value ) : ?>
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_table3 .pricingTable:not(.purple):not(.pink) .pricingTable-signup-three a,
 				.<?php echo esc_attr( $unique_id ); ?> .bppt_table3 .pricingTable.default .pricingTable-signup-three a {
-					background: <?php echo esc_attr( $theme_style['btnColors']['bg'] ); ?>;
+					background: <?php echo esc_attr( $btn_bg_value ); ?>;
 				}
 				<?php endif; ?>
 				<?php if ( $btn_hov_color ) : ?>
@@ -796,10 +800,10 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableBGBefore .pricingTableFour .pricingSignUp a {
 					<?php echo $btn_bg; ?>
 				}
-				<?php elseif ( ! empty( $theme_style['btnColors']['bg'] ) ) : ?>
+				<?php elseif ( $btn_bg_value ) : ?>
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableBGBefore .pricingTableFour:not(.purple):not(.orange) .pricingSignUp a,
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableBGBefore .pricingTableFour.default .pricingSignUp a {
-					background: <?php echo esc_attr( $theme_style['btnColors']['bg'] ); ?>;
+					background: <?php echo esc_attr( $btn_bg_value ); ?>;
 				}
 				<?php endif; ?>
 				<?php if ( $btn_hov_color ) : ?>
@@ -870,10 +874,10 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableGradient .pricingTable .pricingSignUp a {
 					<?php echo $btn_bg; ?>
 				}
-				<?php elseif ( ! empty( $theme_style['btnColors']['bg'] ) ) : ?>
+				<?php elseif ( $btn_bg_value ) : ?>
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableGradient .pricingTable:not(.green):not(.blue) .pricingSignUp a,
 				.<?php echo esc_attr( $unique_id ); ?> .priceTableGradient .pricingTable.default .pricingSignUp a {
-					background: <?php echo esc_attr( $theme_style['btnColors']['bg'] ); ?>;
+					background: <?php echo esc_attr( $btn_bg_value ); ?>;
 				}
 				<?php endif; ?>
 				<?php if ( $btn_hov_color ) : ?>

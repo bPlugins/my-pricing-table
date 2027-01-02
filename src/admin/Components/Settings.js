@@ -56,7 +56,7 @@ const Settings = ({ version, fontsSetting }) => {
 			<header className='settingsCardHead'>
 				<div>
 					<h2>{__('Load Google Fonts', 'my-pricing-table')}</h2>
-					<p>{__('Lato, Poppins, Roboto and Rubik are included in the plugin and always work. When this is on, the block editor loads any other Google font you choose in a Pricing Table block from Google (fonts.googleapis.com and fonts.gstatic.com), so you can preview it. Your browser then sends its IP address and the font name to Google. Pages your visitors see never load fonts from Google through this plugin.', 'my-pricing-table')}</p>
+					<p>{__('Lato, Poppins, Roboto and Rubik are included in the plugin, and your pages use these copies. When this is on, the block editor loads the fonts of your Pricing Table blocks, also these four, from Google (fonts.googleapis.com and fonts.gstatic.com), so you can preview them. Your browser then sends its IP address and the font names to Google. Pages your visitors see never load fonts from Google through this plugin.', 'my-pricing-table')}</p>
 				</div>
 			</header>
 
