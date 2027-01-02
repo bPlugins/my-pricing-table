@@ -297,7 +297,23 @@ const safeBorder = (style, width, color) => {
 	return `border: ${width || '1px'} ${style} ${color || '#e0e0e0'} !important;`;
 };
 
-export const generateThemeCSS = (selector, theme = 'demo-1', st = {}, tables = [], userStyles = {}) => {
+// A chosen button gradient takes the place of the plain background, as on the page (bppt_get_colors_bg() in PHP).
+// A site that updated from 2.0.1 keeps the plain colour in both places: see bppt_prints_all_settings().
+const withGradient = styles => {
+	if ('undefined' === typeof window || true !== window.bpptPrintsAllSettings) {
+		return styles;
+	}
+
+	return ['btnColors', 'btnHoverColors'].reduce((acc, key) => {
+		const colors = styles?.[key];
+
+		return 'gradient' === colors?.bgType && colors.gradient ? { ...acc, [key]: { ...colors, bg: colors.gradient } } : acc;
+	}, styles);
+};
+
+export const generateThemeCSS = (selector, theme = 'demo-1', savedStyle = {}, tables = [], savedUserStyles = {}) => {
+	const st = withGradient(savedStyle);
+	const userStyles = withGradient(savedUserStyles);
 	let fontImports = '';
 	const typos = [st.titleTypo, st.priceTypo, st.unitTypo, st.featureTypo, st.btnTypo];
 	typos.forEach(t => {

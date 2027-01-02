@@ -10,8 +10,8 @@ if (!defined('ABSPATH')) {
 /**
  * Stores the settings (option bppt_settings) and saves the switch on the dashboard's Settings page.
  *
- * The fonts of the templates (Lato, Poppins, Roboto, Rubik) are bundled. The setting is about other Google
- * fonts chosen in a block's Typography: the block editor can load them from Google for its preview. The
+ * The fonts of the templates (Lato, Poppins, Roboto, Rubik) are bundled and used on the pages. While the setting
+ * is on, the block editor loads the Google fonts of a block, these four too, from Google for its preview. The
  * front end never does.
  */
 class BPPT_Settings {
@@ -86,7 +86,8 @@ class BPPT_Settings {
   }
 
   /**
-   * Passes the setting to the block editor (src/utils/googleFonts.js).
+   * Passes the setting to the block editor (src/utils/googleFonts.js), and whether the page prints every style
+   * setting (src/utils/themeStyles.js).
    *
    * @return void
    */
@@ -96,7 +97,7 @@ class BPPT_Settings {
       'settingsUrl' => current_user_can('manage_options') ? admin_url('edit.php?post_type=bppt-pricing-table&page=my-pricing-table#/settings') : '',
     ];
 
-    wp_add_inline_script('bppt-pricing-table-editor-script', 'window.bpptGoogleFonts = ' . wp_json_encode($data) . ';', 'before');
+    wp_add_inline_script('bppt-pricing-table-editor-script', 'window.bpptGoogleFonts = ' . wp_json_encode($data) . ';window.bpptPrintsAllSettings = ' . wp_json_encode(bppt_prints_all_settings()) . ';', 'before');
   }
 
   /**

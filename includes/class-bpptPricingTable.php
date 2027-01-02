@@ -7,6 +7,8 @@ class BPPTPricingTable {
   public function __construct() {
     add_action('plugins_loaded', [__CLASS__, "load_dependencies"]);
     add_action('init', [__CLASS__, 'bppt_add_load_styles_option'], 5);
+    add_action('wp_initialize_site', [__CLASS__, 'bppt_new_network_site'], 100);
+    add_filter('pre_http_request', [__CLASS__, 'bppt_editor_style_from_disk'], 10, 3);
     add_action('init', [__CLASS__, 'bppt_register_assets'], 9);
     add_action('init', [__CLASS__, 'bppt_register_block'], 10);
     add_action('admin_enqueue_scripts', [__CLASS__, 'admin_enqueue_scripts']);
@@ -111,7 +113,7 @@ class BPPTPricingTable {
     if (function_exists('register_block_type') && file_exists(BPPT_PLUGIN_PATH . 'build/block.json')) {
       register_block_type(BPPT_PLUGIN_PATH . 'build');
 
-      if (get_option('bppt_page_wide_styles')) {
+      if (self::bppt_keeps_old_look()) {
         // The two rules of the block's own stylesheet that were not limited to tables.
         wp_add_inline_style('bppt-pricing-table-style', file_get_contents(BPPT_PLUGIN_PATH . self::bppt_css_dir() . 'block.css')); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file of this plugin.
       }
@@ -182,13 +184,71 @@ class BPPTPricingTable {
   }
 
   /**
+   * Marks a site that is added to a network as new. The activation hook does not run there, so it would count as
+   * a site that updates from 2.0.1 and get the page-wide styles of that version.
+   *
+   * @param WP_Site $site New site.
+   * @return void
+   */
+  public static function bppt_new_network_site($site) {
+    if (!function_exists('is_plugin_active_for_network')) {
+      require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+
+    if (is_plugin_active_for_network(plugin_basename(BPPT_PLUGIN_PATH . 'pricing-table.php'))) {
+      add_blog_option($site->blog_id, 'bppt_load_styles_everywhere', 0);
+    }
+  }
+
+  /**
+   * Whether this site updated from 2.0.1 or older. Its pages must keep the look they had: the styles that also
+   * reach content outside the tables, and saved values that those versions did not print.
+   *
+   * @return bool
+   */
+  public static function bppt_keeps_old_look() {
+    return (bool) get_option('bppt_page_wide_styles');
+  }
+
+  /**
+   * Gives the block editor the template styles from the plugin's folder. WordPress asks for editor styles with an
+   * address over HTTP, so every opened editor made the server send five requests to itself.
+   *
+   * @param false|array|WP_Error $response Response so far.
+   * @param array                $args     Request arguments.
+   * @param string               $url      Requested address.
+   * @return false|array|WP_Error
+   */
+  public static function bppt_editor_style_from_disk($response, $args, $url) {
+    $start = BPPT_PLUGIN_DIR . self::bppt_css_dir() . 'pricing-table-';
+
+    if (false !== $response || !is_string($url) || 0 !== strpos($url, $start)) {
+      return $response;
+    }
+
+    foreach (range(1, 5) as $n) {
+      if ("$start$n.css" === $url) {
+        return [
+          'headers'  => [],
+          'body'     => file_get_contents(BPPT_PLUGIN_PATH . self::bppt_css_dir() . "pricing-table-$n.css"), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file of this plugin.
+          'response' => ['code' => 200, 'message' => 'OK'],
+          'cookies'  => [],
+          'filename' => null,
+        ];
+      }
+    }
+
+    return $response;
+  }
+
+  /**
    * Folder of the template styles. A site that updates from 2.0.1 or older keeps the styles of that version: they
    * also reach content outside the tables, and the look of its pages can depend on that.
    *
    * @return string
    */
   private static function bppt_css_dir() {
-    return get_option('bppt_page_wide_styles') ? 'public/css/up-to-2.0.1/' : 'public/css/';
+    return self::bppt_keeps_old_look() ? 'public/css/up-to-2.0.1/' : 'public/css/';
   }
 
   /** @var bool Whether a table was rendered in this request. */
@@ -695,7 +755,9 @@ class BPPTPricingTable {
     if ('bppt-pricing-table' == get_post_type()) {
       $url = 'https://wordpress.org/support/plugin/my-pricing-table/reviews/#new-post';
       /* translators: %s: Address of the review page. */
-      $text = sprintf(__('If you like <strong> My Pricing Table </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'my-pricing-table'), $url);
+      $text = sprintf(__('If you like <strong> My Pricing Table </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'my-pricing-table'), esc_url($url));
+      // A translation can hold any HTML, and the footer prints the text as it is.
+      $text = wp_kses($text, ['strong' => [], 'a' => ['href' => [], 'target' => []]]);
     }
 
     return $text;
@@ -745,7 +807,8 @@ class BPPTPricingTable {
   }
 
   public static function do_redirect_to_dashboard() {
-    if (get_option('bppt_do_activation_redirect')) {
+    // Wait for the administrator: Ajax calls and other users must not use the redirect up.
+    if (!wp_doing_ajax() && current_user_can('manage_options') && get_option('bppt_do_activation_redirect')) {
         delete_option('bppt_do_activation_redirect');
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only checks that several plugins were activated at once.
         if (!is_network_admin() && !isset($_GET['activate-multi'])) {

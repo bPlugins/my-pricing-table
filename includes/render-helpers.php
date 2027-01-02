@@ -224,13 +224,58 @@ function bppt_get_bg_css( $bg ) {
 	if ( is_string( $bg ) ) {
 		return 'background: ' . esc_attr( $bg ) . ' !important;';
 	}
-	if ( is_array( $bg ) && ! empty( $bg['color'] ) ) {
+	// The block keeps the plain colour in the saved value when a gradient is chosen.
+	$is_gradient = is_array( $bg ) && ! empty( $bg['type'] ) && 'gradient' === $bg['type'] && ! empty( $bg['gradient'] );
+	if ( is_array( $bg ) && ! empty( $bg['color'] ) && ! ( $is_gradient && bppt_prints_all_settings() ) ) {
 		return 'background: ' . esc_attr( $bg['color'] ) . ' !important;';
 	}
-	if ( is_array( $bg ) && ! empty( $bg['type'] ) && 'gradient' === $bg['type'] && ! empty( $bg['gradient'] ) ) {
+	if ( $is_gradient ) {
 		return 'background: ' . esc_attr( $bg['gradient'] ) . ' !important;';
 	}
 	return '';
+}
+
+// Whether card and button gradients, text decoration and the tablet and phone text sizes are printed. Up to 2.0.1
+// these settings were saved but had no effect on the page. A site that updates from there keeps the look its pages
+// have. The filter switches them on for such a site.
+function bppt_prints_all_settings() {
+	return (bool) apply_filters( 'bppt_print_all_settings', ! BPPTPricingTable::bppt_keeps_old_look() );
+}
+
+// Background of a saved "Colors" value (text colour with a plain or gradient background).
+function bppt_get_colors_bg( $colors ) {
+	if ( ! empty( $colors['bgType'] ) && 'gradient' === $colors['bgType'] && ! empty( $colors['gradient'] ) && bppt_prints_all_settings() ) {
+		return $colors['gradient'];
+	}
+	return ! empty( $colors['bg'] ) ? $colors['bg'] : '';
+}
+
+// Tablet or phone text sizes that are saved in the block. The class is repeated because the desktop rules are longer
+// and have !important too. Sizes that are not saved stay as they are, so other tables keep their look.
+function bppt_get_saved_sizes_css( $unique_id, $saved, $device ) {
+	if ( ! bppt_prints_all_settings() ) {
+		return '';
+	}
+
+	$parts = [
+		'titleTypo'   => [ 'h3', '.title' ],
+		'priceTypo'   => [ '.price', '.price-value', '.amount' ],
+		'unitTypo'    => [ '.price span', '.price-value span', '.duration' ],
+		'featureTypo' => [ 'li' ],
+		'btnTypo'     => [ 'a' ],
+	];
+	$block = str_repeat( '.' . sanitize_html_class( $unique_id ), 6 );
+	$css   = '';
+
+	foreach ( $parts as $key => $selectors ) {
+		$size = bppt_get_responsive_typo_css( $saved[ $key ] ?? [], $device );
+
+		if ( $size ) {
+			$css .= $block . ' ' . implode( ", $block ", $selectors ) . " { $size }\n";
+		}
+	}
+
+	return $css;
 }
 
 function bppt_get_box_css( $box ) {
@@ -260,6 +305,9 @@ function bppt_get_typo_css( $typo, $device = 'desktop' ) {
 	}
 	if ( ! empty( $typo['textTransform'] ) ) {
 		$css .= 'text-transform: ' . esc_attr( $typo['textTransform'] ) . ' !important; ';
+	}
+	if ( ! empty( $typo['textDecoration'] ) && bppt_prints_all_settings() ) {
+		$css .= 'text-decoration: ' . esc_attr( $typo['textDecoration'] ) . ' !important; ';
 	}
 	if ( ! empty( $typo['lineHeight'] ) ) {
 		$lh = is_numeric( $typo['lineHeight'] ) ? $typo['lineHeight'] . 'px' : $typo['lineHeight'];
