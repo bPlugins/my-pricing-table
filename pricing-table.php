@@ -18,6 +18,11 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
+// Another copy of this plugin is active already. Both would use the same constants and files.
+if (defined('BPPT_PLUGIN_VERSION')) {
+  return;
+}
+
 //  Initialize Plugin
 define('BPPT_PLUGIN_DIR', plugin_dir_url(__FILE__));
 define('BPPT_PLUGIN_PATH', plugin_dir_path(__FILE__));

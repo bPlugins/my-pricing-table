@@ -67,6 +67,17 @@ Same `php.ini` as the harness, about 5 seconds, writes nothing. 541 checks: 15 a
 - Another product's full Codestar next to this plugin (loaded as plugin, by the theme, or late): both keep all their settings.
 - Not tested: clicking every editor control, add/sort/remove of plans, page builders, real Pro next to it, RTL, PHP 7.2 at run time (syntax rules only).
 
+## Checklist fixes (2027-01-02)
+Isolated WordPress 7.2 sites (PHP 8.2, SQLite) with the same content: 2.0.1, the build before the fixes, the new build; each as old site and as new site.
+- Old site, 38 pages at 1440, 900 and 390px: 112 of 114 pictures identical, HTML identical. The other 2 differ by 1 to 3 pixels between two runs of one build as well.
+- Table list, 5 classic screens, menu order, block editor of 14 old posts, sidebar: identical. Saving all 5 classic tables stores the same data with both builds.
+- 24 popups of the Style tab (gradient, shadow, typography, colour) used with Immer 10 and 11: same saved values.
+- New site: only blocks with a saved gradient, decoration or tablet or phone size change.
+- `security.php` 541 of 541, PHPCS 0 errors, ESLint 0 errors, Plugin Check 0 errors (only the known prefix warnings of `render.php`).
+- WordPress 6.5 with PHP 8.2: classic screen, dashboard, block editor and page load without errors. Network: a new site gets `bppt_load_styles_everywhere` 0.
+- Not tested: PHP 7.2 to 8.1 at run time (syntax rules only), page builders, RTL, real Pro next to it.
+- A site without `bppt_page_wide_styles` counts as new, the development site too. There `run.sh` shows the gradient and size fixtures as changed.
+
 ## Not covered: check by hand while logged in
 - **Block editor:** insert the block, change each control in 09, switch theme and back, device preview, sort, duplicate and remove plans, save, reload: no "invalid content" message and the same values.
 - **Old post:** open and save without editing; the block comment in `post_content` must not change.

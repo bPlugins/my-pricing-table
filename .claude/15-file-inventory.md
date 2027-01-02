@@ -43,6 +43,7 @@ Tracked files, without `.claude/`. Codestar is grouped because it is unmodified 
 | `inc/metabox-options.php` | 222 | Classic table fields |
 | `includes/admin/Deal.php` | 156 | Sale page |
 | `includes/class-bpptCPT.php` | 72 | Post type and dashboard page |
+| `includes/class-bppt-rest-tables-controller.php` | 37 | REST access to tables: only users who can edit posts |
 | `includes/class-bpptPricingTable.php` | 499 | Main class: hooks, assets, shortcode |
 | `my-pricing-table.2.0.0.zip` | 2211 KB | 2.0.0 package |
 | `my-pricing-table.zip` | 11694 KB | Old package, includes .git |

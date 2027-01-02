@@ -10,6 +10,8 @@
 
 **`build/` is committed, and must be a production build.** On 2026-12-23 the working copy held a development build with source maps (uncommitted): run `npm run build` before committing it.
 
+Immer is 11.2 (was 10.2) since 2027-01-02. React and React DOM come from WordPress. After changing a dependency, check the version in `node_modules` before building: `npm install` kept the old Immer once.
+
 ### bpl-tools
 The source imports `../bpl-tools` (a sibling plugin folder, own Git repository, not part of this one). So a build depends on whatever version is checked out there and cannot be reproduced from this repository alone. Used: `ItemsPanel, Device, Label, ColorControl, Background, BoxControl, ColorsControl, Typography, ShadowControl`, `utils/{getCSS,data,options}`, `Admin/{Welcome,Demos,OurPlugins,Header,DealPage}` and `Admin/style.scss`.
 

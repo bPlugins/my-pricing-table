@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { __ } from '@wordpress/i18n';
 
 const ClipBoard = ({ shortcode }) => {
 	const [hasCopied, setHasCopied] = useState(false);
@@ -41,7 +42,7 @@ const ClipBoard = ({ shortcode }) => {
 						marginBottom: '10px'
 					}}
 				>
-					Copy this shortcode and paste it into your post, page, or text widget content:
+					{__('Copy this shortcode and paste it into your post, page, or text widget content:', 'my-pricing-table')}
 				</p>
 
 				<button
@@ -64,7 +65,7 @@ const ClipBoard = ({ shortcode }) => {
 						transition: '0.2s'
 					}}
 				>
-					{hasCopied ? 'Copied Successfully!' : shortcode}
+					{hasCopied ? __('Copied Successfully!', 'my-pricing-table') : shortcode}
 				</button>
 			</div>
 		</section>

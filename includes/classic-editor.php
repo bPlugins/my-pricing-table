@@ -69,7 +69,6 @@ function bppt_codestar_is_complete() {
 function bppt_load_metabox() {
   // A panel with missing fields would post no data, and Codestar would then delete the saved table.
   if (!bppt_codestar_is_complete()) {
-    bppt_load_before_codestar_owner();
     add_action('admin_notices', 'bppt_codestar_notice');
     return;
   }
@@ -80,21 +79,13 @@ function bppt_load_metabox() {
 }
 
 /**
- * Moves this plugin before the plugin that loaded an incomplete Codestar copy, and opens the screen again.
+ * The active plugins with this plugin before the one that loaded an incomplete Codestar copy.
  *
- * Only the order of these two in the list of active plugins changes, and only on a site where the panel cannot
- * be shown otherwise. WordPress sorts the list when a plugin is activated; the next visit of an administrator
- * then repeats this. Everybody else sees bppt_codestar_notice() until then. This runs before WordPress checks the
- * login, so the capability is checked here.
- *
- * @return void
+ * @return string[] Empty when that would not help: the copy comes from a theme or a network plugin, or this plugin is first already.
  */
-function bppt_load_before_codestar_owner() {
-  $method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_key(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';
-  $url    = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-
-  if (!current_user_can('manage_options') || 'get' !== $method || !$url || !class_exists('CSF') || headers_sent()) {
-    return;
+function bppt_order_before_codestar_owner() {
+  if (!class_exists('CSF')) {
+    return [];
   }
 
   $class  = new ReflectionClass('CSF');
@@ -102,26 +93,39 @@ function bppt_load_before_codestar_owner() {
   $own    = plugin_basename(BPPT_PLUGIN_PATH . 'pricing-table.php');
   $active = array_values((array) get_option('active_plugins', []));
   $from   = array_search($own, $active, true);
-  $to     = false;
 
-  foreach ($active as $index => $plugin) {
-    if (0 === strpos($plugin, $folder)) {
-      $to = $index;
-      break;
+  foreach ($active as $to => $plugin) {
+    if (0 === strpos($plugin, $folder) && false !== $from && $from > $to) {
+      array_splice($active, $from, 1);
+      array_splice($active, $to, 0, [$own]);
+
+      return $active;
     }
   }
 
-  // The copy can also come from a theme or a network plugin, or this plugin may be first already.
-  if (false === $from || false === $to || $from < $to) {
-    return;
+  return [];
+}
+
+/**
+ * The button of bppt_codestar_notice(): changes the order of the active plugins and opens the table again.
+ *
+ * @return void
+ */
+function bppt_load_before_codestar_owner() {
+  check_admin_referer('bppt_load_first');
+
+  if (!current_user_can('activate_plugins')) {
+    wp_die(esc_html__('You do not have permission to change the order of plugins.', 'my-pricing-table'), '', ['response' => 403]);
   }
 
-  array_splice($active, $from, 1);
-  array_splice($active, $to, 0, [$own]);
+  $active = bppt_order_before_codestar_owner();
 
-  if (update_option('active_plugins', $active) && wp_safe_redirect($url)) {
-    exit;
+  if ($active) {
+    update_option('active_plugins', $active);
   }
+
+  wp_safe_redirect(admin_url('post.php?action=edit&post=' . (isset($_GET['post']) ? absint($_GET['post']) : 0)));
+  exit;
 }
 
 /**
@@ -206,7 +210,14 @@ function bppt_pack_large_form() {
  * @return void
  */
 function bppt_codestar_notice() {
-  echo '<div class="notice notice-error"><p>' . esc_html__('The pricing table settings cannot be shown because another plugin or the theme loads an incomplete copy of Codestar Framework. Your table is safe. To edit it, deactivate that plugin for a moment.', 'my-pricing-table') . '</p></div>';
+  $button = '';
+
+  if (current_user_can('activate_plugins') && bppt_order_before_codestar_owner()) {
+    $url    = wp_nonce_url(admin_url('admin-post.php?action=bppt_load_first&post=' . get_the_ID()), 'bppt_load_first');
+    $button = '<p><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html__('Load My Pricing Table before that plugin', 'my-pricing-table') . '</a></p>';
+  }
+
+  echo '<div class="notice notice-error"><p>' . esc_html__('The pricing table settings cannot be shown because another plugin or the theme loads an incomplete copy of Codestar Framework. Your table is safe. To edit it, deactivate that plugin for a moment.', 'my-pricing-table') . '</p>' . wp_kses_post($button) . '</div>';
 }
 
 /**
@@ -272,6 +283,8 @@ function bppt_clear_empty_headings() {
     "if(!inputs.filter(function(){return !!\$(this).val();}).length){item.children('.csf-cloneable-title').find('.csf-cloneable-value').text('');}});});"
   );
 }
+
+add_action('admin_post_bppt_load_first', 'bppt_load_before_codestar_owner');
 
 if (bppt_is_classic_editor()) {
   if (!class_exists('CSF')) {

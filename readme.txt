@@ -139,12 +139,15 @@ To build, put both folders next to each other and run in `my-pricing-table`:
 * Fixed: Activating the plugin no longer deactivates B Pricing Table Pro.
 * Fixed: Pricing table settings could be missing or lost when another plugin includes Codestar Framework.
 * Fixed: Very large pricing tables lost plans when they were saved.
-* Changed: Lato, Poppins, Roboto and Rubik are included in the plugin and no longer load from Google.
+* Changed: Your pages use the included fonts Lato, Poppins, Roboto and Rubik and no longer load them from Google.
 * Changed: On new sites, styles no longer affect other parts of the page and load only on pages with a pricing table. Existing sites keep the styles of version 2.0.1 on every page.
-* Added: "Load Google Fonts" setting for the block editor.
+* Added: "Load Google Fonts" setting for the block editor. It is off on new sites. While it is on, the editor loads the fonts of your tables from Google.
 * Added: Shortcode `[bppt-table]`. `[bp-table]` keeps working.
 * Removed: The Black Friday page.
 * Updated: Codestar Framework 2.3.1.
+* Security: Only users who can edit posts can list pricing tables through the REST API.
+* Fixed: On new sites, gradient backgrounds of cards and buttons, text decoration, and the text sizes for tablet and phone that you save in a block show on the page. Existing sites keep the look their tables have. To switch these settings on there, add this to your theme: `add_filter( 'bppt_print_all_settings', '__return_true' );`
+* Fixed: A second copy of the plugin no longer ends in a critical error.
 
 = 2.0.1 =
 * Added a Black Friday deal page with live sale prices.
